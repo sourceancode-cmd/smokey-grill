@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smokey Grill Stalham — Indian Curries, Tandoori, Kebabs, Burgers &amp; Pizzas | Order Online</title>
-<meta name="description" content="Order direct from Smokey Grill, 109 High St, Stalham NR12 9BB. 200+ dishes: Indian curries, tandoori grills, kebabs, burgers, pizzas and wraps. Delivery &amp; collection, open 7 days including bank holidays. Call 01692 780 789.">
+<meta name="description" content="Order direct from Smokey Grill, 109 High St, Stalham NR12 9BB. 200+ dishes: Indian curries, tandoori grills, kebabs, burgers, pizzas and wraps. Delivery, collection &amp; dine-in, open 7 days including bank holidays. Call 01692 780 789.">
 <meta property="og:title" content="Smokey Grill Stalham — Order Online">
 <meta property="og:description" content="Indian curries, tandoori, kebabs, burgers &amp; pizzas in Stalham. Order direct and save. Open 7 days including bank holidays.">
 <meta property="og:type" content="website">
@@ -171,8 +171,8 @@ section{padding:52px 0}
 .field{margin-bottom:14px}
 .field label{display:block;font-weight:700;margin-bottom:6px}
 .field .err{color:#ff9d99;font-size:.88rem;margin-top:5px;display:none}
-.toggle-row{display:flex;gap:10px;margin-bottom:18px}
-.toggle-row button{flex:1;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--cream);font-weight:800;cursor:pointer;font-size:1rem}
+.toggle-row{display:flex;gap:8px;margin-bottom:18px}
+.toggle-row button{flex:1;padding:13px 6px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--cream);font-weight:800;cursor:pointer;font-size:1rem}
 .toggle-row button.on{background:var(--orange);color:#fff;border-color:var(--orange)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:560px){.two{grid-template-columns:1fr}}
@@ -284,7 +284,7 @@ body:has(.drawer.open) .mobile-bar,body:has(.modal.open) .mobile-bar{display:non
 <!-- HERO -->
 <div class="hero">
   <div class="wrap">
-    <p class="eyebrow">Takeaway · Delivery · In the heart of Stalham</p>
+    <p class="eyebrow">Delivery · Collection · Dine-in · In the heart of Stalham</p>
     <h1>Real fire. Real flavour.<br><em>Smokey Grill Stalham.</em></h1>
     <p class="lead">Rich Indian curries, clay-oven tandoori, sizzling kebabs, loaded burgers and stone-baked pizzas — over 200 dishes, cooked fresh to order.</p>
     <div class="hero-cta">
@@ -354,7 +354,7 @@ body:has(.drawer.open) .mobile-bar,body:has(.modal.open) .mobile-bar{display:non
   <div class="grid why-grid">
     <div class="why-card"><p class="big">Cheaper</p><h3>Than Just Eat</h3><p>Our direct menu prices are lower than the delivery apps — for example Onion Bhaji is £4.50 here. No app mark-ups, no middleman.</p></div>
     <div class="why-card" id="whyDiscount"><p class="big" id="whyDiscountBig">25% off</p><h3>First online order</h3><p id="whyDiscountText">Use code <strong style="color:var(--gold)">DIRECT25</strong> at checkout and save 25% on your first order with us.</p></div>
-    <div class="why-card"><p class="big">7 days</p><h3>Open bank holidays</h3><p>We are open every day of the week, including bank holidays, for delivery and collection across Stalham.</p></div>
+    <div class="why-card"><p class="big">7 days</p><h3>Open bank holidays</h3><p>We are open every day of the week, including bank holidays, for delivery, collection and dine-in across Stalham.</p></div>
     <div class="why-card"><p class="big">200+</p><h3>Dishes, one kitchen</h3><p>Curries, tandoori, kebabs, burgers, pizzas, wraps and more — something for everyone, including vegetarian and vegan choices.</p></div>
   </div>
 </div></section>
@@ -376,10 +376,11 @@ body:has(.drawer.open) .mobile-bar,body:has(.modal.open) .mobile-bar{display:non
   <div class="grid info-grid">
     <div class="card"><h3>Opening hours</h3><table class="hours-table" id="hoursTable"></table>
       <p style="color:var(--muted);margin-top:10px">Open 7 days a week, including bank holidays.</p></div>
-    <div class="card"><h3>Delivery &amp; collection</h3>
-      <p style="color:var(--muted)">Delivery available in Stalham and surrounding areas (minimum order £<span data-min-order>20</span>). Collection from the shop is always welcome — order online and we'll have it hot and ready.</p>
+    <div class="card"><h3>Delivery, collection &amp; dine-in</h3>
+      <p style="color:var(--muted)">Delivery available in Stalham and surrounding areas (minimum order £<span data-min-order>20</span>). Collection from the shop is always welcome — order online and we'll have it hot and ready. Or choose <strong>Dine-in</strong> at checkout, order your food ahead and eat with us — no delivery fee and no minimum order.</p>
       <p style="margin-top:12px"><a class="btn btn-primary" href="#menu">Start an order</a></p></div>
     <div class="card"><h3>Book a table</h3>
+      <p style="color:var(--muted);margin-bottom:14px">Just reserving a table, without ordering food? Use this form. To order food to eat in, choose <strong>Dine-in</strong> at checkout instead.</p>
       <form id="bookingForm">
         <div class="field"><label for="bkName">Name</label><input id="bkName" required autocomplete="name"></div>
         <div class="two">
@@ -410,9 +411,10 @@ body:has(.drawer.open) .mobile-bar,body:has(.modal.open) .mobile-bar{display:non
   </div>
   <div style="max-width:760px;margin:44px auto 0">
     <h2 style="text-align:center;margin-bottom:20px">Frequently asked questions</h2>
-    <details><summary>What is the minimum order for delivery?</summary><p>£<span data-min-order>20</span> for delivery. There is no minimum for collection.</p></details>
+    <details><summary>What is the minimum order for delivery?</summary><p>£<span data-min-order>20</span> for delivery. There is no minimum for collection or dine-in.</p></details>
     <details><summary>Are you open on bank holidays?</summary><p>Yes — we are open 7 days a week, including bank holidays.</p></details>
-    <details><summary>How do I pay?</summary><p>Cash or card on delivery or collection. Online card payment is coming soon.</p></details>
+    <details><summary>How do I pay?</summary><p>Cash or card on delivery or collection, or pay at the restaurant when you dine in. Online card payment is coming soon.</p></details>
+    <details><summary>Can I dine in?</summary><p>Yes — choose <strong>Dine-in</strong> at checkout, tell us how many guests and when you are coming, and your food will be ready for your table. There is no delivery fee and no minimum order for dine-in; you pay at the restaurant. Just want to reserve a table without ordering food first? Use the “Book a table” form above.</p></details>
     <details><summary>I have a food allergy. What should I do?</summary><p>Please call us on <span data-phone-text>01692 780 789</span> before ordering so we can advise, and add your allergy in the notes at checkout.</p></details>
     <details><summary>Is it cheaper to order here than on Just Eat?</summary><p id="faqDiscount">Yes — our direct prices are lower, and there is 25% off your first online order with code DIRECT25.</p></details>
   </div>
@@ -440,12 +442,17 @@ body:has(.drawer.open) .mobile-bar,body:has(.modal.open) .mobile-bar{display:non
 <aside class="drawer" id="basketDrawer" aria-label="Your basket" aria-hidden="true">
   <div class="drawer-head"><h2>Your basket</h2><button class="x-btn" id="closeBasket" type="button" aria-label="Close basket">✕</button></div>
   <div class="drawer-body">
+    <div class="toggle-row" role="group" aria-label="Order type" style="margin-bottom:14px">
+      <button type="button" data-order-type="Delivery" class="on">Delivery</button>
+      <button type="button" data-order-type="Collection">Collection</button>
+      <button type="button" data-order-type="Dine-in">Dine-in</button>
+    </div>
     <div id="basketItems"></div>
     <div class="field" style="margin-top:18px"><label for="discountInput">Discount code</label>
       <div class="postcode-row"><input id="discountInput" placeholder="e.g. DIRECT25" style="text-transform:uppercase">
       <button class="btn btn-ghost" id="applyDiscount" type="button">Apply</button></div>
       <p id="discountMsg" role="status" style="margin-top:8px"></p></div>
-    <div class="field"><label for="basketPostcode">Delivery postcode (for delivery fee)</label>
+    <div class="field" id="basketPostcodeField"><label for="basketPostcode">Delivery postcode (for delivery fee)</label>
       <input id="basketPostcode" placeholder="e.g. NR12 9BB" maxlength="8"></div>
     <div id="minProgress"></div>
     <div class="totals" id="basketTotals"></div>
@@ -469,11 +476,12 @@ body:has(.drawer.open) .mobile-bar,body:has(.modal.open) .mobile-bar{display:non
 <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
   <div class="modal-box">
     <button class="x-btn" data-close="checkoutModal" type="button" aria-label="Close" style="position:absolute;top:16px;right:16px">✕</button>
-    <h2 id="checkoutTitle">Checkout</h2><p class="sub">Pay cash or card on delivery / collection.</p>
+    <h2 id="checkoutTitle">Checkout</h2><p class="sub" id="checkoutSub">Pay cash or card on delivery / collection, or at the restaurant for dine-in.</p>
     <form id="checkoutForm" novalidate>
       <div class="toggle-row" role="group" aria-label="Order type">
-        <button type="button" id="typeDelivery" class="on">Delivery</button>
-        <button type="button" id="typeCollection">Collection</button>
+        <button type="button" data-order-type="Delivery" class="on">Delivery</button>
+        <button type="button" data-order-type="Collection">Collection</button>
+        <button type="button" data-order-type="Dine-in">Dine-in</button>
       </div>
       <div class="field"><label for="coName">Full name *</label><input id="coName" autocomplete="name" required><p class="err" id="errName">Please enter your name.</p></div>
       <div class="two">
@@ -484,8 +492,19 @@ body:has(.drawer.open) .mobile-bar,body:has(.modal.open) .mobile-bar{display:non
         <div class="field"><label for="coAddress">Delivery address *</label><input id="coAddress" autocomplete="street-address" placeholder="House number &amp; street"><p class="err" id="errAddress">Please enter your delivery address.</p></div>
         <div class="field"><label for="coPostcode">Postcode *</label><input id="coPostcode" autocomplete="postal-code" placeholder="NR12 9BB" maxlength="8"><p class="err" id="errPostcode">Please enter a valid UK postcode in our delivery area, or choose collection / call us.</p></div>
       </div>
+      <div id="dineInFields" hidden>
+        <div class="two">
+          <div class="field"><label for="coGuests">Number of guests *</label><input id="coGuests" type="number" min="1" max="30" step="1" value="2" inputmode="numeric"><p class="err" id="errGuests">Please tell us how many guests (1–30). For larger groups please call us.</p></div>
+          <div class="field"><label for="coDineDate">Date *</label><input id="coDineDate" type="date"><p class="err" id="errDineDate">Please choose a date (today or later).</p></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="coDineTime">Time *</label><select id="coDineTime"></select><p class="err" id="errDineTime">Please choose a time within our opening hours.</p></div>
+          <div class="field"><label for="coTablePref">Table preference / occasion (optional)</label><input id="coTablePref" placeholder="e.g. window seat, birthday"></div>
+        </div>
+        <p style="color:var(--muted);font-size:.92rem;margin-bottom:14px">No delivery fee and no minimum order for dine-in — pay at the restaurant (cash/card).</p>
+      </div>
       <div class="two">
-        <div class="field"><label for="coTime">When?</label><select id="coTime"></select></div>
+        <div class="field" id="coTimeField"><label for="coTime">When?</label><select id="coTime"></select></div>
         <div class="field"><label for="coPayment">Payment</label>
           <select id="coPayment"><option>Cash on delivery</option><option>Card on delivery</option></select></div>
       </div>
@@ -818,7 +837,7 @@ function renderTicker(){
     ...(SITE_CONFIG.announcement ? [esc(SITE_CONFIG.announcement)] : []),
     "Open 7 days — including bank holidays",
     SITE_CONFIG.address,
-    "Order online for delivery & collection",
+    "Order online for " + orderTypesText(),
     `<a href="tel:${SITE_CONFIG.phoneLink}">Call ${esc(SITE_CONFIG.phoneDisplay)}</a>`,
     "Minimum delivery order £" + SITE_CONFIG.minDeliveryOrder,
     "Order direct & save vs Just Eat"
@@ -879,18 +898,66 @@ $("#postcodeBtn").onclick = () => {
 };
 
 /* ---------- checkout ---------- */
+const ORDER_TYPE_KEY = { "Delivery":"delivery", "Collection":"collection", "Dine-in":"dineIn" };
+function orderTypeEnabled(type){ return SITE_CONFIG.orderTypes[ORDER_TYPE_KEY[type]] !== false; }
+function enabledOrderTypes(){ return Object.keys(ORDER_TYPE_KEY).filter(orderTypeEnabled); }
+function orderTypesText(){
+  const list = enabledOrderTypes().map(t => t.toLowerCase());
+  return list.length > 1 ? list.slice(0,-1).join(", ") + " & " + list[list.length-1] : (list[0] || "delivery");
+}
+function applyOrderTypeSettings(){
+  document.querySelectorAll("[data-order-type]").forEach(b => {
+    b.style.display = orderTypeEnabled(b.dataset.orderType) ? "" : "none";
+  });
+  if (!orderTypeEnabled(orderType)) setOrderType(enabledOrderTypes()[0] || "Delivery");
+  else setOrderType(orderType);
+}
 function setOrderType(type){
+  if (!ORDER_TYPE_KEY[type]) type = "Delivery";
+  if (!orderTypeEnabled(type)) type = enabledOrderTypes()[0] || "Delivery";
   orderType = type;
-  $("#typeDelivery").classList.toggle("on", type==="Delivery");
-  $("#typeCollection").classList.toggle("on", type==="Collection");
+  document.querySelectorAll("[data-order-type]").forEach(b =>
+    b.classList.toggle("on", b.dataset.orderType === type));
   $("#addressFields").style.display = type==="Delivery" ? "" : "none";
+  $("#basketPostcodeField").style.display = type==="Delivery" ? "" : "none";
+  $("#dineInFields").hidden = type !== "Dine-in";
+  $("#coTimeField").style.display = type==="Dine-in" ? "none" : "";
+  const prevPay = $("#coPayment").value;
   $("#coPayment").innerHTML = type==="Delivery"
     ? "<option>Cash on delivery</option><option>Card on delivery</option>"
-    : "<option>Cash on collection</option><option>Card on collection</option>";
+    : type==="Collection"
+    ? "<option>Cash on collection</option><option>Card on collection</option>"
+    : "<option>Pay at restaurant (cash)</option><option>Pay at restaurant (card)</option>";
+  if (/card/i.test(prevPay)) $("#coPayment").selectedIndex = 1;
+  if (type==="Dine-in") buildDineTimeSlots();
   renderBasket();
 }
-$("#typeDelivery").onclick = ()=>setOrderType("Delivery");
-$("#typeCollection").onclick = ()=>setOrderType("Collection");
+document.querySelectorAll("[data-order-type]").forEach(b => b.onclick = ()=>setOrderType(b.dataset.orderType));
+/* dine-in date/time: today or later, slots inside opening hours */
+function londonDateISO(offsetDays=0){
+  const parts = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/London",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(Date.now()+offsetDays*86400000));
+  return parts; // YYYY-MM-DD
+}
+function buildDineTimeSlots(){
+  const dateEl = $("#coDineDate"), sel = $("#coDineTime");
+  const today = londonDateISO();
+  dateEl.min = today;
+  if (!dateEl.value || dateEl.value < today) dateEl.value = today;
+  const dow = new Date(dateEl.value + "T12:00:00").getDay();
+  const [o,c] = SITE_CONFIG.hours[dow];
+  const {mins} = londonNow();
+  let start = toMins(o);
+  if (dateEl.value === today) start = Math.max(start, Math.ceil((mins+45)/30)*30);
+  const prev = sel.value;
+  let opts = "";
+  for (let t=start; t<=toMins(c)-30; t+=30){
+    const v = String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");
+    opts += `<option value="${v}">${fmtTime(v)}</option>`;
+  }
+  sel.innerHTML = opts || `<option value="">No times left that day — please pick another date or call us</option>`;
+  if (prev && [...sel.options].some(x=>x.value===prev)) sel.value = prev;
+}
+$("#coDineDate").addEventListener("change", buildDineTimeSlots);
 function buildTimeSlots(){
   const {day, mins} = londonNow();
   const [o,c] = SITE_CONFIG.hours[day];
@@ -907,7 +974,7 @@ function buildTimeSlots(){
 }
 $("#checkoutBtn").onclick = () => {
   if (!basket.length){ toast("Your basket is empty"); return; }
-  closeBasket(); buildTimeSlots(); prefillCheckout(); renderBasket();
+  closeBasket(); buildTimeSlots(); buildDineTimeSlots(); prefillCheckout(); renderBasket();
   $("#checkoutModal").classList.add("open");
 };
 
@@ -925,6 +992,7 @@ function orderSummaryText(o){
     (o.orderType==="Delivery" ? `\nDelivery: ${money(o.deliveryFee)}` : "") +
     `\nTOTAL: ${money(o.total)} (${o.payment})` +
     `\n${o.orderType} · ${o.time}` +
+    (o.type==="dine-in" ? `\nDine-in: ${o.guests} guest${o.guests===1?"":"s"} on ${o.dineDate} at ${o.dineTime}${o.tablePreference ? " · " + o.tablePreference : ""}` : "") +
     (o.allergyNotes ? `\nAllergy/notes: ${o.allergyNotes}` : "");
 }
 $("#checkoutForm").addEventListener("submit", async e => {
@@ -940,6 +1008,15 @@ $("#checkoutForm").addEventListener("submit", async e => {
     ok = showErr("errAddress", address.length<5) && ok;
     ok = showErr("errPostcode", !checkPostcode(pc).ok) && ok;
   }
+  const guests = parseInt($("#coGuests").value, 10);
+  const dineDate = $("#coDineDate").value, dineTime = $("#coDineTime").value;
+  const tablePreference = $("#coTablePref").value.trim();
+  if (orderType==="Dine-in"){
+    ok = showErr("errGuests", !(guests>=1 && guests<=30)) && ok;
+    ok = showErr("errDineDate", !dineDate || dineDate < londonDateISO()) && ok;
+    buildDineTimeSlots();
+    ok = showErr("errDineTime", !$("#coDineTime").value) && ok;
+  }
   const t = totals();
   const minBad = orderType==="Delivery" && t.sub < SITE_CONFIG.minDeliveryOrder;
   $("#errMin").textContent = minBad ? `Minimum delivery order is £${SITE_CONFIG.minDeliveryOrder} — please add ${money(SITE_CONFIG.minDeliveryOrder - t.sub)} more, or choose collection.` : "";
@@ -947,11 +1024,19 @@ $("#checkoutForm").addEventListener("submit", async e => {
   if (!ok || minBad) return;
 
   const ref = "SG-" + Date.now().toString(36).toUpperCase().slice(-6);
+  const dineWhen = orderType==="Dine-in"
+    ? new Date(dineDate + "T12:00:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"}) + " " + fmtTime(dineTime)
+    : "";
   const order = {
     reference: ref, status: "new", orderType,
+    type: orderType==="Dine-in" ? "dine-in" : orderType.toLowerCase(),
     customer: { name, phone, email },
     address: orderType==="Delivery" ? address : "", postcode: orderType==="Delivery" ? pc : "",
-    time: $("#coTime").value, payment: $("#coPayment").value,
+    guests: orderType==="Dine-in" ? guests : null,
+    dineDate: orderType==="Dine-in" ? dineDate : "",
+    dineTime: orderType==="Dine-in" ? dineTime : "",
+    tablePreference: orderType==="Dine-in" ? tablePreference : "",
+    time: orderType==="Dine-in" ? dineWhen : $("#coTime").value, payment: $("#coPayment").value,
     allergyNotes: $("#coAllergy").value.trim(),
     items: basket.map(i=>({name:i.name, variant:i.variant, price:i.price, qty:i.qty, note:i.note})),
     subtotal: +t.sub.toFixed(2), discount: +t.disc.toFixed(2),
@@ -972,7 +1057,9 @@ $("#checkoutForm").addEventListener("submit", async e => {
       message: {
         subject: `New order ${ref} — ${money(order.total)} (${orderType})`,
         text: `New website order ${ref}\n${name} · ${phone}${email?" · "+email:""}\n` +
-              (orderType==="Delivery" ? `${address}, ${pc}\n` : "Collection\n") +
+              (orderType==="Delivery" ? `${address}, ${pc}\n`
+               : orderType==="Dine-in" ? `DINE-IN: ${guests} guest${guests===1?"":"s"} on ${dineDate} at ${dineTime}${tablePreference ? " · " + tablePreference : ""}\n`
+               : "Collection\n") +
               "\n" + orderSummaryText(order)
       }
     }).catch(err=>console.warn("mail doc failed", err));
@@ -1037,6 +1124,8 @@ function saveCustomerAndHistory(order, c){
         address: order.orderType==="Delivery" ? c.address : (savedCustomer()?.address || ""),
         postcode: order.orderType==="Delivery" ? c.pc : (savedCustomer()?.postcode || ""),
         orderType: order.orderType,
+        guests: order.guests || (savedCustomer()?.guests || 2),
+        tablePreference: order.tablePreference || (savedCustomer()?.tablePreference || ""),
         paymentMethod: /card/i.test(order.payment) ? "Card" : "Cash"
       }));
       const h = orderHistory().filter(o=>o.ref !== order.reference);
@@ -1056,16 +1145,19 @@ function prefillCheckout(){
   if (!$("#coEmail").value) $("#coEmail").value = c.email || "";
   if (!$("#coAddress").value) $("#coAddress").value = c.address || "";
   if (!$("#coPostcode").value && c.postcode){ $("#coPostcode").value = c.postcode; $("#basketPostcode").value = c.postcode; }
+  if (c.guests) $("#coGuests").value = c.guests;
+  if (c.tablePreference && !$("#coTablePref").value) $("#coTablePref").value = c.tablePreference;
   if (c.orderType) setOrderType(c.orderType);
-  if (c.paymentMethod) $("#coPayment").value = c.paymentMethod + (orderType==="Delivery" ? " on delivery" : " on collection");
+  if (c.paymentMethod) $("#coPayment").selectedIndex = /card/i.test(c.paymentMethod) ? 1 : 0;
 }
-function refillBasket(items){
+function refillBasket(items, type){
   for (const i of items){
     const key = i.name + "|" + (i.variant||"");
     const found = basket.find(b=>b.key===key);
     if (found) found.qty += i.qty;
     else basket.push({key, name:i.name, variant:i.variant||"", price:i.price, qty:i.qty, note:i.note||""});
   }
+  if (type) setOrderType(type);
   saveBasket(); toast("Basket refilled — check it and checkout"); openBasket();
 }
 function renderReorder(){
@@ -1093,7 +1185,7 @@ function renderReorder(){
     ${rows}
     <button type="button" class="clear-details" id="clearDetailsCard">Clear my details &amp; history</button>
   </div>`;
-  box.querySelectorAll("[data-reorder]").forEach(b=>b.onclick=()=>refillBasket(hist[+b.dataset.reorder].items));
+  box.querySelectorAll("[data-reorder]").forEach(b=>b.onclick=()=>refillBasket(hist[+b.dataset.reorder].items, hist[+b.dataset.reorder].orderType));
   $("#reorderDismiss").onclick = () => {
     localStorage.setItem("sg_reorder_dismissed", String(Date.now()));
     box.hidden = true; box.innerHTML = "";
@@ -1242,6 +1334,7 @@ async function loadSettings(){
     SITE_CONFIG = mergeSettings(DEFAULT_CONFIG, snap.data());
     discountApplied = localStorage.getItem("sg_discount") === SITE_CONFIG.discount.code && SITE_CONFIG.discount.enabled;
     applySettingsStatic();
+    applyOrderTypeSettings();
     renderOffers();
     renderTicker();
     renderHours();
