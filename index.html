@@ -103,9 +103,9 @@ section{padding:52px 0}
 .search-row input{flex:1;min-width:200px}
 .chip{background:var(--card);border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer;white-space:nowrap}
 .chip.on{background:var(--orange);border-color:var(--orange);color:#fff}
-.cat-pills{display:flex;gap:8px;overflow-x:auto;padding:12px 46px 10px;scroll-padding-inline:46px;scrollbar-width:thin;scrollbar-color:var(--copper) transparent;cursor:grab}
-.cat-pills::-webkit-scrollbar{height:6px}
-.cat-pills::-webkit-scrollbar-thumb{background:var(--copper);border-radius:99px}
+.cat-pills{display:flex;gap:8px;overflow-x:auto;padding:12px 54px 8px;scroll-padding-inline:54px;scrollbar-width:thin;scrollbar-color:rgba(201,122,63,.45) transparent;cursor:grab}
+.cat-pills::-webkit-scrollbar{height:3px}
+.cat-pills::-webkit-scrollbar-thumb{background:rgba(201,122,63,.45);border-radius:99px}
 .cat-pills::-webkit-scrollbar-track{background:transparent}
 @media(max-width:760px){.cat-pills{padding-inline:2px;scroll-padding-inline:2px}}
 /* horizontal scrollers: arrows + drag (desktop) */
@@ -209,9 +209,9 @@ section[id]{scroll-margin-top:82px}
 .cat-acc.open .chev{transform:rotate(180deg)}
 .cat-acc-body{padding:4px 16px 20px}
 .cat-acc-body[hidden]{display:none}
-.best-row{display:flex;gap:16px;overflow-x:auto;padding:4px 46px 16px;scroll-padding-inline:46px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--copper) transparent;cursor:grab}
-.best-row::-webkit-scrollbar{height:6px}
-.best-row::-webkit-scrollbar-thumb{background:var(--copper);border-radius:99px}
+.best-row{display:flex;gap:16px;overflow-x:auto;padding:4px 54px 14px;scroll-padding-inline:54px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:rgba(201,122,63,.45) transparent;cursor:grab}
+.best-row::-webkit-scrollbar{height:3px}
+.best-row::-webkit-scrollbar-thumb{background:rgba(201,122,63,.45);border-radius:99px}
 .best-row::-webkit-scrollbar-track{background:transparent}
 @media(max-width:760px){.best-row{padding-inline:2px;scroll-padding-inline:2px}}
 .best-row .item{min-width:250px;max-width:250px;scroll-snap-align:start}
@@ -782,7 +782,10 @@ function renderCategoryNav(){
   $("#menuCount").textContent = MENU.length + " dishes across " + categories.length + " categories — search, filter, tap Add.";
 }
 renderCategoryNav();
-$("#searchInput").addEventListener("input", e=>{ searchQ = e.target.value.trim().toLowerCase(); renderMenu(); if (searchQ) scrollToResults(); });
+$("#searchInput").addEventListener("input", e=>{ searchQ = e.target.value.trim().toLowerCase();
+  /* while searching, no category pill is "selected" */
+  $("#catPills").querySelectorAll(".chip").forEach(x=>x.classList.toggle("on", !searchQ && x.dataset.cat==="All"));
+  renderMenu(); if (searchQ) scrollToResults(); });
 document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{
   const f = b.dataset.filter;
   activeFilters.has(f) ? activeFilters.delete(f) : activeFilters.add(f);
