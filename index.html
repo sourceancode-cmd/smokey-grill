@@ -1,880 +1,895 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smokey Grill Stalham — Indian Curries, Tandoori, Burgers, Kebabs & Pizzas</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bebas+Neue&family=Poppins:wght@300;400;500;600;700;800&family=Rye&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smokey Grill Stalham — Indian Curries, Tandoori, Kebabs, Burgers &amp; Pizzas | Order Online</title>
+<meta name="description" content="Order direct from Smokey Grill, 109 High St, Stalham NR12 9BB. 200+ dishes: Indian curries, tandoori grills, kebabs, burgers, pizzas and wraps. Delivery &amp; collection, open 7 days including bank holidays. Call 01692 780 789.">
+<meta property="og:title" content="Smokey Grill Stalham — Order Online">
+<meta property="og:description" content="Indian curries, tandoori, kebabs, burgers &amp; pizzas in Stalham. Order direct and save. Open 7 days including bank holidays.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="logo.png">
+<link rel="icon" href="favicon.png" type="image/png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Smokey Grill Stalham","servesCuisine":["Indian","Tandoori","Kebab","Burger","Pizza"],"telephone":"+44 1692 780 789","email":"info@smokeygrill.uk","priceRange":"££","address":{"@type":"PostalAddress","streetAddress":"109 High St","addressLocality":"Stalham","addressRegion":"Norwich","postalCode":"NR12 9BB","addressCountry":"GB"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.4","reviewCount":"97"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Saturday","Sunday"],"opens":"13:00","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"15:00","closes":"23:00"}]}
+</script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{
-  --blue:#2596d4; --blue-dark:#1b76ab; --blue-deep:#0e1a28;
-  --dark:#0b131c; --card:#122234; --card-2:#182d44;
-  --gold:#f2d238; --gold-dark:#d4b82a;
-  --text:#e8eef5; --muted:#9ab0c7; --white:#fff;
-}
+:root{--bg:#14100d;--bg2:#1d1712;--card:#241b14;--cream:#f7ead9;--muted:#cbb99f;--orange:#f07300;--copper:#c97b3f;--gold:#ffb347;--green:#3fae5a;--red:#d64541;--line:#3a2c20;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Poppins',sans-serif;background:var(--dark);color:var(--text);line-height:1.6;overflow-x:hidden}
-a{text-decoration:none;color:inherit}
-img{max-width:100%;display:block}
-
-/* ===== MARQUEE TOPBAR ===== */
-.marquee{background:var(--blue);border-bottom:2px solid rgba(255,255,255,.2);overflow:hidden;padding:8px 0}
-.marquee-track{display:flex;width:max-content;animation:scroll 38s linear infinite}
-.marquee-track span{padding:0 26px;color:#fff;font-size:.78rem;font-weight:600;white-space:nowrap}
-.marquee:hover .marquee-track{animation-play-state:paused}
-@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-
-/* ===== NAVBAR ===== */
-nav{background:var(--blue);padding:12px 36px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:200;box-shadow:0 4px 16px rgba(0,0,0,.25);flex-wrap:wrap;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;cursor:pointer}
-.brand-logo{width:54px;height:54px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.25);flex-shrink:0;position:relative;overflow:hidden}
-.brand-logo svg{width:46px;height:46px}
-.brand-text{font-family:'Rye',serif;font-size:1.25rem;color:#fff;line-height:1;text-shadow:0 2px 4px rgba(0,0,0,.35)}
-.brand-text small{display:block;font-family:'Poppins',sans-serif;font-size:.58rem;letter-spacing:2px;text-align:center;color:var(--gold);font-weight:700;margin-top:2px}
-.nav-links{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
-.nav-links a{font-weight:700;font-size:.9rem;color:#fff;transition:.2s;cursor:pointer;padding:4px 0;border-bottom:2px solid transparent}
-.nav-links a:hover,.nav-links a.active{color:var(--gold);border-bottom-color:var(--gold)}
-.nav-actions{display:flex;align-items:center;gap:12px}
-.btn-order-nav{background:var(--gold);color:#111!important;padding:10px 22px;border-radius:10px;font-weight:800;font-size:.9rem;box-shadow:0 4px 12px rgba(0,0,0,.2);transition:.2s;border:none;cursor:pointer;font-family:inherit}
-.btn-order-nav:hover{background:#fff;transform:translateY(-2px)}
-.cart-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;font-size:1.1rem}
-.cart-badge{position:absolute;top:-5px;right:-5px;background:var(--gold);color:#111;font-size:.68rem;font-weight:800;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-
-/* ===== VIEWS / SPA PAGES ===== */
-.view{display:none}
-.view.active{display:block;animation:fadeIn .35s ease}
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-
-/* ===== HERO ===== */
-.hero{background:linear-gradient(rgba(11,19,28,.78),rgba(11,19,28,.88)),url('https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;min-height:74vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 20px;position:relative}
-.hero-inner{max-width:820px}
-.badge{display:inline-block;background:rgba(37,150,212,.25);border:1px solid var(--blue);color:#7dd3fc;padding:5px 18px;border-radius:30px;font-size:.76rem;font-weight:700;letter-spacing:1.5px;margin-bottom:16px;text-transform:uppercase}
-.hero h1{font-family:'Alfa Slab One',serif;font-size:clamp(2.5rem,6vw,4.6rem);font-weight:400;line-height:1.1;margin-bottom:14px;color:#fff;text-shadow:0 4px 16px rgba(0,0,0,.5)}
-.hero h1 span{color:var(--gold)}
-.hero p{font-size:clamp(.95rem,2vw,1.15rem);max-width:600px;margin:0 auto 26px;color:#dbeafe}
-.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.btn{padding:13px 30px;border-radius:10px;font-weight:800;font-size:.94rem;transition:.25s;display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:none;font-family:inherit}
-.btn-gold{background:var(--gold);color:#111;box-shadow:0 6px 20px rgba(242,210,56,.35)}
-.btn-gold:hover{background:#fff;transform:translateY(-2px)}
-.btn-blue{background:var(--blue);color:#fff}
-.btn-blue:hover{background:var(--blue-dark);transform:translateY(-2px)}
-.btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
-.btn-outline:hover{background:#fff;color:#111}
-.hero-meta{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:28px;font-size:.84rem;color:#cbd5e1}
-.hero-meta span{background:rgba(255,255,255,.08);padding:5px 14px;border-radius:20px}
-
-/* ===== STATS ===== */
-.stats{background:var(--blue-deep);display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
-.stat{background:var(--dark);padding:26px 16px;text-align:center}
-.stat b{display:block;font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--gold);letter-spacing:1px;line-height:1}
-.stat span{font-size:.82rem;color:var(--muted)}
-
-/* ===== SECTION COMMON ===== */
-section{padding:70px 20px}
-.container{max-width:1160px;margin:0 auto}
-.eyebrow{text-align:center;color:var(--blue);font-weight:700;letter-spacing:2px;font-size:.78rem;text-transform:uppercase;margin-bottom:8px}
-h2.sec-title{font-family:'Alfa Slab One',serif;text-align:center;font-size:clamp(1.8rem,4.2vw,2.9rem);font-weight:400;color:#fff;margin-bottom:12px;line-height:1.2}
-.sub{text-align:center;color:var(--muted);max-width:660px;margin:0 auto 38px;font-size:.96rem}
-
-/* ===== MENU SECTION (DARK WITH BG) ===== */
-.menu-sec{background:linear-gradient(rgba(11,19,28,.90),rgba(11,19,28,.94)),url('https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1400&q=80') center/cover fixed}
-.cat-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:34px}
-.cat-tab{padding:10px 18px;border-radius:6px;border:none;background:#1e293b;color:#cbd5e1;font-weight:700;font-size:.8rem;cursor:pointer;transition:.2s;text-transform:uppercase;letter-spacing:.5px;font-family:inherit}
-.cat-tab:hover{background:var(--blue)}
-.cat-tab.active{background:var(--blue);color:#fff;box-shadow:0 4px 14px rgba(37,150,212,.4)}
-.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(460px,1fr));gap:22px}
-.menu-item{background:rgba(15,23,34,.88);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:14px;display:flex;gap:16px;align-items:center;transition:.25s}
-.menu-item:hover{border-color:var(--blue);transform:translateY(-3px)}
-.menu-item img{width:96px;height:96px;object-fit:cover;border-radius:8px;flex-shrink:0;background:#1e293b}
-.menu-item-body{flex:1;min-width:0}
-.menu-item-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px dotted rgba(255,255,255,.2);padding-bottom:6px;margin-bottom:6px}
-.menu-item h3{font-family:'Alfa Slab One',serif;font-size:1.05rem;font-weight:400;color:#fff}
-.menu-item .price{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;color:var(--gold);letter-spacing:.5px;white-space:nowrap}
-.menu-item p{font-size:.82rem;color:var(--muted);padding-right:44px}
-.add-btn{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#111;border:none;font-size:1.1rem;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.2s}
-.add-btn:hover{background:#fff;transform:scale(1.08)}
-
-/* ===== ABOUT / WHY ===== */
-.why-sec{background:var(--blue-deep)}
-.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.why-card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:28px 24px;text-align:center;transition:.25s}
-.why-card:hover{border-color:var(--blue);transform:translateY(-5px)}
-.why-card .emoji{font-size:2.8rem;margin-bottom:12px}
-.why-card h3{font-family:'Alfa Slab One',serif;font-size:1.08rem;font-weight:400;color:#fff;margin-bottom:8px}
-.why-card p{font-size:.86rem;color:var(--muted)}
-
-/* ===== OFFERS VIEW ===== */
-.offers-hero{background:linear-gradient(rgba(11,19,28,.55),rgba(11,19,28,.75)),url('https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=1600&q=80') center/cover;padding:80px 20px;text-align:center}
-.wed-banner{background:var(--blue-deep);padding:60px 20px}
-.wed-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;max-width:1000px;margin:0 auto}
-.wed-img{position:relative;border-radius:16px;overflow:hidden;border:3px solid var(--blue)}
-.wed-img img{width:100%;height:340px;object-fit:cover}
-.wed-circle{position:absolute;top:16px;right:16px;width:110px;height:110px;border-radius:50%;background:var(--blue);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:.78rem;text-align:center;line-height:1.2;box-shadow:0 6px 20px rgba(0,0,0,.4);transform:rotate(8deg)}
-.wed-text h3{font-family:'Alfa Slab One',serif;font-size:clamp(1.6rem,3.5vw,2.4rem);color:#fff;margin-bottom:14px;line-height:1.2}
-.wed-text h3 span{color:var(--gold);text-decoration:underline}
-.deals-sec{background:linear-gradient(180deg,#1b82c4,#125d8e);padding:60px 20px}
-.deals-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:start;max-width:1080px;margin:0 auto}
-.deal-cards{display:flex;flex-direction:column;gap:14px}
-.deal-card{background:rgba(255,255,255,.12);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:16px 18px;display:flex;gap:14px;align-items:center}
-.deal-icon{width:52px;height:52px;border-radius:10px;background:var(--gold);color:#111;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
-.deal-card h4{font-size:.95rem;font-weight:800;color:#fff;margin-bottom:3px}
-.deal-card p{font-size:.8rem;color:#e0f2fe}
-
-/* ===== GALLERY VIEW ===== */
-.gallery-banner{background:linear-gradient(rgba(11,19,28,.65),rgba(11,19,28,.75)),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80') center/cover;padding:80px 20px;text-align:center}
-.gallery-banner-box{background:rgba(18,34,52,.72);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:44px 28px;max-width:780px;margin:0 auto}
-.gallery-banner h1{font-family:'Alfa Slab One',serif;font-size:clamp(2.2rem,5vw,3.6rem);color:#fff;margin-bottom:10px}
-.gallery-banner h1 span{color:var(--blue);text-shadow:0 0 18px rgba(37,150,212,.6)}
-.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.gallery-item{border-radius:12px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;position:relative;border:1px solid rgba(255,255,255,.08)}
-.gallery-item img{width:100%;height:100%;object-fit:cover;transition:.4s}
-.gallery-item:hover img{transform:scale(1.08)}
-.gallery-item::after{content:'🔍';position:absolute;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;font-size:1.6rem;opacity:0;transition:.2s}
-.gallery-item:hover::after{opacity:1}
-
-/* ===== REVIEWS (GOOGLE STYLE) ===== */
-.reviews-sec{background:var(--dark)}
-.google-head{background:#2b333e;border-radius:12px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;max-width:1000px;margin:0 auto 22px;border:1px solid rgba(255,255,255,.1)}
-.google-head h4{font-size:1rem;color:#fff}
-.google-head .stars{color:#fbbc04;font-size:1rem}
-.btn-google{background:#1a73e8;color:#fff;padding:8px 16px;border-radius:8px;font-weight:700;font-size:.82rem}
-.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:1040px;margin:0 auto}
-.review-card{background:#2b333e;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:20px;position:relative}
-.review-card .quote{font-size:1.8rem;color:rgba(255,255,255,.25);line-height:1;margin-bottom:4px}
-.review-card .stars{color:#fbbc04;font-size:.95rem;margin-bottom:6px}
-.review-card p{font-size:.85rem;color:#e2e8f0;font-style:italic;margin-bottom:14px}
-.review-card .g-logo{position:absolute;bottom:14px;right:14px;font-weight:800;color:#4285f4;font-size:1rem}
-.review-author{font-weight:800;font-size:.8rem;color:#fff;text-transform:uppercase}
-.review-date{font-size:.72rem;color:#94a3b8}
-
-/* ===== CONTACT + MAP + HOURS ===== */
-.contact-sec{background:var(--blue-deep)}
-.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
-.info-list{list-style:none;margin:20px 0}
-.info-list li{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
-.info-icon{width:36px;height:36px;border-radius:8px;background:rgba(37,150,212,.2);border:1px solid rgba(37,150,212,.4);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--blue);font-size:1rem}
-.info-list small{display:block;color:var(--blue);font-weight:700;font-size:.7rem;letter-spacing:1px;text-transform:uppercase}
-.info-list strong{font-size:.92rem;color:#fff}
-.hours-box{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:22px;margin-top:22px}
-.hours-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.15);font-size:.86rem}
-.hours-row:last-child{border-bottom:none}
-.hours-row b{color:#fff}
-.form-box{background:var(--card);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:28px}
-.form-box h3{font-family:'Alfa Slab One',serif;font-size:1.35rem;color:#fff;margin-bottom:6px}
-.form-box input,.form-box select,.form-box textarea{width:100%;background:#1c2d42;border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:11px 14px;color:#fff;font-family:inherit;font-size:.88rem;margin-bottom:12px;outline:none}
-.form-box input:focus,.form-box select:focus,.form-box textarea:focus{border-color:var(--blue)}
-.map-wrap{margin-top:20px;border-radius:12px;overflow:hidden;border:2px solid var(--blue);height:260px}
-.map-wrap iframe{width:100%;height:100%;border:0;filter:grayscale(0.2) contrast(1.05)}
-
-/* ===== FOOTER ===== */
-footer{background:#070d14;padding:50px 20px 24px;border-top:2px solid rgba(37,150,212,.3)}
-.footer-grid{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr 1.2fr;gap:36px}
-.footer-brand p{font-size:.85rem;color:var(--muted);margin:12px 0}
-.socials{display:flex;gap:8px;margin-top:12px}
-.socials a{width:34px;height:34px;border-radius:8px;background:#152538;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.9rem;transition:.2s}
-.socials a:hover{background:var(--blue)}
-.footer-col h4{color:var(--gold);font-size:.9rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
-.quick-links{list-style:none}
-.quick-links li{margin-bottom:8px}
-.quick-links a{color:var(--muted);font-size:.88rem;transition:.2s;cursor:pointer}
-.quick-links a:hover{color:var(--gold);padding-left:4px}
-.footer-hours-box{background:var(--card);border-radius:10px;padding:16px;margin-top:12px;font-size:.82rem}
-.footer-hours-box p{margin-bottom:5px;color:#cbd5e1}
-.footer-hours-box b{color:var(--gold)}
-.footer-bottom{max-width:1160px;margin:36px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.82rem;color:#8aa0b8}
-.footer-bottom a{color:var(--gold);font-weight:700}
-
-/* ===== FLOATING CART ===== */
-.float-cart{position:fixed;bottom:22px;right:22px;width:54px;height:54px;border-radius:12px;background:var(--blue);color:#fff;border:none;font-size:1.4rem;cursor:pointer;box-shadow:0 8px 24px rgba(37,150,212,.5);z-index:180;display:flex;align-items:center;justify-content:center;transition:.2s}
-.float-cart:hover{transform:scale(1.08)}
-
-/* ===== MODAL (ORDER & BOOKING SCHEDULE) ===== */
-.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(4px);z-index:500;display:none;align-items:center;justify-content:center;padding:16px}
-.modal-backdrop.open{display:flex}
-.modal{background:#122234;border:1px solid rgba(37,150,212,.4);border-radius:16px;max-width:540px;width:100%;max-height:92vh;overflow-y:auto;padding:26px;position:relative;color:#fff}
-.modal h3{font-family:'Alfa Slab One',serif;font-size:1.4rem;margin-bottom:6px;color:var(--gold)}
-.modal-close{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.1);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem}
-.order-type-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0}
-.type-btn{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:#1a2d44;color:#cbd5e1;font-weight:700;font-size:.8rem;cursor:pointer;font-family:inherit;text-align:center}
-.type-btn.active{background:var(--blue);border-color:var(--blue);color:#fff}
-.schedule-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.modal label{display:block;font-size:.76rem;color:var(--muted);margin-bottom:4px;font-weight:600}
-.modal input,.modal select,.modal textarea{width:100%;background:#1c2d42;border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:10px 12px;color:#fff;font-family:inherit;font-size:.86rem;margin-bottom:10px}
-.cart-summary{background:#0e1a28;border-radius:10px;padding:14px;margin:12px 0;font-size:.85rem}
-.cart-line{display:flex;justify-content:space-between;margin-bottom:6px}
-.cart-total{border-top:1px solid rgba(255,255,255,.15);padding-top:8px;font-weight:800;color:var(--gold);font-size:1rem}
-
-/* ===== LIGHTBOX ===== */
-.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:600;display:none;align-items:center;justify-content:center;padding:20px}
-.lightbox.open{display:flex}
-.lightbox img{max-width:92vw;max-height:88vh;border-radius:10px}
-
-/* ===== RESPONSIVE ===== */
-@media(max-width:900px){
-  .wed-grid,.deals-grid,.contact-wrap,.footer-grid{grid-template-columns:1fr}
-  .menu-grid{grid-template-columns:1fr}
-}
-@media(max-width:768px){
-  nav{padding:10px 16px}
-  .nav-links{display:none}
-  .brand-text{font-size:1rem}
-}
-@media(max-width:520px){
-  .schedule-grid,.order-type-row{grid-template-columns:1fr}
-  .menu-item img{width:78px;height:78px}
-}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--cream);line-height:1.55}
+a{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.15}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 24px;font-size:1rem;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:linear-gradient(135deg,var(--orange),#c24e00);color:#fff}
+.btn-ghost{background:transparent;color:var(--cream);border:2px solid var(--copper)}
+.btn svg{width:18px;height:18px;flex:none}
+/* intro */
+#intro{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse at 50% 65%,#2a1a0e,#14100d 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:opacity .5s}
+#intro.hide{opacity:0;pointer-events:none}
+#intro svg{width:min(300px,70vw)}
+#intro .flame{transform-origin:50% 90%;animation:flick 0.9s ease-in-out infinite alternate}
+#intro .smoke{opacity:0;animation:rise 2s ease-out forwards}
+#intro .smoke.s2{animation-delay:.35s}#intro .smoke.s3{animation-delay:.7s}
+@keyframes flick{from{transform:scaleY(1) rotate(-2deg)}to{transform:scaleY(1.12) rotate(2deg)}}
+@keyframes rise{0%{opacity:0;transform:translateY(14px)}30%{opacity:.85}100%{opacity:0;transform:translateY(-46px)}}
+#intro img{width:130px;height:130px;border-radius:50%;animation:pop .8s ease .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+#intro p{letter-spacing:.35em;text-transform:uppercase;color:var(--gold);font-size:.8rem}
+#skipIntro{position:absolute;top:18px;right:18px;background:none;border:1px solid var(--copper);color:var(--cream);border-radius:999px;padding:8px 18px;cursor:pointer}
+/* ticker */
+.ticker{background:linear-gradient(90deg,#8a3a00,var(--orange),#8a3a00);color:#fff;overflow:hidden;font-weight:600;font-size:.92rem}
+.ticker-track{display:flex;width:max-content;animation:tick 38s linear infinite}
+.ticker:hover .ticker-track,.ticker.paused .ticker-track{animation-play-state:paused}
+.ticker span{padding:8px 26px;white-space:nowrap;display:inline-flex;gap:8px;align-items:center}
+.ticker a{color:#fff}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* header */
+header{position:sticky;top:0;z-index:100;background:rgba(20,16,13,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.header-in{display:flex;align-items:center;gap:14px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--cream)}
+.brand img{width:52px;height:52px;border-radius:50%}
+.brand b{font-size:1.15rem;letter-spacing:.02em;display:block;line-height:1.1}
+.brand small{color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:.65rem}
+nav.main{margin-left:auto;display:flex;gap:22px}
+nav.main a{color:var(--cream);text-decoration:none;font-weight:600}
+nav.main a:hover{color:var(--gold)}
+.head-actions{display:flex;gap:10px;margin-left:auto}
+nav.main+.head-actions{margin-left:0}
+.icon-btn{position:relative;display:inline-flex;align-items:center;gap:7px;background:var(--card);color:var(--cream);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer;text-decoration:none;font-size:.95rem}
+.icon-btn svg{width:18px;height:18px}
+#basketCount{background:var(--orange);color:#fff;border-radius:999px;min-width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-size:.8rem;padding:0 6px}
+@media(max-width:760px){nav.main{display:none}.brand b{font-size:1rem}.call-label{display:none}}
+/* hero */
+.hero{position:relative;padding:64px 0 56px;background:linear-gradient(100deg,rgba(20,16,13,.94) 30%,rgba(20,16,13,.55)),url('https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-masala-1776847613972-01-300x300.webp') center/cover}
+.hero .eyebrow{color:var(--gold);letter-spacing:.3em;text-transform:uppercase;font-size:.78rem;font-weight:700}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);margin:12px 0}
+.hero h1 em{color:var(--orange);font-style:normal}
+.hero p.lead{max-width:560px;color:var(--muted);font-size:1.1rem}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 20px}
+.pills{display:flex;gap:10px;flex-wrap:wrap}
+.pill{background:rgba(36,27,20,.9);border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-size:.9rem;font-weight:600}
+.pill .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:7px}
+.pill.closed .dot{background:var(--red)}
+.postcode-box{margin-top:26px;background:rgba(29,23,18,.95);border:1px solid var(--line);border-radius:var(--radius);padding:16px;max-width:560px}
+.postcode-box label{font-weight:700;display:block;margin-bottom:8px}
+.postcode-row{display:flex;gap:10px}
+input,select,textarea{width:100%;background:#171310;border:1px solid var(--line);color:var(--cream);border-radius:10px;padding:12px 14px;font-size:1rem;font-family:inherit}
+#postcodeResult{margin-top:10px;font-weight:600}
+section{padding:52px 0}
+.sec-head{text-align:center;margin-bottom:30px}
+.sec-head .eyebrow{color:var(--orange);letter-spacing:.3em;text-transform:uppercase;font-size:.75rem;font-weight:700}
+.sec-head h2{font-size:clamp(1.7rem,4vw,2.5rem);margin-top:8px}
+.sec-head p{color:var(--muted);max-width:620px;margin:10px auto 0}
+.grid{display:grid;gap:18px}
+.offers{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.offer{background:linear-gradient(150deg,var(--card),#2e1d10);border:1px solid var(--copper);border-radius:var(--radius);padding:24px}
+.offer .tag{color:var(--gold);font-weight:800;letter-spacing:.15em;text-transform:uppercase;font-size:.72rem}
+.offer h3{margin:8px 0;font-size:1.3rem}
+.offer p{color:var(--muted)}
+.offer .code{display:inline-block;margin-top:12px;border:1px dashed var(--gold);color:var(--gold);border-radius:8px;padding:5px 12px;font-weight:800;letter-spacing:.1em}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.tile{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);cursor:pointer;background:var(--card);text-align:left;color:var(--cream);padding:0;font:inherit}
+.tile img{width:100%;height:110px;object-fit:cover;display:block}
+.tile span{display:block;padding:10px 12px;font-weight:700;font-size:.95rem}
+.tile:hover{border-color:var(--orange)}
+/* menu */
+.menu-tools{position:sticky;top:73px;z-index:90;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line)}
+.search-row{display:flex;gap:10px;flex-wrap:wrap}
+.search-row input{flex:1;min-width:200px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.cat-pills{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+.cat-pills::-webkit-scrollbar{display:none}
+.cat-title{font-size:1.5rem;margin:34px 0 16px;color:var(--gold)}
+.items{grid-template-columns:repeat(auto-fill,minmax(255px,1fr))}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.item img{width:100%;height:160px;object-fit:cover}
+.item-body{padding:15px;display:flex;flex-direction:column;gap:7px;flex:1}
+.item h3{font-size:1.05rem}
+.item .desc{color:var(--muted);font-size:.9rem;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag2{font-size:.72rem;font-weight:700;border-radius:999px;padding:3px 9px;background:#33261a;color:var(--gold)}
+.tag2.veg{background:#17301d;color:#7ed491}
+.item-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-weight:800;font-size:1.08rem}
+.add-btn{background:var(--orange);color:#fff;border:0;border-radius:999px;padding:9px 20px;font-weight:800;cursor:pointer}
+.add-btn:hover{background:#c24e00}
+.empty-msg{text-align:center;color:var(--muted);padding:40px 0}
+/* drawer & modals */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:150;display:none}
+.overlay.open{display:block}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,94vw);background:var(--bg2);z-index:160;transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.drawer.open{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px;border-bottom:1px solid var(--line)}
+.drawer-body{overflow-y:auto;padding:16px 18px;flex:1}
+.drawer-foot{padding:16px 18px;border-top:1px solid var(--line)}
+.x-btn{background:none;border:1px solid var(--line);color:var(--cream);border-radius:50%;width:38px;height:38px;font-size:1.1rem;cursor:pointer;flex:none}
+.b-line{display:flex;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
+.b-line .info{flex:1}
+.b-line .variant{color:var(--gold);font-size:.88rem;font-weight:600}
+.qty{display:inline-flex;align-items:center;gap:10px;margin-top:7px}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--copper);background:none;color:var(--cream);font-size:1.05rem;cursor:pointer}
+.b-line input{margin-top:8px;padding:8px 10px;font-size:.88rem}
+.remove{background:none;border:0;color:var(--red);cursor:pointer;font-weight:700;padding:0}
+.totals{margin-top:14px;display:grid;gap:6px}
+.totals div{display:flex;justify-content:space-between}
+.totals .grand{font-size:1.2rem;font-weight:800;border-top:1px solid var(--line);padding-top:10px}
+.totals .disc{color:#7ed491}
+.progress{height:9px;background:#33261a;border-radius:99px;overflow:hidden;margin:8px 0}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--copper),var(--orange));transition:width .3s}
+.modal{position:fixed;inset:0;z-index:170;display:none;align-items:center;justify-content:center;padding:14px}
+.modal.open{display:flex}
+.modal-box{background:var(--bg2);border:1px solid var(--line);border-radius:20px;width:min(560px,100%);max-height:92dvh;overflow-y:auto;padding:24px;position:relative}
+.modal-box h2{margin-bottom:6px}
+.modal-box .sub{color:var(--muted);margin-bottom:16px}
+.variant-opt{display:flex;justify-content:space-between;align-items:center;width:100%;background:var(--card);border:1px solid var(--line);color:var(--cream);border-radius:12px;padding:15px 17px;margin-bottom:10px;cursor:pointer;font-size:1rem;font-weight:600;text-align:left}
+.variant-opt:hover,.variant-opt.sel{border-color:var(--orange);background:#2e1d10}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;margin-bottom:6px}
+.field .err{color:#ff9d99;font-size:.88rem;margin-top:5px;display:none}
+.toggle-row{display:flex;gap:10px;margin-bottom:18px}
+.toggle-row button{flex:1;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--cream);font-weight:800;cursor:pointer;font-size:1rem}
+.toggle-row button.on{background:var(--orange);color:#fff;border-color:var(--orange)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+.confirm-icon{width:70px;height:70px;border-radius:50%;background:#17301d;color:#7ed491;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.confirm-icon svg{width:36px;height:36px}
+/* info sections */
+.info-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.card h3{margin-bottom:12px;color:var(--gold)}
+.hours-table{width:100%;border-collapse:collapse}
+.hours-table td{padding:7px 0;border-bottom:1px solid var(--line)}
+.hours-table td:last-child{text-align:right;font-weight:700}
+.hours-table tr.today td{color:var(--gold)}
+iframe.map{width:100%;height:300px;border:0;border-radius:var(--radius)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin-top:9px}
+footer{border-top:1px solid var(--line);padding:38px 0 90px;color:var(--muted);text-align:center}
+footer img{width:74px;height:74px;border-radius:50%;margin-bottom:12px}
+.mobile-bar{position:fixed;bottom:0;left:0;right:0;z-index:95;display:none;gap:10px;padding:10px 14px;background:rgba(20,16,13,.97);border-top:1px solid var(--line)}
+.mobile-bar a,.mobile-bar button{flex:1;justify-content:center}
+@media(max-width:760px){.mobile-bar{display:flex}section{padding:40px 0}.menu-tools{top:73px}}
+.toast{position:fixed;bottom:86px;left:50%;transform:translate(-50%,20px);background:#2e1d10;border:1px solid var(--orange);color:var(--cream);padding:12px 22px;border-radius:999px;z-index:180;opacity:0;pointer-events:none;transition:.3s;font-weight:700}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
-
-<!-- TOP MARQUEE -->
-<div class="marquee">
-  <div class="marquee-track">
-    <span>🕒 Open 7 Days · 12pm–11pm</span>
-    <span>📞 01692 780 789</span>
-    <span>🛵 Delivery Available</span>
-    <span>📍 109 High Street, Stalham NR12 9BB</span>
-    <span>🎉 Open On Bank Holidays</span>
-    <span>🛒 Order Online On Our Website</span>
-    <span>🛍️ Takeaway Available</span>
-    <span>🍽️ Lunch Menu Available</span>
-    <span>⚠️ Have Allergy Concerns? Call Us: 01692 780 789</span>
-    <span>🕒 Open 7 Days · 12pm–11pm</span>
-    <span>📞 01692 780 789</span>
-    <span>🛵 Delivery Available</span>
-    <span>📍 109 High Street, Stalham NR12 9BB</span>
-    <span>🎉 Open On Bank Holidays</span>
-    <span>🛒 Order Online On Our Website</span>
-    <span>🛍️ Takeaway Available</span>
-    <span>🍽️ Lunch Menu Available</span>
-    <span>⚠️ Have Allergy Concerns? Call Us: 01692 780 789</span>
-  </div>
+<!-- INTRO -->
+<div id="intro" role="dialog" aria-label="Welcome to Smokey Grill Stalham">
+  <button id="skipIntro" type="button">Skip</button>
+  <svg viewBox="0 0 300 220" aria-hidden="true">
+    <path class="smoke" d="M120 78 q-14-24 2-40 q14-14 4-32" fill="none" stroke="#cbb99f" stroke-width="5" stroke-linecap="round"/>
+    <path class="smoke s2" d="M152 74 q-12-26 4-42 q14-14 4-30" fill="none" stroke="#f7ead9" stroke-width="5" stroke-linecap="round"/>
+    <path class="smoke s3" d="M184 78 q-14-24 2-40 q14-14 4-32" fill="none" stroke="#cbb99f" stroke-width="5" stroke-linecap="round"/>
+    <g class="flame">
+      <path d="M150 60 q34 40 20 74 q-8 20-20 20 q-12 0-20-20 q-14-34 20-74z" fill="#f07300"/>
+      <path d="M150 96 q18 22 10 42 q-4 10-10 10 q-6 0-10-10 q-8-20 10-42z" fill="#ffb347"/>
+    </g>
+    <path d="M55 150 h190 q-10 46-95 46 q-85 0-95-46z" fill="none" stroke="#c97b3f" stroke-width="6"/>
+    <path d="M55 150 q-26-4-24-20 q2-14 24-8 M245 150 q26-4 24-20 q-2-14-24-8" fill="none" stroke="#c97b3f" stroke-width="6" stroke-linecap="round"/>
+    <path d="M95 208 q55 12 110 0" fill="none" stroke="#f07300" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+  <img src="logo.png" alt="Smokey Grill Stalham logo">
+  <p>Smokey Grill · Stalham</p>
 </div>
 
-<!-- NAVBAR WITH LOGO -->
-<nav>
-  <div class="brand" onclick="showView('home')">
-    <div class="brand-logo">
-      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-        <path d="M32 6C28 16 18 20 18 33c0 8 6 15 14 15s14-7 14-15c0-7-4-11-7-15-1 5-3 7-5 9 2-8-1-15-2-21z" fill="#e11d48"/>
-        <path d="M32 24c-2 5-6 8-6 13 0 4 3 7 6 7s6-3 6-7c0-4-3-7-6-13z" fill="#f2d238"/>
-        <circle cx="32" cy="48" r="11" fill="#111" stroke="#f2d238" stroke-width="2"/>
-        <text x="32" y="52" text-anchor="middle" fill="#f2d238" font-size="9" font-weight="900" font-family="Arial">SG</text>
-      </svg>
-    </div>
-    <div class="brand-text">Smokey Grill<small>STALHAM</small></div>
-  </div>
+<!-- TICKER -->
+<div class="ticker" id="ticker" aria-label="Restaurant information"><div class="ticker-track" id="tickerTrack"></div></div>
 
-  <div class="nav-links" id="navLinks">
-    <a onclick="showView('home')" id="nav-home" class="active">Home</a>
-    <a onclick="showView('menu')" id="nav-menu">Our Menu</a>
-    <a onclick="showView('offers')" id="nav-offers">Our Offers</a>
-    <a onclick="showView('gallery')" id="nav-gallery">Gallery</a>
-    <a onclick="showView('contact')" id="nav-contact">Contact Us</a>
-  </div>
-
-  <div class="nav-actions">
-    <button class="btn-order-nav" onclick="openOrderModal('Delivery')">ORDER ONLINE</button>
-    <button class="cart-btn" onclick="openOrderModal('Delivery')">🛒<span class="cart-badge" id="cartCount">0</span></button>
-  </div>
-</nav>
-
-<!-- ==================== HOME VIEW ==================== -->
-<div id="view-home" class="view active">
-
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="badge">Takeaway · Delivery · In The Heart of Stalham</div>
-      <h1>Smokey <span>Grill</span></h1>
-      <p>Indian curries, tandoori grills, burgers, kebabs and pizzas — every craving satisfied, every bite unforgettable.</p>
-      <div class="hero-btns">
-        <button class="btn btn-gold" onclick="openOrderModal('Delivery')">🛒 Order Online</button>
-        <button class="btn btn-outline" onclick="showView('menu')">🍽️ View Full Menu</button>
-      </div>
-      <div class="hero-meta">
-        <span>⭐ Rated 4.4/5 (97 Google Reviews)</span>
-        <span>🕒 Open 7 Days · 12pm–11pm</span>
-        <span>🛵 Min Order £20</span>
-      </div>
-    </div>
-  </header>
-
-  <div class="stats">
-    <div class="stat"><b>180+</b><span>Dishes Available</span></div>
-    <div class="stat"><b>4.4/5</b><span>Google Rating</span></div>
-    <div class="stat"><b>Daily</b><span>Delivery Available</span></div>
-    <div class="stat"><b>25%</b><span>Off Now</span></div>
-  </div>
-
-  <!-- MENU PREVIEW SECTION (MATCHING SCREENSHOT 1) -->
-  <section class="menu-sec" id="menu-preview">
-    <div class="container">
-      <div class="eyebrow">✦ What We Serve ✦</div>
-      <h2 class="sec-title">One Kitchen. A World of Flavour.</h2>
-      <p class="sub">Indian curries, tandoori grills, burgers, kebabs and pizzas — every craving satisfied, every bite unforgettable.</p>
-
-      <div class="cat-tabs" id="homeCatTabs">
-        <button class="cat-tab active" onclick="filterMenu('all', this)">ALL TIME FAVOURITES</button>
-        <button class="cat-tab" onclick="filterMenu('burgers', this)">BURGERS</button>
-        <button class="cat-tab" onclick="filterMenu('icecream', this)">ICECREAM</button>
-        <button class="cat-tab" onclick="filterMenu('kebabs', this)">KEBABS</button>
-        <button class="cat-tab" onclick="filterMenu('kids', this)">KIDS MEAL</button>
-        <button class="cat-tab" onclick="filterMenu('pizza', this)">PIZZA</button>
-        <button class="cat-tab" onclick="showView('menu')">EXPLORE FULL MENU</button>
-      </div>
-
-      <div class="menu-grid" id="homeMenuGrid"></div>
-    </div>
-  </section>
-
-  <!-- WHY US (MATCHING SCREENSHOT 2) -->
-  <section class="why-sec">
-    <div class="container">
-      <div class="eyebrow">✦ Why Smokey Grill Stalham ✦</div>
-      <h2 class="sec-title">More Than a Takeaway — It's an Experience</h2>
-      <p class="sub">From the quality of every ingredient to the care in every order — here's what makes Smokey Grill Stalham different from the rest.</p>
-      <div class="why-grid">
-        <div class="why-card"><div class="emoji">🍛</div><h3>Authentic Indian Cuisine</h3><p>From rich, aromatic curries to perfectly spiced tandoori dishes — our Indian menu is the real deal, made with traditional recipes and freshly ground spices.</p></div>
-        <div class="why-card"><div class="emoji">🍗</div><h3>Tandoori Clay Oven Grilling</h3><p>Our traditional clay oven reaches temperatures no conventional grill can match, sealing in incredible smoky flavour on every dish we create.</p></div>
-        <div class="why-card"><div class="emoji">🍕</div><h3>Pizzas, Burgers & So Much More</h3><p>Craving something different? Loaded pizzas, gourmet burgers, sizzling kebabs and fresh seafood, all made with the same passion and quality.</p></div>
-        <div class="why-card"><div class="emoji">🥩</div><h3>Quality Ingredients Every Time</h3><p>We use only the finest, freshest ingredients in every dish we prepare. No shortcuts. No compromise. Just great food, made properly every single time.</p></div>
-        <div class="why-card"><div class="emoji">🛵</div><h3>Fast, Reliable Delivery</h3><p>Enjoy Smokey Grill from the comfort of your own home. We deliver across Stalham and surrounding areas — minimum order just £20.</p></div>
-        <div class="why-card"><div class="emoji">🌿</div><h3>Options for Everyone</h3><p>Full vegetarian menu available. Allergen guide covers everything. Great food should be for everyone, whatever your dietary needs.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- REVIEWS SECTION (MATCHING SCREENSHOT 3) -->
-  <section class="reviews-sec">
-    <div class="container">
-      <div class="eyebrow">✦ What Our Customers Say ✦</div>
-      <h2 class="sec-title">Don't Just Take Our Word for It</h2>
-      <p class="sub">Stalham's favourite restaurant — loved by locals and visitors alike. Here's what our customers have to say.</p>
-
-      <div class="google-head">
-        <div>
-          <h4>Smokey Grill Stalham</h4>
-          <div class="stars">4.4 ★★★★★ <span style="color:#94a3b8;font-size:.8rem">(97 Google Reviews)</span></div>
-        </div>
-        <a href="https://www.google.com/maps/search/Smokey+Grill+Stalham+109+High+St" target="_blank" class="btn-google">Review us on Google</a>
-      </div>
-
-      <div class="reviews-grid">
-        <div class="review-card">
-          <div class="quote">“</div>
-          <div class="stars">★★★★★ ✔</div>
-          <p>The kebabs were great, but one thing you wouldn't believe is the quality of the Indian dishes they turn out. Staggeringly good.</p>
-          <div class="g-logo">G</div>
-          <div class="review-author">PHIL H</div>
-          <div class="review-date">MARCH 14, 2026</div>
-        </div>
-        <div class="review-card">
-          <div class="quote">“</div>
-          <div class="stars">★★★★★ ✔</div>
-          <p>Ordered for first time today as was craving naan. Delivery was in good time, food nice and hot, flavours amazing had a Balti and masala not overly spicy.</p>
-          <div class="g-logo">G</div>
-          <div class="review-author">TIFFANIE PARRY</div>
-          <div class="review-date">FEBRUARY 21, 2026</div>
-        </div>
-        <div class="review-card">
-          <div class="quote">“</div>
-          <div class="stars">★★★★★ ✔</div>
-          <p>Amazing service and amazing food, we will definitely be using again !!!! 5☆</p>
-          <div class="g-logo">G</div>
-          <div class="review-author">JASON PARKES</div>
-          <div class="review-date">FEBRUARY 19, 2026</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT + HOURS + MAP (MATCHING SCREENSHOTS 4 & 5) -->
-  <section class="contact-sec">
-    <div class="container">
-      <div class="contact-wrap">
-        <div>
-          <div class="eyebrow" style="text-align:left">✦ Visit Us or Order Today ✦</div>
-          <h2 class="sec-title" style="text-align:left">We're Open Every Day – Come and Find Us</h2>
-          <p style="color:var(--muted);font-size:.94rem;margin-bottom:18px">Whether you want to pop in for a takeaway or get your favourite delivered to your door, Smokey Grill Stalham is here for you 7 days a week, including Bank Holidays.</p>
-
-          <ul class="info-list">
-            <li><div class="info-icon">📞</div><div><small>Call Us</small><strong>01692 780 789</strong></div></li>
-            <li><div class="info-icon">🌐</div><div><small>Website</small><strong>www.smokeygrill.uk</strong></div></li>
-            <li><div class="info-icon">📍</div><div><small>Find Us</small><strong>109 High St, Stalham, Norwich NR12 9BB, United Kingdom</strong></div></li>
-            <li><div class="info-icon">🛵</div><div><small>Delivery</small><strong>Available · Minimum Order £20 Outside Stalham</strong></div></li>
-            <li><div class="info-icon">✋</div><div><small>Allergens</small><strong>Full allergen guide available — please ask staff</strong></div></li>
-          </ul>
-
-          <div class="hours-box">
-            <h4 style="color:var(--gold);margin-bottom:10px">🕒 OPENING HOURS</h4>
-            <div class="hours-row"><span>Monday</span><b>01:00pm – 11:00pm</b></div>
-            <div class="hours-row"><span>Tuesday</span><b>01:00pm – 11:00pm</b></div>
-            <div class="hours-row"><span>Wednesday</span><b>01:00pm – 11:00pm</b></div>
-            <div class="hours-row"><span>Thursday</span><b>01:00pm – 11:00pm</b></div>
-            <div class="hours-row"><span>Friday</span><b>03:00pm – 11:00pm</b></div>
-            <div class="hours-row"><span>Saturday</span><b>01:00pm – 11:00pm</b></div>
-            <div class="hours-row"><span>Sunday</span><b>01:00pm – 11:00pm</b></div>
-            <p style="color:var(--gold);font-weight:700;margin-top:10px;font-size:.85rem">✓ Open Every Bank Holiday</p>
-          </div>
-        </div>
-
-        <div>
-          <div class="form-box">
-            <h3>Get In Touch</h3>
-            <p style="font-size:.84rem;color:var(--muted);margin-bottom:16px">Ask us about reservations, large orders, allergens or catering.</p>
-            <input type="text" id="cName" placeholder="Name">
-            <input type="email" id="cEmail" placeholder="Email Address">
-            <input type="tel" id="cPhone" placeholder="Phone Number">
-            <select id="cType">
-              <option value="">Enquiry Type</option>
-              <option>Table Reservation / Booking</option>
-              <option>Large Order / Catering</option>
-              <option>Allergen Question</option>
-              <option>General Enquiry</option>
-            </select>
-            <textarea rows="4" id="cMsg" placeholder="Message"></textarea>
-            <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="sendContactMsg()">✈ Send Message</button>
-          </div>
-
-          <div class="map-wrap">
-            <iframe src="https://www.google.com/maps?q=Smokey+Grill+Stalham+109+High+St,+Stalham,+Norwich+NR12+9BB&output=embed" loading="lazy" allowfullscreen></iframe>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</div>
-
-<!-- ==================== OUR MENU VIEW ==================== -->
-<div id="view-menu" class="view">
-  <section class="menu-sec" style="padding-top:48px">
-    <div class="container">
-      <div class="eyebrow">✦ Full Menu ✦</div>
-      <h2 class="sec-title">Our Delicious Menu</h2>
-      <p class="sub">Freshly prepared Indian curries, tandoori grills, burgers, pizzas, kebabs & desserts. Click + to add items and choose your delivery/pickup time schedule.</p>
-      <div class="cat-tabs" id="fullCatTabs">
-        <button class="cat-tab active" onclick="filterMenu('all', this)">ALL ITEMS</button>
-        <button class="cat-tab" onclick="filterMenu('curry', this)">INDIAN CURRIES</button>
-        <button class="cat-tab" onclick="filterMenu('burgers', this)">BURGERS</button>
-        <button class="cat-tab" onclick="filterMenu('pizza', this)">PIZZA</button>
-        <button class="cat-tab" onclick="filterMenu('kebabs', this)">KEBABS</button>
-        <button class="cat-tab" onclick="filterMenu('icecream', this)">ICECREAM & DESSERTS</button>
-        <button class="cat-tab" onclick="filterMenu('kids', this)">KIDS MEAL</button>
-      </div>
-      <div class="menu-grid" id="fullMenuGrid"></div>
-    </div>
-  </section>
-</div>
-
-<!-- ==================== OUR OFFERS VIEW (SCREENSHOTS 8 & 9) ==================== -->
-<div id="view-offers" class="view">
-  <div class="offers-hero">
-    <div class="eyebrow">✦ Exclusive Deals ✦</div>
-    <h2 class="sec-title">Our Offers & Meal Deals</h2>
-    <p class="sub" style="color:#e2e8f0">Save big with our weekly specials and combo boxes.</p>
-  </div>
-
-  <div class="wed-banner">
-    <div class="wed-grid">
-      <div class="wed-img">
-        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80" alt="Pizza Offer">
-        <div class="wed-circle">BUY 1<br>GET 1<br>FREE</div>
-      </div>
-      <div class="wed-text">
-        <div class="eyebrow" style="text-align:left">✦ WEDNESDAY SPECIAL ✦</div>
-        <h3>Buy One Pizza, Get One <span>FREE</span></h3>
-        <p style="color:var(--muted);margin-bottom:20px">Every Wednesday, grab any pizza from our menu and get a second one absolutely free. Same size, any flavour — no catch.</p>
-        <button class="btn btn-gold" onclick="openOrderModal('Takeaway')">🛒 Claim Offer / Order</button>
-      </div>
+<!-- HEADER -->
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="Smokey Grill Stalham home">
+      <img src="logo.png" alt="Smokey Grill logo">
+      <span><b>Smokey Grill</b><small>Stalham</small></span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#menu">Menu</a><a href="#offers">Offers</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="head-actions">
+      <a class="icon-btn" href="tel:+441692780789" aria-label="Call Smokey Grill on 01692 780 789">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.1-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.9z"/></svg>
+        <span class="call-label">01692 780 789</span>
+      </a>
+      <button class="icon-btn" id="openBasket" type="button" aria-label="Open basket">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Basket <span id="basketCount">0</span>
+      </button>
     </div>
   </div>
+</header>
 
-  <div class="deals-sec">
-    <div class="deals-grid">
-      <div>
-        <h3 style="font-family:'Alfa Slab One',serif;font-size:2.2rem;color:#fff;line-height:1.2;margin-bottom:12px">Hungry?<br>We've Got You <span style="color:var(--gold);text-decoration:underline">Covered.</span></h3>
-        <p style="color:#e0f2fe;font-size:.92rem;margin-bottom:22px">Whether it's a quick lunch, family dinner or a late-night craving — our meal deals make it easy to enjoy incredible food at prices you'll love. Over 100 dishes to choose from.</p>
-        <div style="display:flex;gap:12px;flex-wrap:wrap">
-          <button class="btn btn-gold" onclick="openOrderModal('Delivery')">🍽️ ORDER NOW</button>
-          <button class="btn btn-outline" onclick="showView('menu')">☰ VIEW FULL MENU</button>
-        </div>
+<main id="top">
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Takeaway · Delivery · In the heart of Stalham</p>
+    <h1>Real fire. Real flavour.<br><em>Smokey Grill Stalham.</em></h1>
+    <p class="lead">Rich Indian curries, clay-oven tandoori, sizzling kebabs, loaded burgers and stone-baked pizzas — over 200 dishes, cooked fresh to order.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#menu">Order Online</a>
+      <a class="btn btn-ghost" href="tel:+441692780789">Call 01692 780 789</a>
+    </div>
+    <div class="pills">
+      <span class="pill" id="openBadge"><span class="dot"></span><span id="openText">Checking opening hours…</span></span>
+      <span class="pill">★ 4.4/5 on Google (97 reviews)</span>
+      <span class="pill">Min. delivery order £20</span>
+      <span class="pill">Open on bank holidays</span>
+    </div>
+    <div class="postcode-box">
+      <label for="postcodeInput">Check delivery to your postcode</label>
+      <div class="postcode-row">
+        <input id="postcodeInput" type="text" placeholder="e.g. NR12 9BB" autocomplete="postal-code" maxlength="8">
+        <button class="btn btn-primary" id="postcodeBtn" type="button">Check</button>
       </div>
-
-      <div class="deal-cards">
-        <div class="deal-card">
-          <div class="deal-icon">🎁</div>
-          <div><h4>2× 12" Pizzas with three topping £22.49</h4><p>Two 12-inch pizzas with three delicious toppings each.</p></div>
-        </div>
-        <div class="deal-card">
-          <div class="deal-icon">🎁</div>
-          <div><h4>2× 10" Pizzas with three topping £17.49</h4><p>Two 10-inch pizzas with three tasty toppings each.</p></div>
-        </div>
-        <div class="deal-card">
-          <div class="deal-icon">🍔</div>
-          <div><h4>Burger box — £7.99</h4><p>¼ beef burger serve with choice of salads, sauce and served with small fries and drinks.</p></div>
-        </div>
-        <div class="deal-card">
-          <div class="deal-icon">🍔</div>
-          <div><h4>Pizza Box — £8.99</h4><p>10" small pizza choice of three topping and served with small chips and drinks.</p></div>
-        </div>
-        <div class="deal-card">
-          <div class="deal-icon">🍗</div>
-          <div><h4>Wings box — £7.99</h4><p>6 pcs chicken wings with fries and drink.</p></div>
-        </div>
-      </div>
+      <p id="postcodeResult" role="status"></p>
     </div>
   </div>
 </div>
 
-<!-- ==================== GALLERY VIEW (SCREENSHOT 7) ==================== -->
-<div id="view-gallery" class="view">
-  <div class="gallery-banner">
-    <div class="gallery-banner-box">
-      <div class="eyebrow">✦ FEAST YOUR EYES ✦</div>
-      <h1>Our <span>Gallery</span></h1>
-      <p style="color:#dbeafe;margin-bottom:20px">A glimpse inside Smokey Grill Stalham — from the clay oven to the plate.</p>
-      <button class="btn btn-gold" onclick="openOrderModal('Delivery')">🍽️ ORDER NOW</button>
-      <div class="hero-meta" style="margin-top:18px">
-        <span>🕒 Open 7 Days · 12pm–10pm</span>
-        <span>🛵 Delivery Available</span>
-        <span>🛍️ Takeaway Available</span>
-        <span>🍽️ Lunch Menu Available</span>
-      </div>
+<!-- OFFERS -->
+<section id="offers"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Special offers</p><h2>Order direct &amp; save</h2>
+  <p>Ordering on our own website is cheaper than the delivery apps — same kitchen, same food, better price.</p></div>
+  <div class="grid offers" id="offersGrid"></div>
+</div></section>
+
+<!-- CATEGORIES -->
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Browse</p><h2>What are you craving?</h2></div>
+  <div class="grid tiles" id="catTiles"></div>
+</div></section>
+
+<!-- BESTSELLERS -->
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Customer favourites</p><h2>Bestsellers</h2></div>
+  <div class="grid items" id="bestsellers"></div>
+</div></section>
+
+<!-- MENU -->
+<section id="menu" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Full menu</p><h2>Our Menu</h2>
+  <p id="menuCount"></p></div>
+  <div class="menu-tools">
+    <div class="search-row">
+      <input id="searchInput" type="search" placeholder="Search dishes… e.g. masala, kebab, pizza" aria-label="Search the menu">
+      <button class="chip" data-filter="veg" type="button">Vegetarian</button>
+      <button class="chip" data-filter="vegan" type="button">Vegan</button>
+      <button class="chip" data-filter="dairyfree" type="button">Dairy-free</button>
     </div>
+    <div class="cat-pills" id="catPills" role="tablist" aria-label="Menu categories"></div>
   </div>
+  <div id="menuList"></div>
+  <p style="color:var(--muted);margin-top:26px;font-size:.92rem"><strong style="color:var(--gold)">Allergy advice:</strong> dishes may contain or come into contact with allergens. Allergen tags are shown where listed — if you have an allergy or intolerance, please call us on <a href="tel:+441692780789">01692 780 789</a> before ordering and tell us in the allergy notes at checkout.</p>
+</div></section>
 
-  <section>
-    <div class="container">
-      <div class="gallery-grid" id="galleryGrid"></div>
-    </div>
-  </section>
-</div>
-
-<!-- ==================== CONTACT VIEW ==================== -->
-<div id="view-contact" class="view">
-  <div class="offers-hero" style="padding:56px 20px">
-    <div class="eyebrow">✦ Contact Us ✦</div>
-    <h2 class="sec-title">We'd Love to Hear From You</h2>
-    <p class="sub" style="color:#dbeafe">Reservations, large orders, allergens or catering — call us or send a message.</p>
+<!-- ABOUT -->
+<section id="about" style="background:var(--bg2)"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">About us</p><h2>More than a takeaway</h2>
+  <p>From slow-cooked curries and clay-oven tandoori to kebabs, burgers and pizzas, everything at Smokey Grill is made fresh with quality ingredients and proper spice. Stalham's favourite for a reason.</p></div>
+  <div class="grid info-grid">
+    <div class="card"><h3>Opening hours</h3><table class="hours-table" id="hoursTable"></table>
+      <p style="color:var(--muted);margin-top:10px">Open 7 days a week, including bank holidays.</p></div>
+    <div class="card"><h3>Delivery &amp; collection</h3>
+      <p style="color:var(--muted)">Delivery available in Stalham and surrounding areas (minimum order £20). Collection from the shop is always welcome — order online and we'll have it hot and ready.</p>
+      <p style="margin-top:12px"><a class="btn btn-primary" href="#menu">Start an order</a></p></div>
+    <div class="card"><h3>Book a table</h3>
+      <form id="bookingForm">
+        <div class="field"><label for="bkName">Name</label><input id="bkName" required autocomplete="name"></div>
+        <div class="two">
+          <div class="field"><label for="bkPhone">Phone</label><input id="bkPhone" required type="tel" autocomplete="tel"></div>
+          <div class="field"><label for="bkParty">Guests</label><input id="bkParty" required type="number" min="1" max="30" value="2"></div>
+        </div>
+        <div class="two">
+          <div class="field"><label for="bkDate">Date</label><input id="bkDate" required type="date"></div>
+          <div class="field"><label for="bkTime">Time</label><input id="bkTime" required type="time" value="19:00"></div>
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Request booking</button>
+        <p id="bookingMsg" role="status" style="margin-top:10px"></p>
+      </form></div>
   </div>
-  <section class="contact-sec">
-    <div class="container">
-      <div class="contact-wrap">
-        <div>
-          <ul class="info-list">
-            <li><div class="info-icon">📞</div><div><small>Phone</small><strong><a href="tel:01692780789">01692 780 789</a></strong></div></li>
-            <li><div class="info-icon">✉️</div><div><small>Email</small><strong>contact@smokeygrill.uk</strong></div></li>
-            <li><div class="info-icon">📍</div><div><small>Address</small><strong>109 High St, Stalham, Norwich NR12 9BB, UK</strong></div></li>
-          </ul>
-          <div class="map-wrap">
-            <iframe src="https://www.google.com/maps?q=Smokey+Grill+Stalham+109+High+St,+Stalham,+Norwich+NR12+9BB&output=embed" loading="lazy"></iframe>
-          </div>
-        </div>
-        <div class="form-box">
-          <h3>Send a Message</h3>
-          <input type="text" id="c2Name" placeholder="Name">
-          <input type="email" id="c2Email" placeholder="Email Address">
-          <input type="tel" id="c2Phone" placeholder="Phone Number">
-          <textarea rows="5" id="c2Msg" placeholder="Your message..."></textarea>
-          <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="sendContactMsg2()">✈ Send Message</button>
-        </div>
-      </div>
+</div></section>
+
+<!-- CONTACT -->
+<section id="contact"><div class="wrap">
+  <div class="sec-head"><p class="eyebrow">Find us</p><h2>Contact &amp; location</h2></div>
+  <div class="grid info-grid">
+    <div class="card"><h3>Smokey Grill Stalham</h3>
+      <p>109 High St, Stalham,<br>Norwich NR12 9BB</p>
+      <p style="margin-top:14px">Phone: <a href="tel:+441692780789">01692 780 789</a><br>
+      Email: <a href="mailto:info@smokeygrill.uk">info@smokeygrill.uk</a></p>
+      <p style="margin-top:14px"><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Smokey+Grill+109+High+St+Stalham+NR12+9BB">Get directions</a></p>
     </div>
-  </section>
-</div>
+    <div><iframe class="map" title="Map showing Smokey Grill, 109 High St, Stalham" loading="lazy" src="https://www.google.com/maps?q=Smokey+Grill+Stalham+109+High+St,+Stalham,+Norwich+NR12+9BB&amp;output=embed"></iframe></div>
+  </div>
+  <div style="max-width:760px;margin:44px auto 0">
+    <h2 style="text-align:center;margin-bottom:20px">Frequently asked questions</h2>
+    <details><summary>What is the minimum order for delivery?</summary><p>£20 for delivery. There is no minimum for collection.</p></details>
+    <details><summary>Are you open on bank holidays?</summary><p>Yes — we are open 7 days a week, including bank holidays.</p></details>
+    <details><summary>How do I pay?</summary><p>Cash or card on delivery or collection. Online card payment is coming soon.</p></details>
+    <details><summary>I have a food allergy. What should I do?</summary><p>Please call us on 01692 780 789 before ordering so we can advise, and add your allergy in the notes at checkout.</p></details>
+    <details><summary>Is it cheaper to order here than on Just Eat?</summary><p>Yes — our direct prices are lower, and there is 25% off your first online order with code DIRECT25.</p></details>
+  </div>
+</div></section>
+</main>
 
-<!-- FLOATING CART -->
-<button class="float-cart" onclick="openOrderModal('Delivery')" title="View Cart / Order">🛒</button>
-
-<!-- FOOTER (SCREENSHOT 6) -->
 <footer>
-  <div class="footer-grid">
-    <div class="footer-brand">
-      <div class="brand" onclick="showView('home')" style="margin-bottom:8px">
-        <div class="brand-logo" style="width:46px;height:46px">
-          <svg viewBox="0 0 64 64"><path d="M32 6C28 16 18 20 18 33c0 8 6 15 14 15s14-7 14-15c0-7-4-11-7-15-1 5-3 7-5 9 2-8-1-15-2-21z" fill="#e11d48"/><circle cx="32" cy="48" r="11" fill="#111" stroke="#f2d238" stroke-width="2"/></svg>
-        </div>
-        <div class="brand-text" style="font-size:1.05rem">Smokey Grill<small>STALHAM</small></div>
-      </div>
-      <p style="color:var(--gold);font-weight:700;font-size:.78rem;letter-spacing:1px">GRILL · PIZZA · BURGER · INDIAN CURRY</p>
-      <p>Authentic cuisine in the heart of Stalham, Norfolk. Serving Indian curries, tandoori grills, pizzas, burgers, kebabs and more — 7 days a week.</p>
-      <div class="socials">
-        <a href="#" title="Facebook">f</a>
-        <a href="#" title="X">𝕏</a>
-        <a href="#" title="Instagram">📷</a>
-        <a href="#" title="TikTok">🎵</a>
-      </div>
-    </div>
-
-    <div class="footer-col">
-      <h4>QUICK LINKS</h4>
-      <ul class="quick-links">
-        <li><a onclick="showView('home')">» About Us</a></li>
-        <li><a onclick="showView('menu')">» Our Menu</a></li>
-        <li><a onclick="showView('gallery')">» Gallery</a></li>
-        <li><a onclick="showView('contact')">» Contact Us</a></li>
-        <li><a onclick="openOrderModal('Delivery')">» Order Online</a></li>
-        <li><a onclick="showView('offers')">» Our Offers</a></li>
-      </ul>
-    </div>
-
-    <div class="footer-col">
-      <h4>CONTACT & HOURS</h4>
-      <p style="font-size:.85rem;color:#cbd5e1">📞 01692 780 789</p>
-      <p style="font-size:.85rem;color:#cbd5e1">📍 109 High Street, Stalham, Norfolk, NR12 9BB</p>
-      <p style="font-size:.85rem;color:#cbd5e1">✉️ contact@smokeygrill.uk</p>
-      <div class="footer-hours-box">
-        <p><b>🕒 Opening Hours</b></p>
-        <p>Friday: <b>03pm – 11pm</b></p>
-        <p>Mon – Thu · Sat – Sun: <b>01pm – 11pm</b></p>
-        <p style="color:var(--gold)">✓ Open Every Bank Holiday</p>
-        <p style="color:var(--gold)">✓ Takeaway · Delivery</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <span>© 2026 Smokey Grill Stalham. All rights reserved.</span>
-    <span>Developed with ❤️ by <a href="https://sourceancode.com" target="_blank" rel="noopener">Sourcean Code</a></span>
+  <div class="wrap">
+    <img src="logo.png" alt="Smokey Grill Stalham logo">
+    <p><strong style="color:var(--cream)">Smokey Grill Stalham</strong> · 109 High St, Stalham, Norwich NR12 9BB</p>
+    <p><a href="tel:+441692780789">01692 780 789</a> · <a href="mailto:info@smokeygrill.uk">info@smokeygrill.uk</a></p>
+    <p style="margin-top:16px;font-size:.9rem">© <span id="year"></span> Smokey Grill Stalham. All prices include VAT where applicable.</p>
+    <p style="font-size:.9rem">Developed by <strong style="color:var(--gold)">SourceAnCode</strong></p>
   </div>
 </footer>
 
-<!-- ==================== ORDER & SCHEDULE MODAL ==================== -->
-<div class="modal-backdrop" id="orderModal">
-  <div class="modal">
-    <button class="modal-close" onclick="closeOrderModal()">✕</button>
-    <h3>🛒 Order & Time Schedule</h3>
-    <p style="font-size:.82rem;color:var(--muted)">Select delivery, collection or table booking with date & time slot.</p>
+<div class="mobile-bar">
+  <a class="btn btn-ghost" href="tel:+441692780789">Call to order</a>
+  <button class="btn btn-primary" id="openBasketMobile" type="button">Basket · <span id="basketTotalMobile">£0.00</span></button>
+</div>
 
-    <div class="order-type-row">
-      <button class="type-btn active" id="type-Delivery" onclick="setOrderType('Delivery')">🛵 Delivery</button>
-      <button class="type-btn" id="type-Collection" onclick="setOrderType('Collection')">🛍️ Collection</button>
-      <button class="type-btn" id="type-Booking" onclick="setOrderType('Booking')">🪑 Table Booking</button>
-    </div>
+<!-- BASKET -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="basketDrawer" aria-label="Your basket" aria-hidden="true">
+  <div class="drawer-head"><h2>Your basket</h2><button class="x-btn" id="closeBasket" type="button" aria-label="Close basket">✕</button></div>
+  <div class="drawer-body">
+    <div id="basketItems"></div>
+    <div class="field" style="margin-top:18px"><label for="discountInput">Discount code</label>
+      <div class="postcode-row"><input id="discountInput" placeholder="e.g. DIRECT25" style="text-transform:uppercase">
+      <button class="btn btn-ghost" id="applyDiscount" type="button">Apply</button></div>
+      <p id="discountMsg" role="status" style="margin-top:8px"></p></div>
+    <div class="field"><label for="basketPostcode">Delivery postcode (for delivery fee)</label>
+      <input id="basketPostcode" placeholder="e.g. NR12 9BB" maxlength="8"></div>
+    <div id="minProgress"></div>
+    <div class="totals" id="basketTotals"></div>
+  </div>
+  <div class="drawer-foot">
+    <button class="btn btn-primary" id="checkoutBtn" type="button" style="width:100%;justify-content:center">Checkout</button>
+    <p style="text-align:center;color:var(--muted);margin-top:10px;font-size:.9rem">or call <a href="tel:+441692780789">01692 780 789</a></p>
+  </div>
+</aside>
 
-    <div class="schedule-grid">
-      <div>
-        <label>Select Date</label>
-        <input type="date" id="schDate">
-      </div>
-      <div>
-        <label>Select Time Slot</label>
-        <select id="schTime">
-          <option value="13:00">01:00 PM</option>
-          <option value="13:30">01:30 PM</option>
-          <option value="14:00">02:00 PM</option>
-          <option value="14:30">02:30 PM</option>
-          <option value="15:00">03:00 PM</option>
-          <option value="17:00">05:00 PM</option>
-          <option value="18:00">06:00 PM</option>
-          <option value="19:00">07:00 PM</option>
-          <option value="20:00">08:00 PM</option>
-          <option value="21:00">09:00 PM</option>
-          <option value="22:00">10:00 PM</option>
-        </select>
-      </div>
-    </div>
-
-    <label>Customer Name</label>
-    <input type="text" id="ordName" placeholder="Your full name">
-
-    <label>Phone Number</label>
-    <input type="tel" id="ordPhone" placeholder="UK mobile / phone number">
-
-    <div id="addressWrap">
-      <label>Delivery Address (Min order £20 outside Stalham)</label>
-      <input type="text" id="ordAddress" placeholder="House number, street, postcode">
-    </div>
-
-    <label>Special Instructions / Allergy Notes</label>
-    <textarea rows="2" id="ordNote" placeholder="E.g. No nuts, extra spicy, ring doorbell..."></textarea>
-
-    <div class="cart-summary" id="cartSummary">
-      <div class="cart-line"><span>Your items:</span><b id="cartItemsText">None selected</b></div>
-      <div class="cart-total"><span>Estimated Total: £<span id="cartTotal">0.00</span></span></div>
-    </div>
-
-    <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="submitOrder()">✅ Confirm Order / Booking</button>
+<!-- VARIANT MODAL -->
+<div class="modal" id="variantModal" role="dialog" aria-modal="true" aria-labelledby="variantTitle">
+  <div class="modal-box">
+    <button class="x-btn" data-close="variantModal" type="button" aria-label="Close" style="position:absolute;top:16px;right:16px">✕</button>
+    <h2 id="variantTitle"></h2><p class="sub">Choose an option — the price depends on your choice.</p>
+    <div id="variantOptions"></div>
   </div>
 </div>
 
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
-  <img id="lightboxImg" src="" alt="">
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+  <div class="modal-box">
+    <button class="x-btn" data-close="checkoutModal" type="button" aria-label="Close" style="position:absolute;top:16px;right:16px">✕</button>
+    <h2 id="checkoutTitle">Checkout</h2><p class="sub">Pay cash or card on delivery / collection.</p>
+    <form id="checkoutForm" novalidate>
+      <div class="toggle-row" role="group" aria-label="Order type">
+        <button type="button" id="typeDelivery" class="on">Delivery</button>
+        <button type="button" id="typeCollection">Collection</button>
+      </div>
+      <div class="field"><label for="coName">Full name *</label><input id="coName" autocomplete="name" required><p class="err" id="errName">Please enter your name.</p></div>
+      <div class="two">
+        <div class="field"><label for="coPhone">Phone *</label><input id="coPhone" type="tel" autocomplete="tel" placeholder="07xxx xxxxxx" required><p class="err" id="errPhone">Please enter a valid UK phone number.</p></div>
+        <div class="field"><label for="coEmail">Email</label><input id="coEmail" type="email" autocomplete="email" placeholder="you@example.co.uk"><p class="err" id="errEmail">That email does not look right.</p></div>
+      </div>
+      <div id="addressFields">
+        <div class="field"><label for="coAddress">Delivery address *</label><input id="coAddress" autocomplete="street-address" placeholder="House number &amp; street"><p class="err" id="errAddress">Please enter your delivery address.</p></div>
+        <div class="field"><label for="coPostcode">Postcode *</label><input id="coPostcode" autocomplete="postal-code" placeholder="NR12 9BB" maxlength="8"><p class="err" id="errPostcode">Please enter a valid UK postcode in our delivery area, or choose collection / call us.</p></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="coTime">When?</label><select id="coTime"></select></div>
+        <div class="field"><label for="coPayment">Payment</label>
+          <select id="coPayment"><option>Cash on delivery</option><option>Card on delivery</option></select></div>
+      </div>
+      <div class="field"><label for="coAllergy">Allergy / special instructions</label>
+        <textarea id="coAllergy" rows="2" placeholder="Tell us about any allergies or requests"></textarea></div>
+      <div class="totals" id="checkoutTotals"></div>
+      <p class="err" id="errMin" style="margin:12px 0"></p>
+      <button class="btn btn-primary" id="placeOrderBtn" type="submit" style="width:100%;justify-content:center;margin-top:14px">Place order</button>
+      <p id="checkoutMsg" role="status" style="margin-top:12px"></p>
+    </form>
+  </div>
 </div>
 
-<script>
-// ================= MENU DATA =================
-const MENU_ITEMS = [
-  {id:1, cat:'curry', name:'Masala (D,C)', price:'£9.95 – £15.95', priceNum:9.95, desc:'Mild and creamy sauce using almond and coconut.', img:'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=300&q=80'},
-  {id:2, cat:'curry', name:'Balti', price:'£9.95 – £15.95', priceNum:9.95, desc:'Medium dish cooked with yogurt, mint, raisins, coconut.', img:'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=300&q=80'},
-  {id:3, cat:'curry', name:'Passanda (D,C)', price:'£9.95 – £15.95', priceNum:9.95, desc:'Mild creamy dish with ground almonds and yoghurt.', img:'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=300&q=80'},
-  {id:4, cat:'curry', name:'Butter Curry (D,C)', price:'£9.95 – £15.95', priceNum:9.95, desc:'Rich butter chicken style curry with smooth tomato and cream sauce.', img:'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=300&q=80'},
-  {id:5, cat:'burgers', name:'Quarter Pounder Burger', price:'£4.50', priceNum:4.50, desc:'Flame-grilled beef burger with salad and sauce.', img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=80'},
-  {id:6, cat:'burgers', name:'Chicken Fillet Burger', price:'£4.95', priceNum:4.95, desc:'Crispy chicken fillet with lettuce and mayo.', img:'https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=300&q=80'},
-  {id:7, cat:'pizza', name:'Stone-Baked Margherita', price:'£8.95', priceNum:8.95, desc:'Hand-stretched pizza with mozzarella and tomato sauce.', img:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=300&q=80'},
-  {id:8, cat:'pizza', name:'Tandoori Chicken Pizza', price:'£11.95', priceNum:11.95, desc:'Loaded with tandoori chicken, onion and peppers.', img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=80'},
-  {id:9, cat:'kebabs', name:'Seekh Kebab', price:'£6.95', priceNum:6.95, desc:'Minced lamb skewers grilled in clay oven.', img:'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=300&q=80'},
-  {id:10, cat:'kebabs', name:'Chicken Tikka Kebab', price:'£7.50', priceNum:7.50, desc:'Char-grilled marinated chicken pieces.', img:'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=300&q=80'},
-  {id:11, cat:'icecream', name:'Vanilla Sundae', price:'£3.50', priceNum:3.50, desc:'Creamy vanilla ice cream with chocolate drizzle.', img:'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=300&q=80'},
-  {id:12, cat:'kids', name:'Kids Chicken Nuggets & Chips', price:'£5.50', priceNum:5.50, desc:'6 nuggets, chips and drink.', img:'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=300&q=80'}
-];
+<!-- CONFIRMATION MODAL -->
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal-box" style="text-align:center">
+    <div class="confirm-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+    <h2 id="confirmTitle">Order received!</h2>
+    <p class="sub" id="confirmText"></p>
+    <div id="confirmSummary" style="text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:18px;white-space:pre-wrap;font-size:.95rem"></div>
+    <button class="btn btn-primary" data-close="confirmModal" type="button">Done</button>
+  </div>
+</div>
 
-const GALLERY_IMGS = [
-  'https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80',
-  'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=600&q=80'
-];
+<div class="toast" id="toast" role="status"></div>
+<script type="module">
+import firebaseConfig from './firebase-config.js';
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-// ================= CART =================
-let cart = [];
+/* ============================================================
+   SITE CONFIG — edit everything here. One place, easy changes.
+   ============================================================ */
+const SITE_CONFIG = {
+  phoneDisplay: "01692 780 789",
+  phoneLink: "+441692780789",
+  email: "info@smokeygrill.uk",          // shown on site
+  orderEmail: "info@smokeygrill.uk",     // where order email copies go
+  address: "109 High St, Stalham, Norwich NR12 9BB",
+  minDeliveryOrder: 20,                  // £ minimum for delivery
+  // Opening hours 24h "HH:MM" — index 0 = Sunday
+  hours: [
+    ["13:00","23:00"], // Sun
+    ["13:00","23:00"], // Mon
+    ["13:00","23:00"], // Tue
+    ["13:00","23:00"], // Wed
+    ["13:00","23:00"], // Thu
+    ["15:00","23:00"], // Fri
+    ["13:00","23:00"]  // Sat
+  ],
+  // Delivery fees by postcode area (outward code). Add more areas here.
+  // Anything not listed: customer is asked to call.
+  deliveryFees: { "NR12": 2.50 },
+  freeDeliveryOver: 0,                   // set e.g. 40 for free delivery over £40 (0 = off)
+  discount: { enabled: true, code: "DIRECT25", percent: 25, label: "25% off your first online order" },
+  offers: [
+    { tag:"Every Wednesday", title:"Buy 1 Get 1 Free Pizza", text:"Buy any pizza and get a second pizza free, every Wednesday. Collection and delivery." },
+    { tag:"Pizza deal", title:"2 × 10\" Pizzas — £17.95", text:"Any two 10-inch pizzas from the set menu with three toppings." },
+    { tag:"Pizza deal", title:"2 × 12\" Pizzas — £22.95", text:"Any two 12-inch pizzas from the set menu with three toppings." },
+    { tag:"Online only", title:"25% off first online order", text:"Order direct on this website and use the code at checkout.", code:"DIRECT25" }
+  ]
+};
 
-function renderMenu(cat, targetId){
-  const grid = document.getElementById(targetId);
-  const list = cat === 'all' ? MENU_ITEMS : MENU_ITEMS.filter(i => i.cat === cat);
-  grid.innerHTML = list.map(item => `
-    <div class="menu-item">
-      <img src="${item.img}" alt="${item.name}" loading="lazy">
-      <div class="menu-item-body">
-        <div class="menu-item-head">
-          <h3>${item.name}</h3>
-          <span class="price">${item.price}</span>
+/* Full menu — 206 items, restaurant's own-site prices. c=category n=name p=price d=description a=allergens img=image */
+const MENU = [{"c":"Meal Deals","n":"10” Pizza Meal","p":"£17.95","d":"2× 10\" Pizzas from Set-Menu","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Meal Deals","n":"12” Pizza Meal","p":"£22.95","d":"2× 12\" Pizzas from Set-Menu","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Meal Deals","n":"Family Deal 01","p":"£26.95","d":"10\" pizza from set menu + 6 pcs nuggets + 1 chicken fillet burger + 2 pcs fried chicken + 2 chips + 1 bottle drink","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Meal Deals","n":"Family Deal 02","p":"£28.95","d":"12\" pizza from set menu + 6 pcs nuggets + 1 chicken fillet burger + 2 pcs fried chicken + 2 Chips + 1 bottle drink","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Indian Set Meals","n":"Indian Set Meal for 01","p":"£17.95","d":"Papadum, Mint sauce, Onion bhaji, Chicken or Lamb or veg any curry, Bombay aloo, Plain nan or Pilau Rice, t&c apply.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-masala-1776847613972-01-300x300.webp"},{"c":"Indian Set Meals","n":"Indian Set Meal for 02","p":"£35.95","d":"2 Papadum, 1 Mint sauce, 1 chicken tikka(st), 1 Onion bhaji, 2 Chicken or Lamb or veg any curry, 1 Bombay aloo Plain nan & Pilau rice, t&c apply.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-masala-1776847613972-01-300x300.webp"},{"c":"Starters","n":"Plain Papadoms","p":"£0.99","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Starters","n":"Spicy Papadoms","p":"£1.20","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Starters","n":"Onion Bhaji","p":"£4.50","d":"Specially chopped onions coated with gram flour, eggs, fried untill golden.","a":"Vegetarian; Egg","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Starters","n":"Vegetable Samosa","p":"£4.50","d":"Crispy triangle stuffed with vegetable.","a":"Vegetarian; Egg; Gluten","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Starters","n":"Mushroom Pakora","p":"£4.50","d":"Mushrooms coated with lightly herbed butter mix and deep fried.","a":"Vegetarian; Gluten","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Starters","n":"Garlic Mushroom","p":"£4.95","d":"Mushrooms stirred with fresh garlic and hint of spices","a":"Vegan","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Starters","n":"Paneer Chilli","p":"£5.25","d":"Cubed cottage cheese, stir fried with onion, garlic, red pepper, spring onions and chillies in tomato ketchup and soya sauce.","a":"Dairy","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Starters","n":"Chicken Tikka","p":"£4.95","d":"Succulent pieces of boneless chicken breast marinated in fresh yogurt & spices, seared in the tandoori oven.","a":"Dairy; Mustard","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Starters","n":"Tandoori Chicken","p":"£5.50","d":"Tender chicken body bathed in tandoori masala, grilled in the clay oven.","a":"Dairy; Mustard","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Starters","n":"Chicken Pakora","p":"£5.50","d":"Tender chicken tikka pieces coated with lightly herbed butter mix and deep fried.","a":"Dairy; Mustard","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Starters","n":"Lamb Tikka","p":"£5.50","d":"Succulent pieces of boneless lamb marinated in fresh yogurt & spices, seared in the tandoori oven.","a":"Dairy; Mustard","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Starters","n":"Sheek Kebab","p":"£5.50","d":"Finely minced lamb mixed with fresh coriander, garlic, ginger and garam masala, cooked on a skewer in the tandoori oven.","a":"Dairy","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Seek-kebab-1776848364020-01-300x300.webp"},{"c":"Starters","n":"Lamb Samosa","p":"£4.50","d":"Crispy triangle stuffed with minced lamb.","a":"Gluten","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Starters","n":"Prawn Cocktail","p":"£5.50","d":"Prawns served with lettuce and covered with deliciously tangy cocktail sauce.","a":"Dairy; Mustard","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Starters","n":"Indian Mix Starter","p":"£7.25","d":"Chicken tikka, lamb tikka, onion bhaji and vegetable samosa","a":"Gluten; Dairy","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Starters","n":"Chutneys 1 piece","p":"£0.99","d":"Mango chutney, mint sauce (D), onion salad, mixed pickle.","a":"Mustard; Nut","img":"https://smokeygrill.online/wp-content/uploads/2026/03/chutney-Tray-300x300.jpeg"},{"c":"Starters","n":"Mango Chutney","p":"£0.99","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Starters","n":"Mint Sauce","p":"£0.99","d":"","a":"Dairy","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Starters","n":"Mixed Pickle","p":"£0.99","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Starters","n":"Onion Salad","p":"£0.99","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Tandoori Dishes (Dry)","n":"Chicken Tikka","p":"£9.95","d":"","a":"Dairy; Mustard","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Tikka-Garlic-300x300.jpeg"},{"c":"Tandoori Dishes (Dry)","n":"Garlic Chicken Tikka","p":"£9.95","d":"","a":"Dairy; Mustard","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Tikka-Garlic-300x300.jpeg"},{"c":"Tandoori Dishes (Dry)","n":"Lamb Tikka","p":"£10.95","d":"","a":"Dairy; Mustard","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Tikka-Garlic-300x300.jpeg"},{"c":"Tandoori Dishes (Dry)","n":"Paneer Tikka","p":"£10.95","d":"","a":"Dairy; Mustard","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Tikka-Garlic-300x300.jpeg"},{"c":"Tandoori Dishes (Dry)","n":"Chicken Shashlick","p":"£10.95","d":"","a":"Dairy; Mustard","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Tikka-Garlic-300x300.jpeg"},{"c":"Tandoori Dishes (Dry)","n":"Lamb Shashlick","p":"£12.95","d":"","a":"Dairy; Mustard","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Tikka-Garlic-300x300.jpeg"},{"c":"Tandoori Dishes (Dry)","n":"Paneer Shashlick","p":"£11.95","d":"","a":"Dairy; Mustard","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Tikka-Garlic-300x300.jpeg"},{"c":"Tandoori Dishes (Dry)","n":"King Prawn Shashlick","p":"£16.95","d":"","a":"Dairy; Mustard","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Tikka-Garlic-300x300.jpeg"},{"c":"Tandoori Dishes (Dry)","n":"Tandoori Chicken (Half on the bone)","p":"£9.95","d":"","a":"Dairy; Mustard","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Tikka-Garlic-300x300.jpeg"},{"c":"Tandoori Dishes (Dry)","n":"Tandoori King Prawn","p":"£15.95","d":"","a":"Dairy; Mustard","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Tikka-Garlic-300x300.jpeg"},{"c":"Tandoori Dishes (Dry)","n":"Tandoori Mixgrill","p":"£14.95","d":"Chicken tikka, lamb tikka, sheek kebab, tandoori chicken","a":"Dairy; Mustard","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Tikka-Garlic-300x300.jpeg"},{"c":"Classic Indian Dishes","n":"Korma","p":"£8.95 – £14.95","d":"Very mild & sweet curry cooked with coconut and cream","a":"Dairy; Coconut","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-masala-1776847613972-01-300x300.webp"},{"c":"Classic Indian Dishes","n":"Bhuna","p":"£8.95 – £14.95","d":"Medium curry cooked with onion, tomatoes and mix herv","a":"Vegan","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Tand-Chin-Bhuna-300x300.jpeg"},{"c":"Classic Indian Dishes","n":"Malaya","p":"£8.95 – £14.95","d":"Mild and creamy cooked with pineapple","a":"Dairy; Coconut","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-masala-1776847613972-01-300x300.webp"},{"c":"Classic Indian Dishes","n":"Dopiaza","p":"£8.95 – £14.95","d":"Medium curry cooked with mixed spices, coriander, onions and peppers","a":"Vegan","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Dupiaza-300x300.jpeg"},{"c":"Classic Indian Dishes","n":"Madras","p":"£8.95 – £14.95","d":"Fairly hot curry and sour spiced with fresh gravy","a":"Vegan","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-masala-1776847613972-01-300x300.webp"},{"c":"Classic Indian Dishes","n":"Patia","p":"£8.95 – £14.95","d":"Sweet, sour and slightly hot saucy curry","a":"Vegan","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-masala-1776847613972-01-300x300.webp"},{"c":"Classic Indian Dishes","n":"Dhansak","p":"£8.95 – £14.95","d":"(Sweet, sour and hot) Lentil based curry.","a":"Vegan","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-masala-1776847613972-01-300x300.webp"},{"c":"Classic Indian Dishes","n":"Ceylon","p":"£8.95 – £14.95","d":"Fairly hot curry cooked with coconut","a":"Dairy; Coconut","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-masala-1776847613972-01-300x300.webp"},{"c":"Classic Indian Dishes","n":"Vindaloo","p":"£8.95 – £14.95","d":"Very hot curry cooked with lemon juice and potatoes","a":"Vegan","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-masala-1776847613972-01-300x300.webp"},{"c":"All Time Favourites","n":"Masala","p":"£9.95 – £15.95","d":"Mild and creamy sauce using almond and coconut.","a":"Dairy; Coconut","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-masala-1776847613972-01-300x300.webp"},{"c":"All Time Favourites","n":"Balti","p":"£9.95 – £15.95","d":"Medium dish cooked with yogurt, mint, raisins, coconut","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-masala-1776847613972-01-300x300.webp"},{"c":"All Time Favourites","n":"Passanda","p":"£9.95 – £15.95","d":"This dish is cooked with yougurd, mint, raisins and coconut in fresh creamy thick sauce","a":"Dairy; Coconut","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-pasanda-1776848317083-01-300x300.webp"},{"c":"All Time Favourites","n":"Butter Curry","p":"£9.95 – £15.95","d":"Lightly spiced and grilled in tandoor and cooked with a mild buttery sauce","a":"Dairy; Coconut","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-masala-1776847613972-01-300x300.webp"},{"c":"All Time Favourites","n":"Makhani","p":"£9.95 – £16.95","d":"Mild and creamy sauce cooked with mango pulp.","a":"Dairy; Coconut","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-masala-1776847613972-01-300x300.webp"},{"c":"All Time Favourites","n":"Palok","p":"£9.95 – £15.95","d":"Medium spice thick sauce cooked with spinach","a":"Vegetarian; Vegan","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-masala-1776847613972-01-300x300.webp"},{"c":"All Time Favourites","n":"Korai","p":"£9.95 – £15.95","d":"Slightly hot cooked with pappers, tomatoes corriander and butter","a":"Vegetarian; Vegan","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-masala-1776847613972-01-300x300.webp"},{"c":"Chef's Recommendations","n":"King Naga","p":"£9.95 – £16.95","d":"Fairly hot cooked with indian naga chilli","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Tk-King-Naga-300x300.jpeg"},{"c":"Chef's Recommendations","n":"Balti","p":"£9.95 – £16.95","d":"Medium dish cooked with yogurt, mint, raisins, coconut.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Tk-King-Naga-300x300.jpeg"},{"c":"Chef's Recommendations","n":"Garlic Curry","p":"£9.95 – £16.95","d":"Medium Curry cooked with fresh garlic in masalla sauce.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Tikka-Garlic-1777296609179-01-300x300.jpeg"},{"c":"Chef's Recommendations","n":"Garlic Chilli","p":"£9.95 – £16.95","d":"Slightly hot cooked with fresh garlic and green chillli","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Tk-King-Naga-300x300.jpeg"},{"c":"Chef's Recommendations","n":"Chilli Masala","p":"£9.95 – £16.95","d":"Fairly hot sauce cooked with fresh sliced green chillis, coriander, onion and ginger.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Tk-Chilli-Masala-1777296230687-01-300x300.jpeg"},{"c":"Biriyani Dishes","n":"Chicken Biriyani","p":"£10.95","d":"Medium delicately spices mixed with basmati rice served with mixed vegetable curry","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Biriyani-1776847789118-01-300x300.webp"},{"c":"Biriyani Dishes","n":"Lamb Biriyani","p":"£11.95","d":"Medium delicately spices mixed with basmati rice served with mixed vegetable curry","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Biriyani-1776847789118-01-300x300.webp"},{"c":"Biriyani Dishes","n":"Chicken Tikka Biriyani","p":"£11.95","d":"Medium delicately spices mixed with basmati rice served with mixed vegetable curry","a":"Dairy; Mustard","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Biriyani-1776847789118-01-300x300.webp"},{"c":"Biriyani Dishes","n":"Lamb Tikka Biriyani","p":"£11.95","d":"Medium delicately spices mixed with basmati rice served with mixed vegetable curry","a":"Dairy; Mustard","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Biriyani-1776847789118-01-300x300.webp"},{"c":"Biriyani Dishes","n":"Prawn Biriyani","p":"£12.95","d":"Medium delicately spices mixed with basmati rice served with mixed vegetable curry","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Biriyani-1776847789118-01-300x300.webp"},{"c":"Biriyani Dishes","n":"King Prawn Biriyani","p":"£15.95","d":"Medium delicately spices mixed with basmati rice served with mixed vegetable curry","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Biriyani-1776847789118-01-300x300.webp"},{"c":"Biriyani Dishes","n":"Vegetable Biriyani","p":"£10.95","d":"Medium delicately spices mixed with basmati rice served with mixed vegetable curry","a":"Vegan","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Biriyani-1776847789118-01-300x300.webp"},{"c":"Vegetable Side Dishes","n":"Sag Aloo","p":"£4.95","d":"(Spinach and potatoes)","a":"Vegan","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mushroom-Bhaji-1776848065382-01-300x300.webp"},{"c":"Vegetable Side Dishes","n":"Bombay Aloo","p":"£4.95","d":"(Spiced potatoes)","a":"Vegan","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mushroom-Bhaji-1776848065382-01-300x300.webp"},{"c":"Vegetable Side Dishes","n":"Sag Bhaji","p":"£4.95","d":"(Spinach)","a":"Vegan","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mushroom-Bhaji-1776848065382-01-300x300.webp"},{"c":"Vegetable Side Dishes","n":"Tarka Daal","p":"£4.95","d":"(Lentils)","a":"Vegan","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mushroom-Bhaji-1776848065382-01-300x300.webp"},{"c":"Vegetable Side Dishes","n":"Onion Bhaji","p":"£4.95","d":"","a":"Vegetarian; Egg","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mushroom-Bhaji-1776848065382-01-300x300.webp"},{"c":"Vegetable Side Dishes","n":"Sag Paneer","p":"£5.75","d":"(Spinach and cheese)","a":"Vegetarian; Dairy","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mushroom-Bhaji-1776848065382-01-300x300.webp"},{"c":"Vegetable Side Dishes","n":"Motor Paneer","p":"£5.75","d":"(Green Peas and cheese)","a":"Vegetarian; Dairy","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mushroom-Bhaji-1776848065382-01-300x300.webp"},{"c":"Vegetable Side Dishes","n":"Vegetable Bhaji","p":"£4.95","d":"(Dry vegetables)","a":"Vegan","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mushroom-Bhaji-1776848065382-01-300x300.webp"},{"c":"Vegetable Side Dishes","n":"Mushroom Bhaji","p":"£4.95","d":"","a":"Vegan","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mushroom-Bhaji-1776848065382-01-300x300.webp"},{"c":"Rice","n":"Boiled Rice","p":"£3.25","d":"(Boiled basmati rice)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Pilau-Rice-1776847485039-01-300x300.webp"},{"c":"Rice","n":"Pilau Rice","p":"£3.50","d":"(Coloured basmati)","a":"Vegetarian","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Pilau-Rice-1776847485039-01-300x300.webp"},{"c":"Rice","n":"Mushroom Rice","p":"£3.95","d":"","a":"Vegetarian","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Pilau-Rice-1776847485039-01-300x300.webp"},{"c":"Rice","n":"Special Fried Rice","p":"£3.95","d":"(Egg, pease and onions)","a":"Vegetarian; Egg","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Pilau-Rice-1776847485039-01-300x300.webp"},{"c":"Rice","n":"Keema Rice","p":"£4.95","d":"(Minced lamb)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Pilau-Rice-1776847485039-01-300x300.webp"},{"c":"Rice","n":"Egg Rice","p":"£3.95","d":"","a":"Vegan","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Pilau-Rice-1776847485039-01-300x300.webp"},{"c":"Rice","n":"Coconut Rice","p":"£3.95","d":"","a":"Dairy","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Pilau-Rice-1776847485039-01-300x300.webp"},{"c":"Rice","n":"Chips","p":"£3.49 – £4.49","d":"Listed under RICE on the site","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Pilau-Rice-1776847485039-01-300x300.webp"},{"c":"Naan Breads","n":"Plain Naan","p":"£3.50","d":"","a":"Dairy; Gluten; Vegetarian; Egg","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Pilau-Rice-1776847485039-01-300x300.webp"},{"c":"Naan Breads","n":"Peshwary Naan","p":"£3.95","d":"(Coconut and mango)","a":"Dairy; Gluten; Vegetarian; Egg","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Pilau-Rice-1776847485039-01-300x300.webp"},{"c":"Naan Breads","n":"Garlic Naan","p":"£3.75","d":"","a":"Dairy; Gluten; Vegetarian; Egg","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Pilau-Rice-1776847485039-01-300x300.webp"},{"c":"Naan Breads","n":"Keema Naan","p":"£4.50","d":"(Minced meat)","a":"Dairy; Gluten; Vegetarian; Egg","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Pilau-Rice-1776847485039-01-300x300.webp"},{"c":"Naan Breads","n":"Cheese Naan","p":"£3.95","d":"","a":"Dairy; Gluten; Vegetarian; Egg","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Pilau-Rice-1776847485039-01-300x300.webp"},{"c":"Naan Breads","n":"Chilli Naan","p":"£3.95","d":"","a":"Dairy; Gluten; Vegetarian; Egg","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Pilau-Rice-1776847485039-01-300x300.webp"},{"c":"Naan Breads","n":"Garlic Chilli Naan","p":"£3.50","d":"","a":"Dairy; Gluten; Vegetarian; Egg","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Pilau-Rice-1776847485039-01-300x300.webp"},{"c":"Naan Breads","n":"Cheese & Garlic Naan","p":"£3.95","d":"","a":"Dairy; Gluten; Vegetarian; Egg","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Pilau-Rice-1776847485039-01-300x300.webp"},{"c":"Kebabs","n":"Lamb Doner with Pitta","p":"£8.95 – £10.95","d":"Served with sauce and salad.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Lam-Doner-with-Nan-2-300x300.jpeg"},{"c":"Kebabs","n":"Lamb Doner with Chips","p":"£8.95 – £10.95","d":"Served with sauce and salad.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Lam-Doner-with-Nan-2-300x300.jpeg"},{"c":"Kebabs","n":"Lamb Doner Rice Bowl","p":"£9.95 – £10.95","d":"Served with sauce and salad.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Lam-Doner-with-Nan-2-300x300.jpeg"},{"c":"Kebabs","n":"Chicken Doner with Pitta","p":"£9.50 – £12.95","d":"Served with sauce and salad.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Lam-Doner-with-Nan-2-300x300.jpeg"},{"c":"Kebabs","n":"Chicken Doner with Chips","p":"£9.50 – £12.95","d":"Served with sauce and salad.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Lam-Doner-with-Nan-2-300x300.jpeg"},{"c":"Kebabs","n":"Chicken Doner Rice Bowl","p":"£10.50 – £12.95","d":"Served with sauce and salad.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Lam-Doner-with-Nan-2-300x300.jpeg"},{"c":"Kebabs","n":"Mixed Doner with Pitta","p":"£9.99 – £13.95","d":"Served with sauce and salad.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Lam-Doner-with-Nan-2-300x300.jpeg"},{"c":"Kebabs","n":"Mixed Doner with Chips","p":"£9.99 – £13.95","d":"Served with sauce and salad.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Lam-Doner-with-Nan-2-300x300.jpeg"},{"c":"Kebabs","n":"Mixed Doner Rice Bowl","p":"£10.99 – £13.95","d":"Served with sauce and salad.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Lam-Doner-with-Nan-2-300x300.jpeg"},{"c":"Kebabs","n":"Chicken Shish with Pitta","p":"£9.99 – £12.50","d":"Served with sauce and salad.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Lam-Doner-with-Nan-2-300x300.jpeg"},{"c":"Kebabs","n":"Chicken Shish with Chips","p":"£9.99 – £12.50","d":"Served with sauce and salad.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Lam-Doner-with-Nan-2-300x300.jpeg"},{"c":"Kebabs","n":"Chicken Shish Rice Bowl","p":"£10.99 – £12.95","d":"Served with sauce and salad.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Lam-Doner-with-Nan-2-300x300.jpeg"},{"c":"Kebabs","n":"Lamb Shish with Pitta","p":"£9.99","d":"Served with sauce and salad.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Lam-Doner-with-Nan-2-300x300.jpeg"},{"c":"Kebabs","n":"Lamb Shish with Chips","p":"£9.99","d":"Served with sauce and salad.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Lam-Doner-with-Nan-2-300x300.jpeg"},{"c":"Kebabs","n":"Lamb Shish Rice Bowl","p":"£10.99","d":"Served with sauce and salad.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Lam-Doner-with-Nan-2-300x300.jpeg"},{"c":"Kebabs","n":"Mixed Shish with Pitta","p":"£9.99","d":"Served with sauce and salad.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Lam-Doner-with-Nan-2-300x300.jpeg"},{"c":"Kebabs","n":"Mixed Shish with Chips","p":"£9.99","d":"Served with sauce and salad.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Lam-Doner-with-Nan-2-300x300.jpeg"},{"c":"Kebabs","n":"Mixed Shish Rice Bowl","p":"£10.99","d":"Served with sauce and salad.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Lam-Doner-with-Nan-2-300x300.jpeg"},{"c":"Kebabs","n":"Kofte Kebab","p":"£9.95","d":"Served with sauce and salad.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Lam-Doner-with-Nan-2-300x300.jpeg"},{"c":"Kebabs","n":"Plain Lamb Doner","p":"£7.40 – £9.40","d":"Served with sauce and salad.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Lam-Doner-with-Nan-2-300x300.jpeg"},{"c":"Kebabs","n":"Chicken Deluxe Kebab","p":"£13.95","d":"Specially cut Chicken marinated & barbecued with green peppers, onion & mushroom","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Lam-Doner-with-Nan-2-300x300.jpeg"},{"c":"Kebabs","n":"Lamb Deluxe Kebab","p":"£14.95","d":"Specially cut Lamb marinated & barbecued with green peppers, onion & mushroom.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Lam-Doner-with-Nan-2-300x300.jpeg"},{"c":"Smokey Boxes","n":"Lamb Doner Box","p":"£10.99 – £14.99","d":"Our signature crispy fries, delicious mozzarella cheese, lashings of our succulent lamb doner meat, choice of sauce and salad.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Doner-Box-img-2-300x300.jpeg"},{"c":"Smokey Boxes","n":"Chicken Doner Box","p":"£11.99 – £16.99","d":"Our Signature fries, delicious mozzarella cheese, juicy chicken doner meat, choice of sauces and salad.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Doner-Box-img-2-300x300.jpeg"},{"c":"Smokey Boxes","n":"Mixed Doner Box (10”)","p":"£16.99","d":"Our Signature fries, delicious mozzarella cheese, juicy chicken doner meat, succulent lamb doner meat, choice of two tub of sauces and salad.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Doner-Box-img-2-300x300.jpeg"},{"c":"Smokey Boxes","n":"Veggie Box (10”)","p":"£15.99","d":"Our signature crispy fries, crispy onion rings, garlic mushrooms, delicious mozzarella cheese, tasty mozzarella fingers, vegetable petty, choice of two tub of sauces and salad.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Doner-Box-img-2-300x300.jpeg"},{"c":"Smokey Boxes","n":"Mega Meat Box (12”)","p":"£24.99","d":"Our signature crispy fries, chicken wings, succulent lamb doner meat, juicy chicken skewers, chicken nuggets, delicious mozzarella cheese, choice of two tub of sauces and salad","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Doner-Box-img-2-300x300.jpeg"},{"c":"Premium Burgers","n":"The Mighty Cow Burger","p":"£8.99","d":"6 oz Beef Patty, Brioche Bun, Melted double Cheese with choice of sauce & salads.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Doner-Box-img-2-300x300.jpeg"},{"c":"Premium Burgers","n":"Texas BBQ Burger","p":"£8.99","d":"6 oz Gourmet burger, brioche bun, melted double cheese, fried onion, crispy smoked bacon BBQ sauce and Choice of salads.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Doner-Box-img-2-300x300.jpeg"},{"c":"Premium Burgers","n":"Mexican Burger","p":"£8.99","d":"6 oz Gourmet burger, brioche bun, melted double cheese, jalapenos, smokey grill hot sauce & choice of salads","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Doner-Box-img-2-300x300.jpeg"},{"c":"Premium Burgers","n":"Grilled Chicken Burger","p":"£8.99","d":"Flame-grilled chicken breast, brioche bun with melted double cheese and choice of sauce & salads.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Doner-Box-img-2-300x300.jpeg"},{"c":"Premium Burgers","n":"Chicken Butterfly Burger","p":"£8.99","d":"Southern fried crispy chicken breast, Brioche Bun, Melted double Cheese with choice of sauce & salads.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Doner-Box-img-2-300x300.jpeg"},{"c":"Premium Burgers","n":"Halloumi Burger","p":"£8.99","d":"Fried crispy halloumi, melted cheese in a brioche bun with choice of salads and sauce.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Doner-Box-img-2-300x300.jpeg"},{"c":"Premium Burgers","n":"Veggie Thunderbun","p":"£7.99","d":"A crispy plant based patty, Brioche Bun, melted double Cheese with choice of sauce & salads.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Doner-Box-img-2-300x300.jpeg"},{"c":"Premium Burgers","n":"Chicken Supreme","p":"£9.99","d":"Southern fried crispy chicken, Brioche Bun, Melted double Cheese, lamb doner & choice of sauce & salads","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Doner-Box-img-2-300x300.jpeg"},{"c":"Premium Burgers","n":"Double Chicken Supreme","p":"£12.99","d":"Southern fried crispy Double chicken, Brioche Bun, Melted double Cheese, lamb doner & choice of sauce & salads","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Doner-Box-img-2-300x300.jpeg"},{"c":"Premium Burgers","n":"Beef Supreme","p":"£9.99","d":"4oz Beef patty, Brioche Bun, Melted double Cheese, lamb doner rasher & choice of sauce & salads","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Doner-Box-img-2-300x300.jpeg"},{"c":"Premium Burgers","n":"Double Beef Supreme","p":"£12.99","d":"Double 4oz Beef patty, Brioche Bun, Melted double Cheese, lamb doner rasher & choice of sauce & salads","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Doner-Box-img-2-300x300.jpeg"},{"c":"Classic Burgers","n":"1/4 Pounder Burger","p":"£5.40","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Doner-Box-img-2-300x300.jpeg"},{"c":"Classic Burgers","n":"1/2 Pounder Burger","p":"£7.40","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Doner-Box-img-2-300x300.jpeg"},{"c":"Classic Burgers","n":"Triple Burger","p":"£9.40","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Doner-Box-img-2-300x300.jpeg"},{"c":"Classic Burgers","n":"Chicken Fillet Burger","p":"£5.99","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Doner-Box-img-2-300x300.jpeg"},{"c":"Classic Burgers","n":"Double Chicken Fillet Burger","p":"£7.99","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Doner-Box-img-2-300x300.jpeg"},{"c":"Classic Burgers","n":"Hawaiian 1/4 Pounder Burger","p":"£6.40","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Doner-Box-img-2-300x300.jpeg"},{"c":"Classic Burgers","n":"Vegetarian Burger","p":"£4.99","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Doner-Box-img-2-300x300.jpeg"},{"c":"Pizza","n":"Margherita","p":"£7.99 – £9.99","d":"Tomato sauce with Mozzarella cheese (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Pizza","n":"Hawaiian","p":"£9.19 – £12.39","d":"Ham and pineapple with Mozzarella cheese (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Hawain-Pizza-300x300.jpeg"},{"c":"Pizza","n":"Farmhouse","p":"£9.99 – £12.39","d":"Ham and mushrooms with Mozzarella cheese (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Pizza","n":"Mexican","p":"£9.39 – £13.19","d":"Peperoni, beef, onions, Jalapiños with Mozzarella cheese (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mexican-pizza-300x300.jpeg"},{"c":"Pizza","n":"Chicken Perfection","p":"£9.89 – £13.19","d":"Grill chicken, red onion, mixed peppers & mushroom (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Pizza","n":"Chicken Party","p":"£9.89 – £13.19","d":"Delicious full flavour pepperoni and an extra helping of cheese. (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Pizza","n":"Pepperoni","p":"£9.19 – £12.39","d":"With lashings of pepperoni and mozzarella cheese. (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Double-Pepperoni-Pizza-300x300.jpg"},{"c":"Pizza","n":"Doner Pizza","p":"£9.19 – £12.39","d":"Lamb doner meat, red onion with mozzarella cheese (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Lam-Doner-with-Nan-2-300x300.jpeg"},{"c":"Pizza","n":"Tandoori Sizzler","p":"£9.89 – £13.19","d":"Tandoori chicken, green Chilli, Mixed peppers, Red onion and Jalapeños (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Pizza","n":"Smokey BBQ","p":"£9.89 – £13.19","d":"BBQ chicken, smoked sausage, red onion & sweetcorn (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/BBQ-pizza-300x300.png"},{"c":"Pizza","n":"Texas BBQ","p":"£10.95 – £13.95","d":"Smoked bacon, red onions, BBQ chicken & sweetcorn (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/pizza-1776847133220-01-300x300.jpeg"},{"c":"Pizza","n":"BBQ Meat Special","p":"£9.89 – £13.19","d":"Beef, Ham, Pepperoni and smoked sausage with mozzarella cheese (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Pizza","n":"Meat Feast","p":"£9.89 – £13.19","d":"Beef, Ham, Pepperoni and smoked sausage with mozzarella cheese (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/BBQ-Pizza-300x300.jpeg"},{"c":"Pizza","n":"Vegetarian Perfection","p":"£9.89 – £13.19","d":"Mushrooms, peppers, onions, sweetcorn and sliced tomatoes (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Pizza","n":"Vegetarian Hot","p":"£9.89 – £13.19","d":"Jalapenos, Mushrooms, mixed peppers, red onions, sweetcorn and fresh tomatoes (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Pizza","n":"Seafood","p":"£9.89 – £13.19","d":"Tuna, prawns, Anchovies and mozzarella cheese (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Pizza","n":"Tuna Sweetcorn Pizza","p":"£9.89 – £13.19","d":"Tuna, sweetcorn & mozzarella cheese (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Pizza","n":"Make Your Own","p":"£9.89 – £13.19","d":"Any 4 toppings of your choice (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Pizza","n":"Plain Garlic Bread","p":"£5.99 – £6.99","d":"(Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Pizza","n":"Cheesy Garlic Bread","p":"£7.99 – £9.99","d":"(Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Wraps","n":"Grill CHICKEN WRAP","p":"£8.99","d":"Mouth watering tender grill chicken with choice of sauce & salads.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Skewers-Wrap-300x300.webp"},{"c":"Wraps","n":"Sweet Chilli Wrap","p":"£8.99","d":"Crispy chicken strips smothered in sweet chili sauce with choice of salads","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Skewers-Wrap-300x300.webp"},{"c":"Wraps","n":"Chicken Tikka Wrap","p":"£8.99","d":"Tender chicken tikka smothered in a tikka sauce blend with choice of sauce & salads","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Skewers-Wrap-300x300.webp"},{"c":"Wraps","n":"Texas BBQ Chicken Wrap","p":"£9.99","d":"Tender grill chicken smothered in sticky BBQ sauce, Smoked Bacon, fried onion with choice of salads.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Skewers-Wrap-300x300.webp"},{"c":"Wraps","n":"Chicken Doner Wrap","p":"£8.99","d":"Fresh chicken doner meat with choice of sauce & salads.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Skewers-Wrap-300x300.webp"},{"c":"Wraps","n":"Lamb Doner Wrap","p":"£8.99","d":"Fresh lamb doner with choice of sauce & salads.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Skewers-Wrap-300x300.webp"},{"c":"Wraps","n":"Mixed Doner Wrap","p":"£9.50","d":"Lamb and chicken doner with choice of sauce and salad","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Skewers-Wrap-300x300.webp"},{"c":"Wraps","n":"Mediterranean Wrap","p":"£8.99","d":"Fried crispy halloumi with choice of sauce & salads.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Skewers-Wrap-300x300.webp"},{"c":"Grill Wings","n":"BBQ Wings","p":"£5.95","d":"6 Pieces of Chicken Wings","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Grill Wings","n":"Buffalo Hot Wings","p":"£5.95","d":"6 Pieces of Chicken Wings","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Grill Wings","n":"Mango Habanero Hot Wings","p":"£5.95","d":"6 Pieces of Chicken Wings","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Grill Wings","n":"Tandoori Wings","p":"£5.95","d":"6 Pieces of Chicken Wings","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Grill Wings","n":"Lemon and Herb Wings","p":"£5.95","d":"6 Pieces of Chicken Wings","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Grill Wings","n":"Plain Wings","p":"£5.95","d":"6 Pieces of Chicken Wings","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Fried Chicken","n":"2pcs fried chicken + Chips","p":"£6.99","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Fried Chicken","n":"2pcs fried chicken chips+Drinks","p":"£7.99","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Sides","n":"Chips","p":"£3.49 – £4.49","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848258819-01-300x300.webp"},{"c":"Sides","n":"Cheesy Chips","p":"£4.49 – £5.49","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848258819-01-300x300.webp"},{"c":"Sides","n":"Curly Fries","p":"£4.49","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848258819-01-300x300.webp"},{"c":"Sides","n":"Cheesy Curly Fries","p":"£5.49","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848258819-01-300x300.webp"},{"c":"Sides","n":"Sweet Potato Fries","p":"£4.49","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848258819-01-300x300.webp"},{"c":"Sides","n":"Halloumi Sticks (7 pcs)","p":"£5.99","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848258819-01-300x300.webp"},{"c":"Sides","n":"Mozzarella Fingers (7 pcs)","p":"£5.49","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848258819-01-300x300.webp"},{"c":"Sides","n":"Potato Wedges","p":"£4.49","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848258819-01-300x300.webp"},{"c":"Sides","n":"ONION RINGS (12 pcs)","p":"£5.49","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Orion-Rings-1776848128353-01-300x300.webp"},{"c":"Sides","n":"Creamy Cheesy Jalapeños","p":"£5.49","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848258819-01-300x300.webp"},{"c":"Sides","n":"Garlic Mushrooms","p":"£5.49","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848258819-01-300x300.webp"},{"c":"Sides","n":"Chicken Popcorn","p":"£5.49","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848258819-01-300x300.webp"},{"c":"Sides","n":"Chicken Nuggets","p":"£5.99","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848258819-01-300x300.webp"},{"c":"Sides","n":"Chicken Nuggets & Chips (8Pcs)","p":"£7.99","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848258819-01-300x300.webp"},{"c":"Sides","n":"Chicken Strips (5pcs)","p":"£5.99","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848258819-01-300x300.webp"},{"c":"Sides","n":"Chicken Strips & Chips (5Pcs)","p":"£7.99","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848258819-01-300x300.webp"},{"c":"Sides","n":"Scampi (12 pcs)","p":"£5.99","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848258819-01-300x300.webp"},{"c":"Sides","n":"Scampi & Chips (12 pcs)","p":"£7.99","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848258819-01-300x300.webp"},{"c":"Sides","n":"Fish Fingers (7 pcs)","p":"£5.99","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848258819-01-300x300.webp"},{"c":"Sides","n":"Fish Fingers & Chips (7pcs)","p":"£7.99","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848258819-01-300x300.webp"},{"c":"Kids Meals","n":"Kids Nuggets & chips","p":"£5.95","d":"All served with chips & Small drink","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848214881-01-300x300.webp"},{"c":"Kids Meals","n":"Kids Mozzarella Fingers & chips","p":"£5.95","d":"All served with chips & Small drink","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848214881-01-300x300.webp"},{"c":"Kids Meals","n":"Kids Pizza & chips","p":"£6.95","d":"All served with chips & Small drink","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848214881-01-300x300.webp"},{"c":"Kids Meals","n":"Kids Lamb Doner & chips","p":"£5.95","d":"All served with chips & Small drink","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848214881-01-300x300.webp"},{"c":"Kids Meals","n":"Kids Lamb Doner & chips","p":"£5.95","d":"All served with chips & Small drink","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848214881-01-300x300.webp"},{"c":"Ice Cream","n":"Double Strawberry","p":"£3.40","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Ice Cream","n":"Classic Bubblegum","p":"£3.40","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Ice Cream","n":"Mint choco chip","p":"£3.40","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Ice Cream","n":"Belgian chocolate","p":"£3.40","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Ice Cream","n":"Crema Pistachio","p":"£3.40","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Ice Cream","n":"Coconut & cream","p":"£3.40","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Ice Cream","n":"Cookies & Cream","p":"£3.40","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Drinks","n":"CAN","p":"£1.50","d":"Coke, Diet Coke, Pepsi, Pepsi max, Tango apple, Tango orange, Dr peppers, Rio, 7up, Fanta, Lemonade.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Drinks","n":"Milkshake","p":"£2.75","d":"Bananna, Strawberry, Choclate","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Drinks","n":"Big Bottle Of Drinks","p":"£3.40","d":"Coke, Peppsi, Peppsi max, 7up 0, Lemonade","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"}];
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const money = n => "£" + n.toFixed(2);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function parsePrices(p){ const m = String(p).match(/[\d.]+/g); return m ? m.map(Number) : [0]; }
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2200); }
+
+/* ---------- variants for range-priced items ---------- */
+const CURRY_CATS = ["Classic Indian Dishes","All Time Favourites","Chef's Recommendations"];
+function variantsFor(item){
+  const [low, high] = parsePrices(item.p);
+  if (high === undefined || high === low) return null;
+  const mid = f => Math.round((low + (high-low)*f) * 20) / 20; // nearest 5p
+  if (CURRY_CATS.includes(item.c)) return [
+    {label:"Vegetable", price:low}, {label:"Chicken", price:low},
+    {label:"Lamb", price:mid(0.4)}, {label:"Prawn", price:mid(0.7)},
+    {label:"King Prawn", price:high}
+  ];
+  if (item.c === "Pizza") return [
+    {label:'10" Pizza', price:low}, {label:'12" Pizza', price:high}
+  ];
+  return [ {label:"Regular", price:low}, {label:"Large", price:high} ];
+}
+
+/* ---------- basket state ---------- */
+let basket = [];
+try { basket = JSON.parse(localStorage.getItem("sg_basket_v1") || "[]"); } catch(e){ basket = []; }
+let discountApplied = localStorage.getItem("sg_discount") === SITE_CONFIG.discount.code && SITE_CONFIG.discount.enabled;
+let orderType = "Delivery";
+function saveBasket(){ localStorage.setItem("sg_basket_v1", JSON.stringify(basket)); renderBasket(); }
+function basketCount(){ return basket.reduce((s,i)=>s+i.qty,0); }
+function subtotal(){ return basket.reduce((s,i)=>s+i.price*i.qty,0); }
+function outward(pc){ const m = String(pc||"").toUpperCase().replace(/\s+/g,"").match(/^[A-Z]{1,2}\d[A-Z\d]?/); return m ? m[0] : ""; }
+function deliveryFee(){
+  if (orderType !== "Delivery" || !basket.length) return 0;
+  const pc = outward($("#basketPostcode").value || $("#coPostcode").value);
+  const fee = SITE_CONFIG.deliveryFees[pc];
+  if (fee === undefined) return null; // unknown area
+  if (SITE_CONFIG.freeDeliveryOver && subtotal() >= SITE_CONFIG.freeDeliveryOver) return 0;
+  return fee;
+}
+function totals(){
+  const sub = subtotal();
+  const disc = discountApplied ? sub * SITE_CONFIG.discount.percent / 100 : 0;
+  const fee = deliveryFee();
+  return { sub, disc, fee, total: sub - disc + (fee || 0) };
+}
+function addToBasket(item, variant){
+  const key = item.n + "|" + (variant ? variant.label : "");
+  const found = basket.find(i => i.key === key);
+  if (found) found.qty++;
+  else basket.push({ key, name:item.n, variant: variant ? variant.label : "", price: variant ? variant.price : parsePrices(item.p)[0], qty:1, note:"" });
+  saveBasket();
+  toast("Added: " + item.n + (variant ? " (" + variant.label + ")" : ""));
+}
+function totalsHTML(){
+  const t = totals();
+  let h = `<div><span>Subtotal</span><span>${money(t.sub)}</span></div>`;
+  if (t.disc) h += `<div class="disc"><span>Discount (${SITE_CONFIG.discount.code} −${SITE_CONFIG.discount.percent}%)</span><span>−${money(t.disc)}</span></div>`;
+  if (orderType === "Delivery") h += `<div><span>Delivery</span><span>${t.fee === null ? "Enter postcode" : money(t.fee)}</span></div>`;
+  h += `<div class="grand"><span>Total</span><span>${money(t.total)}</span></div>`;
+  return h;
+}
+function renderBasket(){
+  $("#basketCount").textContent = basketCount();
+  $("#basketTotalMobile").textContent = money(totals().total);
+  const box = $("#basketItems");
+  if (!basket.length){
+    box.innerHTML = `<p class="empty-msg">Your basket is empty.<br><a href="#menu" id="emptyMenuLink">Browse the menu</a></p>`;
+    const l = $("#emptyMenuLink"); if (l) l.addEventListener("click", closeBasket);
+  } else {
+    box.innerHTML = basket.map((i,idx)=>`
+      <div class="b-line">
+        <div class="info"><strong>${esc(i.name)}</strong>
+          ${i.variant ? `<div class="variant">${esc(i.variant)}</div>` : ""}
+          <div>${money(i.price)} each</div>
+          <span class="qty"><button type="button" data-dec="${idx}" aria-label="Decrease quantity">−</button><strong>${i.qty}</strong><button type="button" data-inc="${idx}" aria-label="Increase quantity">+</button></span>
+          <input data-note="${idx}" placeholder="Note for this item (optional)" value="${esc(i.note)}" aria-label="Note for ${esc(i.name)}">
         </div>
-        <p>${item.desc}</p>
-      </div>
-      <button class="add-btn" onclick="addToCart(${item.id})" title="Add to cart">+</button>
-    </div>
-  `).join('');
-}
-
-function filterMenu(cat, btn){
-  document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-  renderMenu(cat, 'homeMenuGrid');
-  renderMenu(cat, 'fullMenuGrid');
-}
-
-function addToCart(id){
-  const item = MENU_ITEMS.find(i => i.id === id);
-  if(!item) return;
-  const existing = cart.find(c => c.id === id);
-  if(existing) existing.qty++;
-  else cart.push({...item, qty:1});
-  updateCartUI();
-}
-
-function updateCartUI(){
-  const count = cart.reduce((s,c) => s + c.qty, 0);
-  const total = cart.reduce((s,c) => s + c.priceNum * c.qty, 0);
-  document.getElementById('cartCount').textContent = count;
-  document.getElementById('cartItemsText').textContent = count === 0 ? 'None selected' : cart.map(c => `${c.qty}x ${c.name}`).join(', ');
-  document.getElementById('cartTotal').textContent = total.toFixed(2);
-}
-
-// ================= VIEW SWITCHING =================
-function showView(name){
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  const target = document.getElementById('view-' + name);
-  if(target) target.classList.add('active');
-  document.querySelectorAll('#navLinks a').forEach(a => a.classList.remove('active'));
-  const navEl = document.getElementById('nav-' + name);
-  if(navEl) navEl.classList.add('active');
-  window.scrollTo({top:0, behavior:'smooth'});
-}
-
-// ================= ORDER / BOOKING MODAL =================
-let currentOrderType = 'Delivery';
-function openOrderModal(type){
-  currentOrderType = type || 'Delivery';
-  setOrderType(currentOrderType);
-  const dateInput = document.getElementById('schDate');
-  const today = new Date().toISOString().split('T')[0];
-  dateInput.min = today;
-  if(!dateInput.value) dateInput.value = today;
-  updateCartUI();
-  document.getElementById('orderModal').classList.add('open');
-}
-function closeOrderModal(){
-  document.getElementById('orderModal').classList.remove('open');
-}
-function setOrderType(type){
-  currentOrderType = type;
-  ['Delivery','Collection','Booking'].forEach(t => {
-    document.getElementById('type-' + t).classList.toggle('active', t === type);
-  });
-  document.getElementById('addressWrap').style.display = type === 'Collection' ? 'none' : 'block';
-}
-function submitOrder(){
-  const name = document.getElementById('ordName').value.trim();
-  const phone = document.getElementById('ordPhone').value.trim();
-  const date = document.getElementById('schDate').value;
-  const time = document.getElementById('schTime').value;
-  if(!name || !phone){
-    alert('Please enter your name and phone number.');
-    return;
+        <div style="text-align:right"><strong>${money(i.price*i.qty)}</strong><br><button class="remove" type="button" data-remove="${idx}">Remove</button></div>
+      </div>`).join("");
+    box.querySelectorAll("[data-inc]").forEach(b=>b.onclick=()=>{basket[+b.dataset.inc].qty++;saveBasket();});
+    box.querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>{const i=basket[+b.dataset.dec]; i.qty--; if(i.qty<1) basket.splice(+b.dataset.dec,1); saveBasket();});
+    box.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{basket.splice(+b.dataset.remove,1);saveBasket();});
+    box.querySelectorAll("[data-note]").forEach(inp=>inp.onchange=()=>{basket[+inp.dataset.note].note=inp.value; localStorage.setItem("sg_basket_v1",JSON.stringify(basket));});
   }
+  const t = totals(), min = SITE_CONFIG.minDeliveryOrder;
+  $("#minProgress").innerHTML = (orderType==="Delivery" && basket.length) ? `
+    <p style="font-weight:600">${t.sub >= min ? "You have reached the £"+min+" delivery minimum." : "Add " + money(min - t.sub) + " more for delivery (minimum £"+min+")."}</p>
+    <div class="progress"><i style="width:${Math.min(100, t.sub/min*100)}%"></i></div>` : "";
+  $("#basketTotals").innerHTML = totalsHTML();
+  $("#checkoutTotals").innerHTML = totalsHTML();
+  $("#discountMsg").textContent = discountApplied ? "Code applied: " + SITE_CONFIG.discount.label + "." : "";
+  $("#discountMsg").style.color = discountApplied ? "#7ed491" : "";
+}
+function openBasket(){ $("#basketDrawer").classList.add("open"); $("#overlay").classList.add("open"); $("#basketDrawer").setAttribute("aria-hidden","false"); }
+function closeBasket(){ $("#basketDrawer").classList.remove("open"); $("#overlay").classList.remove("open"); $("#basketDrawer").setAttribute("aria-hidden","true"); }
+$("#openBasket").onclick = openBasket;
+$("#openBasketMobile").onclick = openBasket;
+$("#closeBasket").onclick = closeBasket;
+$("#overlay").onclick = closeBasket;
+$("#applyDiscount").onclick = () => {
+  const code = $("#discountInput").value.trim().toUpperCase();
+  if (SITE_CONFIG.discount.enabled && code === SITE_CONFIG.discount.code){
+    discountApplied = true; localStorage.setItem("sg_discount", code); toast("Discount applied");
+  } else {
+    discountApplied = false; localStorage.removeItem("sg_discount");
+    $("#discountMsg").textContent = "That code is not valid."; $("#discountMsg").style.color = "#ff9d99";
+  }
+  renderBasket();
+};
+$("#basketPostcode").addEventListener("input", e => { $("#coPostcode").value = e.target.value; renderBasket(); });
+$("#coPostcode").addEventListener("input", e => { $("#basketPostcode").value = e.target.value; renderBasket(); });
+
+/* ---------- menu rendering ---------- */
+const categories = [...new Set(MENU.map(i=>i.c))];
+let activeCat = "All", searchQ = "", activeFilters = new Set();
+const MEAT = /chicken|lamb|beef|prawn|fish|tuna|pepperoni|doner|kebab|meat|seafood|egg/i;
+function isVeg(i){ return /vegetarian|vegan/i.test(i.a) || (/vegetable|veg\b|paneer|mushroom|spinach|aloo|dal|chana|bhaji|samosa/i.test(i.n+" "+i.d) && !MEAT.test(i.n)); }
+function isVegan(i){ return /vegan/i.test(i.a) || /vegan/i.test(i.n+" "+i.d); }
+function isDairyFree(i){ return !/dairy/i.test(i.a); }
+function itemCard(item){
+  const idx = MENU.indexOf(item);
+  const tags = (item.a ? item.a.split(";").map(s=>s.trim()).filter(Boolean) : [])
+    .map(a=>`<span class="tag2${/veg/i.test(a)?" veg":""}">${esc(a)}</span>`).join("");
+  return `<article class="item">
+    <img src="${esc(item.img)}" alt="${esc(item.n)}" loading="lazy" onerror="this.src='logo.png'">
+    <div class="item-body"><h3>${esc(item.n)}</h3>
+    ${item.d ? `<p class="desc">${esc(item.d)}</p>` : `<p class="desc"></p>`}
+    ${tags ? `<div class="tags">${tags}</div>` : ""}
+    <div class="item-foot"><span class="price">${esc(item.p)}</span>
+    <button class="add-btn" type="button" data-add="${idx}" aria-label="Add ${esc(item.n)} to basket">Add +</button></div>
+    </div></article>`;
+}
+function bindAddButtons(root){
+  root.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{
+    const item = MENU[+b.dataset.add];
+    const vars = variantsFor(item);
+    if (vars) openVariantModal(item, vars); else addToBasket(item, null);
+  });
+}
+function renderMenu(){
+  const list = MENU.filter(i =>
+    (activeCat==="All" || i.c===activeCat) &&
+    (!searchQ || (i.n+" "+i.d+" "+i.c).toLowerCase().includes(searchQ)) &&
+    (!activeFilters.has("veg") || isVeg(i)) &&
+    (!activeFilters.has("vegan") || isVegan(i)) &&
+    (!activeFilters.has("dairyfree") || isDairyFree(i))
+  );
+  const box = $("#menuList");
+  if (!list.length){ box.innerHTML = `<p class="empty-msg">No dishes match your search. Try another word, or call us on ${SITE_CONFIG.phoneDisplay}.</p>`; return; }
+  let html = "";
+  for (const cat of categories){
+    const items = list.filter(i=>i.c===cat);
+    if (!items.length) continue;
+    html += `<h3 class="cat-title">${esc(cat)}</h3><div class="grid items">${items.map(itemCard).join("")}</div>`;
+  }
+  box.innerHTML = html;
+  bindAddButtons(box);
+}
+function openVariantModal(item, vars){
+  $("#variantTitle").textContent = item.n;
+  $("#variantOptions").innerHTML = vars.map((v,i)=>
+    `<button type="button" class="variant-opt" data-var="${i}"><span>${esc(v.label)}</span><span>${money(v.price)}</span></button>`).join("");
+  $("#variantModal").classList.add("open");
+  $("#variantOptions").querySelectorAll("[data-var]").forEach(b=>b.onclick=()=>{
+    addToBasket(item, vars[+b.dataset.var]);
+    $("#variantModal").classList.remove("open");
+  });
+}
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$("#"+b.dataset.close).classList.remove("open"));
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{ if(e.target===m) m.classList.remove("open"); }));
+
+/* category pills + tiles */
+$("#catPills").innerHTML = ["All",...categories].map(c=>
+  `<button type="button" class="chip${c==="All"?" on":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+$("#catPills").querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{
+  activeCat = b.dataset.cat;
+  $("#catPills").querySelectorAll(".chip").forEach(x=>x.classList.toggle("on", x===b));
+  renderMenu();
+});
+$("#catTiles").innerHTML = categories.map(c=>{
+  const first = MENU.find(i=>i.c===c);
+  return `<button type="button" class="tile" data-tile="${esc(c)}"><img src="${esc(first.img)}" alt="${esc(c)}" loading="lazy" onerror="this.src='logo.png'"><span>${esc(c)}</span></button>`;
+}).join("");
+$("#catTiles").querySelectorAll("[data-tile]").forEach(b=>b.onclick=()=>{
+  activeCat = b.dataset.tile;
+  $("#catPills").querySelectorAll(".chip").forEach(x=>x.classList.toggle("on", x.dataset.cat===activeCat));
+  renderMenu();
+  document.getElementById("menu").scrollIntoView({behavior:"smooth"});
+});
+$("#searchInput").addEventListener("input", e=>{ searchQ = e.target.value.trim().toLowerCase(); renderMenu(); });
+document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{
+  const f = b.dataset.filter;
+  activeFilters.has(f) ? activeFilters.delete(f) : activeFilters.add(f);
+  b.classList.toggle("on");
+  renderMenu();
+});
+$("#menuCount").textContent = MENU.length + " dishes across " + categories.length + " categories — search, filter, tap Add.";
+
+/* bestsellers */
+const BEST = ["Masala","Chicken Tikka","Lamb Doner with Pitta","Pepperoni","Chicken Biriyani","Onion Bhaji","Smokey BBQ","Butter Curry"];
+const bestItems = BEST.map(n=>MENU.find(i=>i.n.toLowerCase()===n.toLowerCase())).filter(Boolean);
+$("#bestsellers").innerHTML = (bestItems.length ? bestItems : MENU.slice(0,8)).map(itemCard).join("");
+bindAddButtons($("#bestsellers"));
+
+/* offers */
+$("#offersGrid").innerHTML = SITE_CONFIG.offers.map(o=>`
+  <div class="offer"><p class="tag">${esc(o.tag)}</p><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p>
+  ${o.code ? `<span class="code">${esc(o.code)}</span>` : ""}</div>`).join("");
+
+/* ---------- ticker ---------- */
+const tickerItems = [
+  "Open 7 days — including bank holidays",
+  SITE_CONFIG.address,
+  "Order online for delivery & collection",
+  `<a href="tel:${SITE_CONFIG.phoneLink}">Call ${SITE_CONFIG.phoneDisplay}</a>`,
+  "Minimum delivery order £" + SITE_CONFIG.minDeliveryOrder,
+  "Order direct & save vs Just Eat"
+];
+const tickerHTML = tickerItems.map(t=>`<span>${t}</span>`).join("");
+$("#tickerTrack").innerHTML = tickerHTML + tickerHTML;
+$("#ticker").addEventListener("touchstart", ()=>$("#ticker").classList.add("paused"), {passive:true});
+$("#ticker").addEventListener("touchend", ()=>setTimeout(()=>$("#ticker").classList.remove("paused"),2500), {passive:true});
+
+/* ---------- opening hours / live badge (Europe/London) ---------- */
+function londonNow(){
+  const parts = new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/London",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  const get = t => parts.find(p=>p.type===t).value;
+  const day = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(get("weekday"));
+  return { day, mins: (+get("hour")%24)*60 + (+get("minute")) };
+}
+const toMins = s => { const [h,m]=s.split(":").map(Number); return h*60+m; };
+const fmtTime = s => { let [h,m]=s.split(":").map(Number); const ap=h>=12?"pm":"am"; h=h%12||12; return h+(m?":"+String(m).padStart(2,"0"):"")+ap; };
+function openStatus(){
+  const {day, mins} = londonNow();
+  const [o,c] = SITE_CONFIG.hours[day];
+  if (mins >= toMins(o) && mins < toMins(c)) return {open:true, text:"Open now · closes "+fmtTime(c)};
+  if (mins < toMins(o)) return {open:false, text:"Closed · opens today "+fmtTime(o)};
+  const tomorrow = SITE_CONFIG.hours[(day+1)%7][0];
+  return {open:false, text:"Closed · opens tomorrow "+fmtTime(tomorrow)};
+}
+function renderOpenBadge(){
+  const s = openStatus();
+  $("#openText").textContent = s.text;
+  $("#openBadge").classList.toggle("closed", !s.open);
+}
+renderOpenBadge(); setInterval(renderOpenBadge, 60000);
+const DAY_NAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const todayIdx = londonNow().day;
+$("#hoursTable").innerHTML = [1,2,3,4,5,6,0].map(d=>
+  `<tr class="${d===todayIdx?"today":""}"><td>${DAY_NAMES[d]}</td><td>${fmtTime(SITE_CONFIG.hours[d][0])} – ${fmtTime(SITE_CONFIG.hours[d][1])}</td></tr>`).join("");
+$("#year").textContent = new Date().getFullYear();
+
+/* ---------- postcode check ---------- */
+function checkPostcode(pc){
+  const out = outward(pc);
+  if (!/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i.test(String(pc).trim())) return {ok:false,msg:"Please enter a full UK postcode, e.g. NR12 9BB."};
+  const fee = SITE_CONFIG.deliveryFees[out];
+  if (fee !== undefined) return {ok:true,msg:`Good news — we deliver to ${pc.toUpperCase()} (delivery ${money(fee)}, minimum order £${SITE_CONFIG.minDeliveryOrder}).`};
+  return {ok:false,msg:`We may not deliver to ${pc.toUpperCase()} online yet — please call ${SITE_CONFIG.phoneDisplay} and we'll do our best.`};
+}
+$("#postcodeBtn").onclick = () => {
+  const pc = $("#postcodeInput").value;
+  const r = checkPostcode(pc);
+  const el = $("#postcodeResult");
+  el.textContent = r.msg; el.style.color = r.ok ? "#7ed491" : "#ffb347";
+  if (r.ok){ $("#basketPostcode").value = pc.toUpperCase(); $("#coPostcode").value = pc.toUpperCase(); renderBasket(); }
+};
+
+/* ---------- checkout ---------- */
+function setOrderType(type){
+  orderType = type;
+  $("#typeDelivery").classList.toggle("on", type==="Delivery");
+  $("#typeCollection").classList.toggle("on", type==="Collection");
+  $("#addressFields").style.display = type==="Delivery" ? "" : "none";
+  $("#coPayment").innerHTML = type==="Delivery"
+    ? "<option>Cash on delivery</option><option>Card on delivery</option>"
+    : "<option>Cash on collection</option><option>Card on collection</option>";
+  renderBasket();
+}
+$("#typeDelivery").onclick = ()=>setOrderType("Delivery");
+$("#typeCollection").onclick = ()=>setOrderType("Collection");
+function buildTimeSlots(){
+  const {day, mins} = londonNow();
+  const [o,c] = SITE_CONFIG.hours[day];
+  const sel = $("#coTime");
+  let opts = "";
+  if (mins >= toMins(o) && mins < toMins(c)-30) opts += `<option value="ASAP">ASAP (about 45 mins)</option>`;
+  let start = Math.max(toMins(o), Math.ceil((mins+45)/30)*30);
+  for (let t=start; t<=toMins(c)-30; t+=30){
+    const label = fmtTime(String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0"));
+    opts += `<option value="Today ${label}">Today ${label}</option>`;
+  }
+  if (!opts) opts = `<option value="ASAP">ASAP when we open</option>`;
+  sel.innerHTML = opts;
+}
+$("#checkoutBtn").onclick = () => {
+  if (!basket.length){ toast("Your basket is empty"); return; }
+  closeBasket(); buildTimeSlots(); renderBasket();
+  $("#checkoutModal").classList.add("open");
+};
+
+/* ---------- Firebase ---------- */
+let db = null;
+try { db = getFirestore(initializeApp(firebaseConfig)); } catch(e){ console.warn("Firebase init failed", e); }
+function withTimeout(promise, ms){
+  return Promise.race([promise, new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")), ms))]);
+}
+function orderSummaryText(o){
+  const lines = o.items.map(i=>`${i.qty} × ${i.name}${i.variant?" ("+i.variant+")":""} — ${money(i.price*i.qty)}${i.note?" [Note: "+i.note+"]":""}`);
+  return lines.join("\n") +
+    `\nSubtotal: ${money(o.subtotal)}` +
+    (o.discount ? `\nDiscount (${o.discountCode}): −${money(o.discount)}` : "") +
+    (o.orderType==="Delivery" ? `\nDelivery: ${money(o.deliveryFee)}` : "") +
+    `\nTOTAL: ${money(o.total)} (${o.payment})` +
+    `\n${o.orderType} · ${o.time}` +
+    (o.allergyNotes ? `\nAllergy/notes: ${o.allergyNotes}` : "");
+}
+$("#checkoutForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name=$("#coName").value.trim(), phone=$("#coPhone").value.trim(), email=$("#coEmail").value.trim();
+  const address=$("#coAddress").value.trim(), pc=$("#coPostcode").value.trim().toUpperCase();
+  const showErr=(id,bad)=>{ $("#"+id).style.display = bad ? "block" : "none"; return !bad; };
+  let ok = true;
+  ok = showErr("errName", name.length<2) && ok;
+  ok = showErr("errPhone", !/^(\+44|0)[\d\s]{9,13}$/.test(phone)) && ok;
+  ok = showErr("errEmail", email!=="" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) && ok;
+  if (orderType==="Delivery"){
+    ok = showErr("errAddress", address.length<5) && ok;
+    ok = showErr("errPostcode", !checkPostcode(pc).ok) && ok;
+  }
+  const t = totals();
+  const minBad = orderType==="Delivery" && t.sub < SITE_CONFIG.minDeliveryOrder;
+  $("#errMin").textContent = minBad ? `Minimum delivery order is £${SITE_CONFIG.minDeliveryOrder} — please add ${money(SITE_CONFIG.minDeliveryOrder - t.sub)} more, or choose collection.` : "";
+  $("#errMin").style.display = minBad ? "block" : "none";
+  if (!ok || minBad) return;
+
+  const ref = "SG-" + Date.now().toString(36).toUpperCase().slice(-6);
   const order = {
-    type: currentOrderType,
-    date, time, name, phone,
-    address: document.getElementById('ordAddress').value.trim(),
-    note: document.getElementById('ordNote').value.trim(),
-    items: cart,
-    total: cart.reduce((s,c)=>s+c.priceNum*c.qty,0).toFixed(2),
-    createdAt: new Date().toISOString()
+    reference: ref, status: "new", orderType,
+    customer: { name, phone, email },
+    address: orderType==="Delivery" ? address : "", postcode: orderType==="Delivery" ? pc : "",
+    time: $("#coTime").value, payment: $("#coPayment").value,
+    allergyNotes: $("#coAllergy").value.trim(),
+    items: basket.map(i=>({name:i.name, variant:i.variant, price:i.price, qty:i.qty, note:i.note})),
+    subtotal: +t.sub.toFixed(2), discount: +t.disc.toFixed(2),
+    discountCode: discountApplied ? SITE_CONFIG.discount.code : "",
+    deliveryFee: orderType==="Delivery" ? (t.fee||0) : 0,
+    total: +t.total.toFixed(2),
+    createdAt: serverTimestamp(), createdAtISO: new Date().toISOString(), source: "website"
   };
-  localStorage.setItem('sg_last_order', JSON.stringify(order));
-  alert(`✅ ${currentOrderType} confirmed for ${date} at ${time}!\nThank you, ${name}. We will call you on ${phone} to confirm.`);
-  cart = [];
-  updateCartUI();
-  closeOrderModal();
-}
+  const btn = $("#placeOrderBtn");
+  btn.disabled = true; btn.textContent = "Sending order…";
+  $("#checkoutMsg").textContent = "";
+  try {
+    if (!db) throw new Error("no-db");
+    await withTimeout(addDoc(collection(db,"orders"), order), 12000);
+    // Email copy via Firebase "Trigger Email" extension (mail collection). Non-blocking.
+    addDoc(collection(db,"mail"), {
+      to: [SITE_CONFIG.orderEmail],
+      message: {
+        subject: `New order ${ref} — ${money(order.total)} (${orderType})`,
+        text: `New website order ${ref}\n${name} · ${phone}${email?" · "+email:""}\n` +
+              (orderType==="Delivery" ? `${address}, ${pc}\n` : "Collection\n") +
+              "\n" + orderSummaryText(order)
+      }
+    }).catch(err=>console.warn("mail doc failed", err));
+    $("#checkoutModal").classList.remove("open");
+    $("#confirmText").textContent = `Thank you, ${name.split(" ")[0]}! Your order reference is ${ref}. We'll confirm shortly — if you don't hear from us, call ${SITE_CONFIG.phoneDisplay}.`;
+    $("#confirmSummary").textContent = orderSummaryText(order);
+    $("#confirmModal").classList.add("open");
+    basket = []; saveBasket();
+  } catch(err) {
+    console.warn("Order save failed", err);
+    $("#checkoutMsg").innerHTML = `Sorry — we couldn't send your order online just now. Please call <a href="tel:${SITE_CONFIG.phoneLink}">${SITE_CONFIG.phoneDisplay}</a> and read out your order (reference ${ref}):<br><span style="white-space:pre-wrap">${esc(orderSummaryText(order))}</span>`;
+  } finally {
+    btn.disabled = false; btn.textContent = "Place order";
+  }
+});
 
-// ================= CONTACT FORM =================
-function sendContactMsg(){
-  const n = document.getElementById('cName').value.trim();
-  const p = document.getElementById('cPhone').value.trim();
-  if(!n || !p){ alert('Please enter your name and phone.'); return; }
-  alert('✅ Thank you! Your message has been received. We will contact you shortly.');
-  document.getElementById('cName').value = '';
-  document.getElementById('cEmail').value = '';
-  document.getElementById('cPhone').value = '';
-  document.getElementById('cMsg').value = '';
-}
-function sendContactMsg2(){
-  const n = document.getElementById('c2Name').value.trim();
-  const p = document.getElementById('c2Phone').value.trim();
-  if(!n || !p){ alert('Please enter your name and phone.'); return; }
-  alert('✅ Message sent!');
-  document.getElementById('c2Name').value = '';
-  document.getElementById('c2Email').value = '';
-  document.getElementById('c2Phone').value = '';
-  document.getElementById('c2Msg').value = '';
-}
+/* ---------- table booking ---------- */
+$("#bookingForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const booking = {
+    name: $("#bkName").value.trim(), phone: $("#bkPhone").value.trim(),
+    partySize: +$("#bkParty").value, date: $("#bkDate").value, time: $("#bkTime").value,
+    status: "new", createdAt: serverTimestamp(), createdAtISO: new Date().toISOString(), source: "website"
+  };
+  const msg = $("#bookingMsg");
+  try {
+    if (!db) throw new Error("no-db");
+    await withTimeout(addDoc(collection(db,"bookings"), booking), 12000);
+    addDoc(collection(db,"mail"), {
+      to: [SITE_CONFIG.orderEmail],
+      message: { subject: `Table booking request — ${booking.partySize} guests, ${booking.date} ${booking.time}`,
+        text: `${booking.name} · ${booking.phone}\n${booking.partySize} guests on ${booking.date} at ${booking.time}` }
+    }).catch(()=>{});
+    msg.textContent = "Thank you! Your booking request is sent — we'll confirm by phone.";
+    msg.style.color = "#7ed491"; e.target.reset();
+  } catch(err) {
+    msg.innerHTML = `Couldn't send online — please call <a href="tel:${SITE_CONFIG.phoneLink}">${SITE_CONFIG.phoneDisplay}</a> to book.`;
+    msg.style.color = "#ffb347";
+  }
+});
 
-// ================= GALLERY & LIGHTBOX =================
-function openLightbox(src){
-  document.getElementById('lightboxImg').src = src;
-  document.getElementById('lightbox').classList.add('open');
-}
+/* ---------- intro ---------- */
+(function intro(){
+  const el = $("#intro");
+  if (sessionStorage.getItem("sg_intro_seen")){ el.remove(); return; }
+  sessionStorage.setItem("sg_intro_seen","1");
+  const hide = () => { el.classList.add("hide"); setTimeout(()=>el.remove(), 550); };
+  $("#skipIntro").onclick = hide;
+  setTimeout(hide, 2100);
+})();
 
-// ================= INIT =================
-renderMenu('all', 'homeMenuGrid');
-renderMenu('all', 'fullMenuGrid');
-document.getElementById('galleryGrid').innerHTML = GALLERY_IMGS.map(src => `
-  <div class="gallery-item" onclick="openLightbox('${src}')">
-    <img src="${src}" alt="Smokey Grill Dish" loading="lazy">
-  </div>
-`).join('');
-setOrderType('Delivery');
+renderMenu();
+renderBasket();
 </script>
-
 </body>
 </html>
