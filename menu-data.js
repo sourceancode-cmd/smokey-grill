@@ -1,104 +1,731 @@
-/* ============================================================
-   Smokey Grill — shared site config + menu data.
-   Used by BOTH index.html (website) and admin.html (menu editor).
-   Edit SITE_CONFIG here. Menu items: id=stable id (do not change,
-   admin edits in Firestore are keyed by it), c=category, n=name,
-   p=price (range like "£9.95 – £15.95" asks customer to choose
-   a variant), d=description, a=allergens, img=image path/URL.
-   ============================================================ */
-export const SITE_CONFIG = {
-  phoneDisplay: "01692 780 789",
-  phoneLink: "+441692780789",
-  email: "info@smokeygrill.uk",          // shown on site
-  orderEmail: "info@smokeygrill.uk",     // where order email copies go
-  address: "109 High St, Stalham, Norwich NR12 9BB",
-  minDeliveryOrder: 20,                  // £ minimum for delivery
-  // Opening hours 24h "HH:MM" — index 0 = Sunday
-  hours: [
-    ["13:00","23:00"], // Sun
-    ["13:00","23:00"], // Mon
-    ["13:00","23:00"], // Tue
-    ["13:00","23:00"], // Wed
-    ["13:00","23:00"], // Thu
-    ["15:00","23:00"], // Fri
-    ["13:00","23:00"]  // Sat
-  ],
-  // Delivery fees by postcode area (outward code). Add more areas here.
-  // Anything not listed: customer is asked to call.
-  deliveryFees: { "NR12": 2.50 },
-  freeDeliveryOver: 0,                   // set e.g. 40 for free delivery over £40 (0 = off)
-  discount: { enabled: true, code: "DIRECT25", percent: 25, label: "25% off your first online order" },
-  announcement: "",                      // extra ticker message (admin: Offers & Settings)
-  offers: [
-    { tag:"Every Wednesday", title:"Buy 1 Get 1 Free Pizza", text:"Buy any pizza and get a second pizza free, every Wednesday. Collection and delivery." },
-    { tag:"Pizza deal", title:"2 × 10\" Pizzas — £17.95", text:"Any two 10-inch pizzas from the set menu with three toppings." },
-    { tag:"Pizza deal", title:"2 × 12\" Pizzas — £22.95", text:"Any two 12-inch pizzas from the set menu with three toppings." },
-    { tag:"Online only", title:"25% off first online order", text:"Order direct on this website and use the code at checkout.", code:"DIRECT25" }
-  ]
-}
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smokey Grill — Orders Admin</title>
+<link rel="icon" href="favicon.png" type="image/png">
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#14100d;--bg2:#1d1712;--card:#241b14;--cream:#f7ead9;--muted:#cbb99f;--orange:#f07300;--copper:#c97b3f;--gold:#ffb347;--green:#3fae5a;--red:#d64541;--line:#3a2c20}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--cream);line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+header img{width:56px;height:56px;border-radius:50%}
+h1{font-size:1.5rem}
+.sub{color:var(--muted)}
+.spacer{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--cream);padding:9px 18px;font-weight:700}
+button.primary{background:linear-gradient(135deg,var(--orange),#c24e00);color:#fff;border:0}
+button.accept{background:#17301d;color:#7ed491;border-color:#2c5c39}
+button.reject{background:#3a1714;color:#ff9d99;border-color:#6e2a25}
+button.complete{background:#2e1d10;color:var(--gold);border-color:var(--copper)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.stat b{font-size:1.7rem;display:block;color:var(--gold)}
+.stat span{color:var(--muted);font-size:.9rem}
+.order{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.order.new{border-color:var(--orange);box-shadow:0 0 0 2px rgba(240,115,0,.35)}
+.order.flash{animation:flash 1s ease 3}
+@keyframes flash{50%{background:#3d2410}}
+.order-head{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.ref{font-weight:800;font-size:1.1rem}
+.badge{border-radius:999px;padding:3px 12px;font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.badge.new{background:var(--orange);color:#fff}
+.badge.accepted{background:#17301d;color:#7ed491}
+.badge.rejected{background:#3a1714;color:#ff9d99}
+.badge.completed{background:#2e1d10;color:var(--gold)}
+.badge.dinein{background:#123a3a;color:#5eead4;border:1px solid #2dd4bf}
+.when{color:var(--muted);margin-left:auto;font-size:.92rem}
+.items{margin:10px 0;padding-left:20px}
+.items li{margin:3px 0}
+.variant{color:var(--gold);font-weight:600}
+.note{color:var(--muted);font-style:italic}
+.allergy{background:#3a1714;border:1px solid #6e2a25;color:#ffb3ae;border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:700}
+.meta{color:var(--muted)}
+.meta a{color:var(--gold)}
+.total{font-size:1.2rem;font-weight:800;margin-top:10px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+#loginBox{max-width:420px;margin:8vh auto;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:30px;text-align:center}
+#loginBox img{width:90px;height:90px;border-radius:50%;margin-bottom:14px}
+.field{text-align:left;margin-bottom:14px}
+.field label{display:block;font-weight:700;margin-bottom:6px}
+input{width:100%;background:#171310;border:1px solid var(--line);color:var(--cream);border-radius:10px;padding:12px 14px;font-size:1rem;font-family:inherit}
+#loginMsg{color:#ff9d99;margin-top:12px;min-height:1.4em}
+.empty{text-align:center;color:var(--muted);padding:50px 0}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tab.on{background:var(--orange);color:#fff;border-color:var(--orange)}
+
+a.btnlink{display:inline-block;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--cream);padding:9px 18px;font-weight:700;text-decoration:none}
+header a.home-link{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none}
+.menu-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.menu-tools input,.menu-tools select{width:auto;flex:1;min-width:160px}
+select,textarea{width:100%;background:#171310;border:1px solid var(--line);color:var(--cream);border-radius:10px;padding:12px 14px;font-size:1rem;font-family:inherit}
+.mi{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;flex-wrap:wrap}
+.mi img{width:56px;height:56px;object-fit:cover;border-radius:10px}
+.mi .info{flex:1;min-width:180px}
+.mi .info b{display:block}
+.mi .cat{color:var(--muted);font-size:.88rem}
+.mi.off{opacity:.55}
+.mi .price{font-weight:800;color:var(--gold)}
+.mi .acts{display:flex;gap:8px;flex-wrap:wrap}
+.mi .acts button{padding:7px 14px;font-size:.9rem}
+.badge.hiddenb{background:#3a1714;color:#ff9d99}
+.badge.customb{background:#17301d;color:#7ed491}
+.badge.editedb{background:#2e1d10;color:var(--gold)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 14px;z-index:50}
+.modal.open{display:flex}
+.modal-box{background:var(--bg2);border:1px solid var(--line);border-radius:20px;width:min(560px,100%);padding:24px}
+.modal-box h2{margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.check{display:flex;gap:10px;align-items:center;font-weight:700;margin:6px 0 14px}
+.check input{width:auto;transform:scale(1.3)}
+#menuImgPreview{width:90px;height:90px;object-fit:cover;border-radius:12px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:#2e1d10;color:var(--cream);border:1px solid var(--copper);border-radius:999px;padding:12px 22px;font-weight:700;transition:transform .25s;z-index:60;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%)}
+.set-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:18px}
+.set-card h2{font-size:1.15rem;margin-bottom:6px}
+.set-card .hint{color:var(--muted);font-size:.92rem;margin-bottom:14px}
+.offer-row{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:var(--bg2)}
+.offer-row.off{opacity:.55}
+.offer-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.offer-head .acts{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.offer-head .acts button{padding:6px 12px;font-size:.88rem}
+.hours-row{display:grid;grid-template-columns:110px 1fr 1fr;gap:10px;align-items:center;margin-bottom:8px}
+.hours-row b{font-weight:700}
+@media(max-width:560px){.hours-row{grid-template-columns:84px 1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- LOGIN -->
+  <div id="loginBox">
+    <img src="logo.png" alt="Smokey Grill logo">
+    <h1>Orders Admin</h1>
+    <p class="sub" style="margin:8px 0 20px">Sign in to see live website orders.</p>
+    <p style="margin-bottom:18px"><a href="index.html" style="color:var(--gold);font-weight:700">← Back to website</a></p>
+    <form id="loginForm">
+      <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="username" required></div>
+      <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+      <button class="primary" type="submit" style="width:100%;padding:13px">Sign in</button>
+      <p id="loginMsg" role="alert"></p>
+    </form>
+  </div>
+
+  <!-- ADMIN -->
+  <div id="adminBox" hidden>
+    <header>
+      <a class="home-link" href="index.html" title="Go to website home page">
+        <img src="logo.png" alt="Smokey Grill logo">
+        <div><h1>Smokey Grill — Live Orders</h1><p class="sub" id="connStatus">Listening for orders… keep this page open in the shop.</p></div>
+      </a>
+      <div class="spacer">
+        <a class="btnlink" href="index.html">View website</a>
+        <button id="muteBtn" type="button">Sound: On</button>
+        <button id="signOutBtn" type="button">Sign out</button>
+      </div>
+    </header>
+    <div class="stats">
+      <div class="stat"><b id="statNew">0</b><span>New orders waiting</span></div>
+      <div class="stat"><b id="statToday">0</b><span>Orders today</span></div>
+      <div class="stat"><b id="statRevenue">£0.00</b><span>Takings today (accepted/completed)</span></div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Filter orders">
+      <button class="tab on" data-tab="active" type="button">Active</button>
+      <button class="tab" data-tab="new" type="button">New</button>
+      <button class="tab" data-tab="all" type="button">All</button>
+      <button class="tab" data-tab="dinein" type="button">Dine-in</button>
+      <button class="tab" data-tab="bookings" type="button">Table bookings</button>
+      <button class="tab" data-tab="menu" type="button">Menu</button>
+      <button class="tab" data-tab="settings" type="button">Offers &amp; Settings</button>
+    </div>
+    <div id="ordersList"><p class="empty">Loading orders…</p></div>
+    <div id="menuBox" hidden>
+      <div class="menu-tools">
+        <input id="menuSearch" type="search" placeholder="Search dishes…" aria-label="Search dishes">
+        <select id="menuCatFilter" aria-label="Filter by category"></select>
+        <button class="primary" id="addItemBtn" type="button">+ Add new item</button>
+      </div>
+      <p class="sub" id="menuMsg" style="margin-bottom:12px"></p>
+      <div id="menuList"></div>
+    </div>
+    <div id="settingsBox" hidden>
+      <p class="sub" id="settingsMsg" style="margin-bottom:14px">Loading settings…</p>
+
+      <div class="set-card">
+        <h2>Special offers</h2>
+        <p class="hint">These are the offer cards on the website homepage. Switch one off to hide it without deleting it. Use ↑ ↓ to change the order.</p>
+        <div id="offersList"></div>
+        <button class="primary" id="addOfferBtn" type="button">+ Add new offer</button>
+      </div>
+
+      <div class="set-card">
+        <h2>Discount code</h2>
+        <p class="hint">Customers type this code in the basket. Switch it off to stop the discount everywhere on the site.</p>
+        <label class="check"><input type="checkbox" id="setDiscEnabled"> Discount code is ON</label>
+        <div class="grid2">
+          <div class="field"><label for="setDiscCode">Code</label><input id="setDiscCode" style="text-transform:uppercase" placeholder="e.g. DIRECT25"></div>
+          <div class="field"><label for="setDiscPercent">Percent off (%)</label><input id="setDiscPercent" type="number" min="0" max="100" step="1"></div>
+        </div>
+        <div class="field"><label for="setDiscLabel">Message shown when applied</label><input id="setDiscLabel" placeholder="e.g. 25% off your first online order"></div>
+      </div>
+
+      <div class="set-card">
+        <h2>Order types</h2>
+        <p class="hint">Choose how customers can order on the website. Switch one off to hide it at checkout (at least one must stay on).</p>
+        <label class="check"><input type="checkbox" id="setTypeDelivery"> Delivery</label>
+        <label class="check"><input type="checkbox" id="setTypeCollection"> Collection</label>
+        <label class="check"><input type="checkbox" id="setTypeDineIn"> Dine-in (order food to eat in — no delivery fee, no minimum)</label>
+      </div>
+
+      <div class="set-card">
+        <h2>Shop settings</h2>
+        <p class="hint">Phone and email appear across the website; order email copies also go to this email address.</p>
+        <div class="grid2">
+          <div class="field"><label for="setPhone">Phone number</label><input id="setPhone" type="tel" placeholder="01692 780 789"></div>
+          <div class="field"><label for="setEmail">Email</label><input id="setEmail" type="email" placeholder="info@smokeygrill.uk"></div>
+          <div class="field"><label for="setMinOrder">Minimum delivery order (£)</label><input id="setMinOrder" type="number" min="0" step="0.50"></div>
+          <div class="field"><label for="setFeeNR12">Delivery fee — NR12 (£)</label><input id="setFeeNR12" type="number" min="0" step="0.10"></div>
+        </div>
+        <div class="field"><label for="setAnnouncement">Announcement for the scrolling top bar (optional)</label>
+          <input id="setAnnouncement" placeholder="e.g. Now delivering to Potter Heigham! — leave blank for none"></div>
+      </div>
+
+      <div class="set-card">
+        <h2>Opening hours</h2>
+        <p class="hint">Used for the Open/Closed badge, the hours table and checkout time slots.</p>
+        <div id="hoursList"></div>
+      </div>
+
+      <div class="actions" style="margin-bottom:30px">
+        <button class="primary" id="saveSettingsBtn" type="button" style="padding:13px 30px">Save offers &amp; settings</button>
+        <button id="resetSettingsBtn" type="button">Restore defaults</button>
+      </div>
+      <p class="sub">Saving updates the live website straight away. “Restore defaults” only fills the form with the original values — press Save to apply them.</p>
+    </div>
+  </div>
+</div>
 
 
-/* Merge admin-saved settings (Firestore settings/site) over the defaults
-   above. Used by index.html (display/basket) and admin.html (editor).
-   Anything missing/invalid in `s` falls back to the default, so the site
-   works offline and before the admin ever saves settings. */
-export function mergeSettings(base, s){
-  const cfg = JSON.parse(JSON.stringify(base));
-  if (!s || typeof s !== "object") return cfg;
-  const str = v => (typeof v === "string" && v.trim()) ? v.trim() : null;
-  const num = v => (typeof v === "number" && isFinite(v) && v >= 0) ? v : null;
+<div class="modal" id="itemModal" role="dialog" aria-modal="true" aria-labelledby="itemModalTitle">
+  <div class="modal-box">
+    <h2 id="itemModalTitle">Edit item</h2>
+    <form id="itemForm">
+      <div class="field"><label for="fName">Dish name *</label><input id="fName" required></div>
+      <div class="grid2">
+        <div class="field"><label for="fCat">Category</label><select id="fCat"></select></div>
+        <div class="field"><label for="fNewCat">…or new category</label><input id="fNewCat" placeholder="Leave blank to use dropdown"></div>
+      </div>
+      <div class="field"><label for="fPrice">Price * (e.g. £9.95, or range £9.95 – £15.95)</label><input id="fPrice" required placeholder="£9.95"></div>
+      <div class="field"><label for="fDesc">Description</label><textarea id="fDesc" rows="3"></textarea></div>
+      <div class="field"><label for="fAllergens">Allergens (separate with ; e.g. Dairy; Gluten; Vegetarian)</label><input id="fAllergens"></div>
+      <div class="field"><label for="fImg">Photo (from images folder)</label><select id="fImg"></select>
+        <img id="menuImgPreview" alt="Dish photo preview" onerror="this.src='logo.png'"></div>
+      <div class="field"><label for="fImgUrl">…or paste photo URL (overrides dropdown)</label><input id="fImgUrl" placeholder="https://…"></div>
+      <label class="check"><input type="checkbox" id="fAvailable" checked> Available on website</label>
+      <div class="actions">
+        <button class="primary" type="submit" id="fSave">Save item</button>
+        <button type="button" id="fCancel">Cancel</button>
+        <button type="button" id="fRestore" class="complete" hidden>Restore original</button>
+      </div>
+      <p id="fMsg" role="alert" style="color:#ff9d99;margin-top:12px"></p>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module">
+import firebaseConfig from './firebase-config.js';
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, collection, query, orderBy, limit, onSnapshot, doc, getDoc, updateDoc, setDoc, addDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { MENU as BASE_MENU, IMAGE_OPTIONS, SITE_CONFIG, mergeSettings } from './menu-data.js';
 
-  const phone = str(s.phoneDisplay);
-  if (phone){
-    cfg.phoneDisplay = phone;
-    const digits = phone.replace(/[^\d+]/g, "");
-    cfg.phoneLink = digits.startsWith("+") ? digits
-      : digits.startsWith("0") ? "+44" + digits.slice(1) : digits;
-  }
-  const email = str(s.email);
-  if (email){ cfg.email = email; cfg.orderEmail = email; }
-  if (typeof s.announcement === "string") cfg.announcement = s.announcement.trim();
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = s => document.querySelector(s);
+const money = n => "£" + Number(n||0).toFixed(2);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-  const min = num(s.minDeliveryOrder);
-  if (min !== null) cfg.minDeliveryOrder = min;
-  if (s.deliveryFees && typeof s.deliveryFees === "object"){
-    for (const [area, fee] of Object.entries(s.deliveryFees)){
-      const f = num(fee);
-      if (f !== null && /^[A-Z]{1,2}\d[A-Z\d]?$/i.test(area))
-        cfg.deliveryFees[area.toUpperCase()] = f;
-    }
-  }
-  const feeNR12 = num(s.deliveryFeeNR12);
-  if (feeNR12 !== null) cfg.deliveryFees["NR12"] = feeNR12;
+let orders = [], bookings = [], tab = "active", muted = false;
+let knownIds = null; // null until first snapshot (so old orders don't beep)
 
-  if (Array.isArray(s.hours) && s.hours.length === 7){
-    s.hours.forEach((day, i) => {
-      if (Array.isArray(day) && /^\d{2}:\d{2}$/.test(day[0]||"") && /^\d{2}:\d{2}$/.test(day[1]||""))
-        cfg.hours[i] = [day[0], day[1]];
+/* sound alert */
+let audioCtx = null;
+function beep(){
+  if (muted) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    [0, 0.35, 0.7].forEach(t => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.frequency.value = 880; o.type = "sine";
+      g.gain.setValueAtTime(0.25, audioCtx.currentTime + t);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + t + 0.3);
+      o.connect(g).connect(audioCtx.destination);
+      o.start(audioCtx.currentTime + t); o.stop(audioCtx.currentTime + t + 0.32);
     });
-  }
-  if (s.discount && typeof s.discount === "object"){
-    const d = s.discount;
-    if (typeof d.enabled === "boolean") cfg.discount.enabled = d.enabled;
-    const code = str(d.code); if (code) cfg.discount.code = code.toUpperCase();
-    const pct = num(d.percent); if (pct !== null && pct <= 100) cfg.discount.percent = pct;
-    const label = str(d.label); if (label) cfg.discount.label = label;
-  }
-  if (Array.isArray(s.offers)){
-    cfg.offers = s.offers
-      .filter(o => o && typeof o === "object" && str(o.title))
-      .map(o => ({
-        tag: str(o.tag) || "",
-        title: str(o.title),
-        text: typeof o.text === "string" ? o.text.trim() : "",
-        ...(str(o.code) ? { code: str(o.code).toUpperCase() } : {}),
-        enabled: o.enabled !== false
-      }));
-  }
-  return cfg;
+  } catch(e){ console.warn("beep failed", e); }
+}
+$("#muteBtn").onclick = () => { muted = !muted; $("#muteBtn").textContent = "Sound: " + (muted ? "Off" : "On"); };
+
+/* auth */
+$("#loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  $("#loginMsg").textContent = "";
+  try { await signInWithEmailAndPassword(auth, $("#email").value.trim(), $("#password").value); }
+  catch(err){ $("#loginMsg").textContent = "Sign-in failed. Check the email and password, and that the admin user exists in Firebase Authentication."; }
+});
+$("#signOutBtn").onclick = async () => { try { await signOut(auth); } catch(e){} location.href = "index.html"; };
+
+let unsubOrders = null, unsubBookings = null;
+onAuthStateChanged(auth, user => {
+  $("#loginBox").hidden = !!user;
+  $("#adminBox").hidden = !user;
+  if (user && !unsubOrders){ startListening(); startMenuListening(); loadSettingsAdmin(); }
+  if (!user){ if (unsubOrders) unsubOrders(); if (unsubBookings) unsubBookings(); if (unsubOverrides) unsubOverrides(); if (unsubCustom) unsubCustom(); unsubOrders = unsubBookings = unsubOverrides = unsubCustom = null; knownIds = null; }
+});
+
+function startListening(){
+  const q = query(collection(db, "orders"), orderBy("createdAt", "desc"), limit(100));
+  unsubOrders = onSnapshot(q, snap => {
+    const fresh = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (knownIds !== null){
+      const newOnes = fresh.filter(o => !knownIds.has(o.id) && o.status === "new");
+      if (newOnes.length){
+        beep();
+        document.title = `(${newOnes.length}) NEW ORDER — Smokey Grill`;
+        setTimeout(() => document.title = "Smokey Grill — Orders Admin", 15000);
+      }
+    }
+    knownIds = new Set(fresh.map(o => o.id));
+    orders = fresh;
+    render();
+  }, err => {
+    $("#connStatus").textContent = "Could not load orders: " + err.message + " (check Firestore rules — see README).";
+  });
+  const qb = query(collection(db, "bookings"), orderBy("createdAt", "desc"), limit(50));
+  unsubBookings = onSnapshot(qb, snap => {
+    bookings = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (tab === "bookings") render();
+  }, () => {});
 }
 
-export const MENU = [{"id":"meal-deals-10-pizza-meal","c":"Meal Deals","n":"10” Pizza Meal","p":"£17.95","d":"2× 10\" Pizzas from Set-Menu","a":"","img":"images/meal-deal-1.jpg"},{"id":"meal-deals-12-pizza-meal","c":"Meal Deals","n":"12” Pizza Meal","p":"£22.95","d":"2× 12\" Pizzas from Set-Menu","a":"","img":"images/meal-deal-2.jpg"},{"id":"meal-deals-family-deal-01","c":"Meal Deals","n":"Family Deal 01","p":"£26.95","d":"10\" pizza from set menu + 6 pcs nuggets + 1 chicken fillet burger + 2 pcs fried chicken + 2 chips + 1 bottle drink","a":"","img":"images/meal-deal-3.jpg"},{"id":"meal-deals-family-deal-02","c":"Meal Deals","n":"Family Deal 02","p":"£28.95","d":"12\" pizza from set menu + 6 pcs nuggets + 1 chicken fillet burger + 2 pcs fried chicken + 2 Chips + 1 bottle drink","a":"","img":"images/meal-deal-1.jpg"},{"id":"indian-set-meals-indian-set-meal-for-01","c":"Indian Set Meals","n":"Indian Set Meal for 01","p":"£17.95","d":"Papadum, Mint sauce, Onion bhaji, Chicken or Lamb or veg any curry, Bombay aloo, Plain nan or Pilau Rice, t&c apply.","a":"","img":"images/indian-set-meal-1.jpg"},{"id":"indian-set-meals-indian-set-meal-for-02","c":"Indian Set Meals","n":"Indian Set Meal for 02","p":"£35.95","d":"2 Papadum, 1 Mint sauce, 1 chicken tikka(st), 1 Onion bhaji, 2 Chicken or Lamb or veg any curry, 1 Bombay aloo Plain nan & Pilau rice, t&c apply.","a":"","img":"images/indian-set-meal-2.jpg"},{"id":"starters-plain-papadoms","c":"Starters","n":"Plain Papadoms","p":"£0.99","d":"","a":"","img":"images/starters-1.jpg"},{"id":"starters-spicy-papadoms","c":"Starters","n":"Spicy Papadoms","p":"£1.20","d":"","a":"","img":"images/starters-2.jpg"},{"id":"starters-onion-bhaji","c":"Starters","n":"Onion Bhaji","p":"£4.50","d":"Specially chopped onions coated with gram flour, eggs, fried until golden.","a":"Vegetarian; Egg","img":"images/starters-3.jpg"},{"id":"starters-vegetable-samosa","c":"Starters","n":"Vegetable Samosa","p":"£4.50","d":"Crispy triangle stuffed with vegetable.","a":"Vegetarian; Egg; Gluten","img":"images/starters-1.jpg"},{"id":"starters-mushroom-pakora","c":"Starters","n":"Mushroom Pakora","p":"£4.50","d":"Mushrooms coated with lightly herbed batter mix and deep fried.","a":"Vegetarian; Gluten","img":"images/starters-2.jpg"},{"id":"starters-garlic-mushroom","c":"Starters","n":"Garlic Mushroom","p":"£4.95","d":"Mushrooms stirred with fresh garlic and hint of spices","a":"Vegan","img":"images/starters-3.jpg"},{"id":"starters-paneer-chilli","c":"Starters","n":"Paneer Chilli","p":"£5.25","d":"Cubed cottage cheese, stir fried with onion, garlic, red pepper, spring onions and chillies in tomato ketchup and soya sauce.","a":"Dairy","img":"images/starters-1.jpg"},{"id":"starters-chicken-tikka","c":"Starters","n":"Chicken Tikka","p":"£4.95","d":"Succulent pieces of boneless chicken breast marinated in fresh yogurt & spices, seared in the tandoori oven.","a":"Dairy; Mustard","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"id":"starters-tandoori-chicken","c":"Starters","n":"Tandoori Chicken","p":"£5.50","d":"Tender chicken body bathed in tandoori masala, grilled in the clay oven.","a":"Dairy; Mustard","img":"images/starters-2.jpg"},{"id":"starters-chicken-pakora","c":"Starters","n":"Chicken Pakora","p":"£5.50","d":"Tender chicken tikka pieces coated with lightly herbed batter mix and deep fried.","a":"Dairy; Mustard","img":"images/starters-3.jpg"},{"id":"starters-lamb-tikka","c":"Starters","n":"Lamb Tikka","p":"£5.50","d":"Succulent pieces of boneless lamb marinated in fresh yogurt & spices, seared in the tandoori oven.","a":"Dairy; Mustard","img":"images/starters-1.jpg"},{"id":"starters-sheek-kebab","c":"Starters","n":"Sheek Kebab","p":"£5.50","d":"Finely minced lamb mixed with fresh coriander, garlic, ginger and garam masala, cooked on a skewer in the tandoori oven.","a":"Dairy","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Seek-kebab-1776848364020-01-300x300.webp"},{"id":"starters-lamb-samosa","c":"Starters","n":"Lamb Samosa","p":"£4.50","d":"Crispy triangle stuffed with minced lamb.","a":"Gluten","img":"images/starters-2.jpg"},{"id":"starters-prawn-cocktail","c":"Starters","n":"Prawn Cocktail","p":"£5.50","d":"Prawns served with lettuce and covered with deliciously tangy cocktail sauce.","a":"Dairy; Mustard","img":"images/starters-3.jpg"},{"id":"starters-indian-mix-starter","c":"Starters","n":"Indian Mix Starter","p":"£7.25","d":"Chicken tikka, lamb tikka, onion bhaji and vegetable samosa","a":"Gluten; Dairy","img":"images/starters-1.jpg"},{"id":"starters-chutneys-1-piece","c":"Starters","n":"Chutneys 1 piece","p":"£0.99","d":"Mango chutney, mint sauce (D), onion salad, mixed pickle.","a":"Mustard; Nut","img":"https://smokeygrill.online/wp-content/uploads/2026/03/chutney-Tray-300x300.jpeg"},{"id":"starters-mango-chutney","c":"Starters","n":"Mango Chutney","p":"£0.99","d":"","a":"","img":"images/starters-2.jpg"},{"id":"starters-mint-sauce","c":"Starters","n":"Mint Sauce","p":"£0.99","d":"","a":"Dairy","img":"images/starters-3.jpg"},{"id":"starters-mixed-pickle","c":"Starters","n":"Mixed Pickle","p":"£0.99","d":"","a":"","img":"images/starters-1.jpg"},{"id":"starters-onion-salad","c":"Starters","n":"Onion Salad","p":"£0.99","d":"","a":"","img":"images/starters-2.jpg"},{"id":"tandoori-dishes-dry-chicken-tikka","c":"Tandoori Dishes (Dry)","n":"Chicken Tikka","p":"£9.95","d":"","a":"Dairy; Mustard","img":"images/tandoori-1.jpg"},{"id":"tandoori-dishes-dry-garlic-chicken-tikka","c":"Tandoori Dishes (Dry)","n":"Garlic Chicken Tikka","p":"£9.95","d":"","a":"Dairy; Mustard","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Tikka-Garlic-300x300.jpeg"},{"id":"tandoori-dishes-dry-lamb-tikka","c":"Tandoori Dishes (Dry)","n":"Lamb Tikka","p":"£10.95","d":"","a":"Dairy; Mustard","img":"images/tandoori-2.jpg"},{"id":"tandoori-dishes-dry-paneer-tikka","c":"Tandoori Dishes (Dry)","n":"Paneer Tikka","p":"£10.95","d":"","a":"Dairy; Mustard","img":"images/tandoori-3.jpg"},{"id":"tandoori-dishes-dry-chicken-shashlick","c":"Tandoori Dishes (Dry)","n":"Chicken Shashlick","p":"£10.95","d":"","a":"Dairy; Mustard","img":"images/tandoori-1.jpg"},{"id":"tandoori-dishes-dry-lamb-shashlick","c":"Tandoori Dishes (Dry)","n":"Lamb Shashlick","p":"£12.95","d":"","a":"Dairy; Mustard","img":"images/tandoori-2.jpg"},{"id":"tandoori-dishes-dry-paneer-shashlick","c":"Tandoori Dishes (Dry)","n":"Paneer Shashlick","p":"£11.95","d":"","a":"Dairy; Mustard","img":"images/tandoori-3.jpg"},{"id":"tandoori-dishes-dry-king-prawn-shashlick","c":"Tandoori Dishes (Dry)","n":"King Prawn Shashlick","p":"£16.95","d":"","a":"Dairy; Mustard","img":"images/tandoori-1.jpg"},{"id":"tandoori-dishes-dry-tandoori-chicken-half-on-the-bone","c":"Tandoori Dishes (Dry)","n":"Tandoori Chicken (Half on the bone)","p":"£9.95","d":"","a":"Dairy; Mustard","img":"images/tandoori-2.jpg"},{"id":"tandoori-dishes-dry-tandoori-king-prawn","c":"Tandoori Dishes (Dry)","n":"Tandoori King Prawn","p":"£15.95","d":"","a":"Dairy; Mustard","img":"images/tandoori-3.jpg"},{"id":"tandoori-dishes-dry-tandoori-mixgrill","c":"Tandoori Dishes (Dry)","n":"Tandoori Mixgrill","p":"£14.95","d":"Chicken tikka, lamb tikka, sheek kebab, tandoori chicken","a":"Dairy; Mustard","img":"images/tandoori-1.jpg"},{"id":"classic-indian-dishes-korma","c":"Classic Indian Dishes","n":"Korma","p":"£8.95 – £14.95","d":"Very mild & sweet curry cooked with coconut and cream","a":"Dairy; Coconut","img":"images/classic-indian-1.jpg"},{"id":"classic-indian-dishes-bhuna","c":"Classic Indian Dishes","n":"Bhuna","p":"£8.95 – £14.95","d":"Medium curry cooked with onion, tomatoes and mixed herbs","a":"Vegan","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Tand-Chin-Bhuna-300x300.jpeg"},{"id":"classic-indian-dishes-malaya","c":"Classic Indian Dishes","n":"Malaya","p":"£8.95 – £14.95","d":"Mild and creamy cooked with pineapple","a":"Dairy; Coconut","img":"images/classic-indian-2.jpg"},{"id":"classic-indian-dishes-dopiaza","c":"Classic Indian Dishes","n":"Dopiaza","p":"£8.95 – £14.95","d":"Medium curry cooked with mixed spices, coriander, onions and peppers","a":"Vegan","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Dupiaza-300x300.jpeg"},{"id":"classic-indian-dishes-madras","c":"Classic Indian Dishes","n":"Madras","p":"£8.95 – £14.95","d":"Fairly hot curry and sour spiced with fresh gravy","a":"Vegan","img":"images/classic-indian-3.jpg"},{"id":"classic-indian-dishes-patia","c":"Classic Indian Dishes","n":"Patia","p":"£8.95 – £14.95","d":"Sweet, sour and slightly hot saucy curry","a":"Vegan","img":"images/classic-indian-1.jpg"},{"id":"classic-indian-dishes-dhansak","c":"Classic Indian Dishes","n":"Dhansak","p":"£8.95 – £14.95","d":"(Sweet, sour and hot) Lentil based curry.","a":"Vegan","img":"images/classic-indian-2.jpg"},{"id":"classic-indian-dishes-ceylon","c":"Classic Indian Dishes","n":"Ceylon","p":"£8.95 – £14.95","d":"Fairly hot curry cooked with coconut","a":"Dairy; Coconut","img":"images/classic-indian-3.jpg"},{"id":"classic-indian-dishes-vindaloo","c":"Classic Indian Dishes","n":"Vindaloo","p":"£8.95 – £14.95","d":"Very hot curry cooked with lemon juice and potatoes","a":"Vegan","img":"images/classic-indian-1.jpg"},{"id":"all-time-favourites-masala","c":"All Time Favourites","n":"Masala","p":"£9.95 – £15.95","d":"Mild and creamy sauce using almond and coconut.","a":"Dairy; Coconut","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-masala-1776847613972-01-300x300.webp"},{"id":"all-time-favourites-balti","c":"All Time Favourites","n":"Balti","p":"£9.95 – £15.95","d":"Medium dish cooked with yogurt, mint, raisins, coconut","a":"","img":"images/all-time-favourites-1.jpg"},{"id":"all-time-favourites-passanda","c":"All Time Favourites","n":"Passanda","p":"£9.95 – £15.95","d":"This dish is cooked with yogurt, mint, raisins and coconut in fresh creamy thick sauce","a":"Dairy; Coconut","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-pasanda-1776848317083-01-300x300.webp"},{"id":"all-time-favourites-butter-curry","c":"All Time Favourites","n":"Butter Curry","p":"£9.95 – £15.95","d":"Lightly spiced and grilled in tandoor and cooked with a mild buttery sauce","a":"Dairy; Coconut","img":"images/all-time-favourites-2.jpg"},{"id":"all-time-favourites-makhani","c":"All Time Favourites","n":"Makhani","p":"£9.95 – £16.95","d":"Mild and creamy sauce cooked with mango pulp.","a":"Dairy; Coconut","img":"images/all-time-favourites-3.jpg"},{"id":"all-time-favourites-palok","c":"All Time Favourites","n":"Palok","p":"£9.95 – £15.95","d":"Medium spice thick sauce cooked with spinach","a":"Vegetarian; Vegan","img":"images/all-time-favourites-1.jpg"},{"id":"all-time-favourites-korai","c":"All Time Favourites","n":"Korai","p":"£9.95 – £15.95","d":"Slightly hot cooked with peppers, tomatoes coriander and butter","a":"Vegetarian; Vegan","img":"images/all-time-favourites-2.jpg"},{"id":"chef-s-recommendations-king-naga","c":"Chef's Recommendations","n":"King Naga","p":"£9.95 – £16.95","d":"Fairly hot cooked with Indian naga chilli","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Tk-King-Naga-300x300.jpeg"},{"id":"chef-s-recommendations-balti","c":"Chef's Recommendations","n":"Balti","p":"£9.95 – £16.95","d":"Medium dish cooked with yogurt, mint, raisins, coconut.","a":"","img":"images/chefs-recommendations-1.jpg"},{"id":"chef-s-recommendations-garlic-curry","c":"Chef's Recommendations","n":"Garlic Curry","p":"£9.95 – £16.95","d":"Medium Curry cooked with fresh garlic in masala sauce.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Tikka-Garlic-1777296609179-01-300x300.jpeg"},{"id":"chef-s-recommendations-garlic-chilli","c":"Chef's Recommendations","n":"Garlic Chilli","p":"£9.95 – £16.95","d":"Slightly hot cooked with fresh garlic and green chilli","a":"","img":"images/chefs-recommendations-2.jpg"},{"id":"chef-s-recommendations-chilli-masala","c":"Chef's Recommendations","n":"Chilli Masala","p":"£9.95 – £16.95","d":"Fairly hot sauce cooked with fresh sliced green chillies, coriander, onion and ginger.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Tk-Chilli-Masala-1777296230687-01-300x300.jpeg"},{"id":"biriyani-dishes-chicken-biriyani","c":"Biriyani Dishes","n":"Chicken Biriyani","p":"£10.95","d":"Medium delicately spices mixed with basmati rice served with mixed vegetable curry","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Biriyani-1776847789118-01-300x300.webp"},{"id":"biriyani-dishes-lamb-biriyani","c":"Biriyani Dishes","n":"Lamb Biriyani","p":"£11.95","d":"Medium delicately spices mixed with basmati rice served with mixed vegetable curry","a":"","img":"images/biriyani-1.jpg"},{"id":"biriyani-dishes-chicken-tikka-biriyani","c":"Biriyani Dishes","n":"Chicken Tikka Biriyani","p":"£11.95","d":"Medium delicately spices mixed with basmati rice served with mixed vegetable curry","a":"Dairy; Mustard","img":"images/biriyani-2.jpg"},{"id":"biriyani-dishes-lamb-tikka-biriyani","c":"Biriyani Dishes","n":"Lamb Tikka Biriyani","p":"£11.95","d":"Medium delicately spices mixed with basmati rice served with mixed vegetable curry","a":"Dairy; Mustard","img":"images/biriyani-3.jpg"},{"id":"biriyani-dishes-prawn-biriyani","c":"Biriyani Dishes","n":"Prawn Biriyani","p":"£12.95","d":"Medium delicately spices mixed with basmati rice served with mixed vegetable curry","a":"","img":"images/biriyani-1.jpg"},{"id":"biriyani-dishes-king-prawn-biriyani","c":"Biriyani Dishes","n":"King Prawn Biriyani","p":"£15.95","d":"Medium delicately spices mixed with basmati rice served with mixed vegetable curry","a":"","img":"images/biriyani-2.jpg"},{"id":"biriyani-dishes-vegetable-biriyani","c":"Biriyani Dishes","n":"Vegetable Biriyani","p":"£10.95","d":"Medium delicately spices mixed with basmati rice served with mixed vegetable curry","a":"Vegan","img":"images/biriyani-3.jpg"},{"id":"vegetable-side-dishes-sag-aloo","c":"Vegetable Side Dishes","n":"Sag Aloo","p":"£4.95","d":"(Spinach and potatoes)","a":"Vegan","img":"images/vegetable-sides-1.jpg"},{"id":"vegetable-side-dishes-bombay-aloo","c":"Vegetable Side Dishes","n":"Bombay Aloo","p":"£4.95","d":"(Spiced potatoes)","a":"Vegan","img":"images/vegetable-sides-2.jpg"},{"id":"vegetable-side-dishes-sag-bhaji","c":"Vegetable Side Dishes","n":"Sag Bhaji","p":"£4.95","d":"(Spinach)","a":"Vegan","img":"images/vegetable-sides-3.jpg"},{"id":"vegetable-side-dishes-tarka-daal","c":"Vegetable Side Dishes","n":"Tarka Daal","p":"£4.95","d":"(Lentils)","a":"Vegan","img":"images/vegetable-sides-1.jpg"},{"id":"vegetable-side-dishes-onion-bhaji","c":"Vegetable Side Dishes","n":"Onion Bhaji","p":"£4.95","d":"","a":"Vegetarian; Egg","img":"images/vegetable-sides-2.jpg"},{"id":"vegetable-side-dishes-sag-paneer","c":"Vegetable Side Dishes","n":"Sag Paneer","p":"£5.75","d":"(Spinach and cheese)","a":"Vegetarian; Dairy","img":"images/vegetable-sides-3.jpg"},{"id":"vegetable-side-dishes-motor-paneer","c":"Vegetable Side Dishes","n":"Motor Paneer","p":"£5.75","d":"(Green Peas and cheese)","a":"Vegetarian; Dairy","img":"images/vegetable-sides-1.jpg"},{"id":"vegetable-side-dishes-vegetable-bhaji","c":"Vegetable Side Dishes","n":"Vegetable Bhaji","p":"£4.95","d":"(Dry vegetables)","a":"Vegan","img":"images/vegetable-sides-2.jpg"},{"id":"vegetable-side-dishes-mushroom-bhaji","c":"Vegetable Side Dishes","n":"Mushroom Bhaji","p":"£4.95","d":"","a":"Vegan","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mushroom-Bhaji-1776848065382-01-300x300.webp"},{"id":"rice-boiled-rice","c":"Rice","n":"Boiled Rice","p":"£3.25","d":"(Boiled basmati rice)","a":"","img":"images/rice-1.jpg"},{"id":"rice-pilau-rice","c":"Rice","n":"Pilau Rice","p":"£3.50","d":"(Coloured basmati)","a":"Vegetarian","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Pilau-Rice-1776847485039-01-300x300.webp"},{"id":"rice-mushroom-rice","c":"Rice","n":"Mushroom Rice","p":"£3.95","d":"","a":"Vegetarian","img":"images/rice-2.jpg"},{"id":"rice-special-fried-rice","c":"Rice","n":"Special Fried Rice","p":"£3.95","d":"(Egg, peas and onions)","a":"Vegetarian; Egg","img":"images/rice-3.jpg"},{"id":"rice-keema-rice","c":"Rice","n":"Keema Rice","p":"£4.95","d":"(Minced lamb)","a":"","img":"images/rice-1.jpg"},{"id":"rice-egg-rice","c":"Rice","n":"Egg Rice","p":"£3.95","d":"","a":"Vegan","img":"images/rice-2.jpg"},{"id":"rice-coconut-rice","c":"Rice","n":"Coconut Rice","p":"£3.95","d":"","a":"Dairy","img":"images/rice-3.jpg"},{"id":"rice-chips","c":"Rice","n":"Chips","p":"£3.49 – £4.49","d":"Listed under RICE on the site","a":"","img":"images/rice-1.jpg"},{"id":"naan-breads-plain-naan","c":"Naan Breads","n":"Plain Naan","p":"£3.50","d":"","a":"Dairy; Gluten; Vegetarian; Egg","img":"images/naan-1.jpg"},{"id":"naan-breads-peshwary-naan","c":"Naan Breads","n":"Peshwary Naan","p":"£3.95","d":"(Coconut and mango)","a":"Dairy; Gluten; Vegetarian; Egg","img":"images/naan-2.jpg"},{"id":"naan-breads-garlic-naan","c":"Naan Breads","n":"Garlic Naan","p":"£3.75","d":"","a":"Dairy; Gluten; Vegetarian; Egg","img":"images/naan-3.jpg"},{"id":"naan-breads-keema-naan","c":"Naan Breads","n":"Keema Naan","p":"£4.50","d":"(Minced meat)","a":"Dairy; Gluten; Vegetarian; Egg","img":"images/naan-1.jpg"},{"id":"naan-breads-cheese-naan","c":"Naan Breads","n":"Cheese Naan","p":"£3.95","d":"","a":"Dairy; Gluten; Vegetarian; Egg","img":"images/naan-2.jpg"},{"id":"naan-breads-chilli-naan","c":"Naan Breads","n":"Chilli Naan","p":"£3.95","d":"","a":"Dairy; Gluten; Vegetarian; Egg","img":"images/naan-3.jpg"},{"id":"naan-breads-garlic-chilli-naan","c":"Naan Breads","n":"Garlic Chilli Naan","p":"£3.50","d":"","a":"Dairy; Gluten; Vegetarian; Egg","img":"images/naan-1.jpg"},{"id":"naan-breads-cheese-garlic-naan","c":"Naan Breads","n":"Cheese & Garlic Naan","p":"£3.95","d":"","a":"Dairy; Gluten; Vegetarian; Egg","img":"images/naan-2.jpg"},{"id":"kebabs-lamb-doner-with-pitta","c":"Kebabs","n":"Lamb Doner with Pitta","p":"£8.95 – £10.95","d":"Served with sauce and salad.","a":"","img":"images/kebabs-1.jpg"},{"id":"kebabs-lamb-doner-with-chips","c":"Kebabs","n":"Lamb Doner with Chips","p":"£8.95 – £10.95","d":"Served with sauce and salad.","a":"","img":"images/kebabs-2.jpg"},{"id":"kebabs-lamb-doner-rice-bowl","c":"Kebabs","n":"Lamb Doner Rice Bowl","p":"£9.95 – £10.95","d":"Served with sauce and salad.","a":"","img":"images/kebabs-3.jpg"},{"id":"kebabs-chicken-doner-with-pitta","c":"Kebabs","n":"Chicken Doner with Pitta","p":"£9.50 – £12.95","d":"Served with sauce and salad.","a":"","img":"images/kebabs-1.jpg"},{"id":"kebabs-chicken-doner-with-chips","c":"Kebabs","n":"Chicken Doner with Chips","p":"£9.50 – £12.95","d":"Served with sauce and salad.","a":"","img":"images/kebabs-2.jpg"},{"id":"kebabs-chicken-doner-rice-bowl","c":"Kebabs","n":"Chicken Doner Rice Bowl","p":"£10.50 – £12.95","d":"Served with sauce and salad.","a":"","img":"images/kebabs-3.jpg"},{"id":"kebabs-mixed-doner-with-pitta","c":"Kebabs","n":"Mixed Doner with Pitta","p":"£9.99 – £13.95","d":"Served with sauce and salad.","a":"","img":"images/kebabs-1.jpg"},{"id":"kebabs-mixed-doner-with-chips","c":"Kebabs","n":"Mixed Doner with Chips","p":"£9.99 – £13.95","d":"Served with sauce and salad.","a":"","img":"images/kebabs-2.jpg"},{"id":"kebabs-mixed-doner-rice-bowl","c":"Kebabs","n":"Mixed Doner Rice Bowl","p":"£10.99 – £13.95","d":"Served with sauce and salad.","a":"","img":"images/kebabs-3.jpg"},{"id":"kebabs-chicken-shish-with-pitta","c":"Kebabs","n":"Chicken Shish with Pitta","p":"£9.99 – £12.50","d":"Served with sauce and salad.","a":"","img":"images/kebabs-1.jpg"},{"id":"kebabs-chicken-shish-with-chips","c":"Kebabs","n":"Chicken Shish with Chips","p":"£9.99 – £12.50","d":"Served with sauce and salad.","a":"","img":"images/kebabs-2.jpg"},{"id":"kebabs-chicken-shish-rice-bowl","c":"Kebabs","n":"Chicken Shish Rice Bowl","p":"£10.99 – £12.95","d":"Served with sauce and salad.","a":"","img":"images/kebabs-3.jpg"},{"id":"kebabs-lamb-shish-with-pitta","c":"Kebabs","n":"Lamb Shish with Pitta","p":"£9.99","d":"Served with sauce and salad.","a":"","img":"images/kebabs-1.jpg"},{"id":"kebabs-lamb-shish-with-chips","c":"Kebabs","n":"Lamb Shish with Chips","p":"£9.99","d":"Served with sauce and salad.","a":"","img":"images/kebabs-2.jpg"},{"id":"kebabs-lamb-shish-rice-bowl","c":"Kebabs","n":"Lamb Shish Rice Bowl","p":"£10.99","d":"Served with sauce and salad.","a":"","img":"images/kebabs-3.jpg"},{"id":"kebabs-mixed-shish-with-pitta","c":"Kebabs","n":"Mixed Shish with Pitta","p":"£9.99","d":"Served with sauce and salad.","a":"","img":"images/kebabs-1.jpg"},{"id":"kebabs-mixed-shish-with-chips","c":"Kebabs","n":"Mixed Shish with Chips","p":"£9.99","d":"Served with sauce and salad.","a":"","img":"images/kebabs-2.jpg"},{"id":"kebabs-mixed-shish-rice-bowl","c":"Kebabs","n":"Mixed Shish Rice Bowl","p":"£10.99","d":"Served with sauce and salad.","a":"","img":"images/kebabs-3.jpg"},{"id":"kebabs-kofte-kebab","c":"Kebabs","n":"Kofte Kebab","p":"£9.95","d":"Served with sauce and salad.","a":"","img":"images/kebabs-1.jpg"},{"id":"kebabs-plain-lamb-doner","c":"Kebabs","n":"Plain Lamb Doner","p":"£7.40 – £9.40","d":"Served with sauce and salad.","a":"","img":"images/kebabs-2.jpg"},{"id":"kebabs-chicken-deluxe-kebab","c":"Kebabs","n":"Chicken Deluxe Kebab","p":"£13.95","d":"Specially cut Chicken marinated & barbecued with green peppers, onion & mushroom","a":"","img":"images/kebabs-3.jpg"},{"id":"kebabs-lamb-deluxe-kebab","c":"Kebabs","n":"Lamb Deluxe Kebab","p":"£14.95","d":"Specially cut Lamb marinated & barbecued with green peppers, onion & mushroom.","a":"","img":"images/kebabs-1.jpg"},{"id":"smokey-boxes-lamb-doner-box","c":"Smokey Boxes","n":"Lamb Doner Box","p":"£10.99 – £14.99","d":"Our signature crispy fries, delicious mozzarella cheese, lashings of our succulent lamb doner meat, choice of sauce and salad.","a":"","img":"images/smokey-boxes-1.jpg"},{"id":"smokey-boxes-chicken-doner-box","c":"Smokey Boxes","n":"Chicken Doner Box","p":"£11.99 – £16.99","d":"Our Signature fries, delicious mozzarella cheese, juicy chicken doner meat, choice of sauces and salad.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Doner-Box-img-2-300x300.jpeg"},{"id":"smokey-boxes-mixed-doner-box-10","c":"Smokey Boxes","n":"Mixed Doner Box (10”)","p":"£16.99","d":"Our Signature fries, delicious mozzarella cheese, juicy chicken doner meat, succulent lamb doner meat, choice of two tub of sauces and salad.","a":"","img":"images/smokey-boxes-2.jpg"},{"id":"smokey-boxes-veggie-box-10","c":"Smokey Boxes","n":"Veggie Box (10”)","p":"£15.99","d":"Our signature crispy fries, crispy onion rings, garlic mushrooms, delicious mozzarella cheese, tasty mozzarella fingers, vegetable patty, choice of two tub of sauces and salad.","a":"","img":"images/smokey-boxes-3.jpg"},{"id":"smokey-boxes-mega-meat-box-12","c":"Smokey Boxes","n":"Mega Meat Box (12”)","p":"£24.99","d":"Our signature crispy fries, chicken wings, succulent lamb doner meat, juicy chicken skewers, chicken nuggets, delicious mozzarella cheese, choice of two tub of sauces and salad","a":"","img":"images/smokey-boxes-1.jpg"},{"id":"premium-burgers-the-mighty-cow-burger","c":"Premium Burgers","n":"The Mighty Cow Burger","p":"£8.99","d":"6 oz Beef Patty, Brioche Bun, Melted double Cheese with choice of sauce & salads.","a":"","img":"images/premium-burgers-1.jpg"},{"id":"premium-burgers-texas-bbq-burger","c":"Premium Burgers","n":"Texas BBQ Burger","p":"£8.99","d":"6 oz Gourmet burger, brioche bun, melted double cheese, fried onion, crispy smoked bacon BBQ sauce and Choice of salads.","a":"","img":"images/premium-burgers-2.jpg"},{"id":"premium-burgers-mexican-burger","c":"Premium Burgers","n":"Mexican Burger","p":"£8.99","d":"6 oz Gourmet burger, brioche bun, melted double cheese, jalapenos, smokey grill hot sauce & choice of salads","a":"","img":"images/premium-burgers-3.jpg"},{"id":"premium-burgers-grilled-chicken-burger","c":"Premium Burgers","n":"Grilled Chicken Burger","p":"£8.99","d":"Flame-grilled chicken breast, brioche bun with melted double cheese and choice of sauce & salads.","a":"","img":"images/premium-burgers-1.jpg"},{"id":"premium-burgers-chicken-butterfly-burger","c":"Premium Burgers","n":"Chicken Butterfly Burger","p":"£8.99","d":"Southern fried crispy chicken breast, Brioche Bun, Melted double Cheese with choice of sauce & salads.","a":"","img":"images/premium-burgers-2.jpg"},{"id":"premium-burgers-halloumi-burger","c":"Premium Burgers","n":"Halloumi Burger","p":"£8.99","d":"Fried crispy halloumi, melted cheese in a brioche bun with choice of salads and sauce.","a":"","img":"images/premium-burgers-3.jpg"},{"id":"premium-burgers-veggie-thunderbun","c":"Premium Burgers","n":"Veggie Thunderbun","p":"£7.99","d":"A crispy plant based patty, Brioche Bun, melted double Cheese with choice of sauce & salads.","a":"","img":"images/premium-burgers-1.jpg"},{"id":"premium-burgers-chicken-supreme","c":"Premium Burgers","n":"Chicken Supreme","p":"£9.99","d":"Southern fried crispy chicken, Brioche Bun, Melted double Cheese, lamb doner & choice of sauce & salads","a":"","img":"images/premium-burgers-2.jpg"},{"id":"premium-burgers-double-chicken-supreme","c":"Premium Burgers","n":"Double Chicken Supreme","p":"£12.99","d":"Southern fried crispy Double chicken, Brioche Bun, Melted double Cheese, lamb doner & choice of sauce & salads","a":"","img":"images/premium-burgers-3.jpg"},{"id":"premium-burgers-beef-supreme","c":"Premium Burgers","n":"Beef Supreme","p":"£9.99","d":"4oz Beef patty, Brioche Bun, Melted double Cheese, lamb doner rasher & choice of sauce & salads","a":"","img":"images/premium-burgers-1.jpg"},{"id":"premium-burgers-double-beef-supreme","c":"Premium Burgers","n":"Double Beef Supreme","p":"£12.99","d":"Double 4oz Beef patty, Brioche Bun, Melted double Cheese, lamb doner rasher & choice of sauce & salads","a":"","img":"images/premium-burgers-2.jpg"},{"id":"classic-burgers-1-4-pounder-burger","c":"Classic Burgers","n":"1/4 Pounder Burger","p":"£5.40","d":"","a":"","img":"images/classic-burgers-1.jpg"},{"id":"classic-burgers-1-2-pounder-burger","c":"Classic Burgers","n":"1/2 Pounder Burger","p":"£7.40","d":"","a":"","img":"images/classic-burgers-2.jpg"},{"id":"classic-burgers-triple-burger","c":"Classic Burgers","n":"Triple Burger","p":"£9.40","d":"","a":"","img":"images/classic-burgers-3.jpg"},{"id":"classic-burgers-chicken-fillet-burger","c":"Classic Burgers","n":"Chicken Fillet Burger","p":"£5.99","d":"","a":"","img":"images/classic-burgers-1.jpg"},{"id":"classic-burgers-double-chicken-fillet-burger","c":"Classic Burgers","n":"Double Chicken Fillet Burger","p":"£7.99","d":"","a":"","img":"images/classic-burgers-2.jpg"},{"id":"classic-burgers-hawaiian-1-4-pounder-burger","c":"Classic Burgers","n":"Hawaiian 1/4 Pounder Burger","p":"£6.40","d":"","a":"","img":"images/classic-burgers-3.jpg"},{"id":"classic-burgers-vegetarian-burger","c":"Classic Burgers","n":"Vegetarian Burger","p":"£4.99","d":"","a":"","img":"images/classic-burgers-1.jpg"},{"id":"pizza-margherita","c":"Pizza","n":"Margherita","p":"£7.99 – £9.99","d":"Tomato sauce with Mozzarella cheese (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"id":"pizza-hawaiian","c":"Pizza","n":"Hawaiian","p":"£9.19 – £12.39","d":"Ham and pineapple with Mozzarella cheese (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Hawain-Pizza-300x300.jpeg"},{"id":"pizza-farmhouse","c":"Pizza","n":"Farmhouse","p":"£9.99 – £12.39","d":"Ham and mushrooms with Mozzarella cheese (Available in 10” and 12”)","a":"","img":"images/pizza-1.jpg"},{"id":"pizza-mexican","c":"Pizza","n":"Mexican","p":"£9.39 – £13.19","d":"Pepperoni, beef, onions, Jalapeños with Mozzarella cheese (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mexican-pizza-300x300.jpeg"},{"id":"pizza-chicken-perfection","c":"Pizza","n":"Chicken Perfection","p":"£9.89 – £13.19","d":"Grill chicken, red onion, mixed peppers & mushroom (Available in 10” and 12”)","a":"","img":"images/pizza-2.jpg"},{"id":"pizza-chicken-party","c":"Pizza","n":"Chicken Party","p":"£9.89 – £13.19","d":"Delicious full flavour pepperoni and an extra helping of cheese. (Available in 10” and 12”)","a":"","img":"images/pizza-3.jpg"},{"id":"pizza-pepperoni","c":"Pizza","n":"Pepperoni","p":"£9.19 – £12.39","d":"With lashings of pepperoni and mozzarella cheese. (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Double-Pepperoni-Pizza-300x300.jpg"},{"id":"pizza-doner-pizza","c":"Pizza","n":"Doner Pizza","p":"£9.19 – £12.39","d":"Lamb doner meat, red onion with mozzarella cheese (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Lam-Doner-with-Nan-2-300x300.jpeg"},{"id":"pizza-tandoori-sizzler","c":"Pizza","n":"Tandoori Sizzler","p":"£9.89 – £13.19","d":"Tandoori chicken, green Chilli, Mixed peppers, Red onion and Jalapeños (Available in 10” and 12”)","a":"","img":"images/pizza-1.jpg"},{"id":"pizza-smokey-bbq","c":"Pizza","n":"Smokey BBQ","p":"£9.89 – £13.19","d":"BBQ chicken, smoked sausage, red onion & sweetcorn (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/BBQ-pizza-300x300.png"},{"id":"pizza-texas-bbq","c":"Pizza","n":"Texas BBQ","p":"£10.95 – £13.95","d":"Smoked bacon, red onions, BBQ chicken & sweetcorn (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/pizza-1776847133220-01-300x300.jpeg"},{"id":"pizza-bbq-meat-special","c":"Pizza","n":"BBQ Meat Special","p":"£9.89 – £13.19","d":"Beef, Ham, Pepperoni and smoked sausage with mozzarella cheese (Available in 10” and 12”)","a":"","img":"images/pizza-2.jpg"},{"id":"pizza-meat-feast","c":"Pizza","n":"Meat Feast","p":"£9.89 – £13.19","d":"Beef, Ham, Pepperoni and smoked sausage with mozzarella cheese (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/BBQ-Pizza-300x300.jpeg"},{"id":"pizza-vegetarian-perfection","c":"Pizza","n":"Vegetarian Perfection","p":"£9.89 – £13.19","d":"Mushrooms, peppers, onions, sweetcorn and sliced tomatoes (Available in 10” and 12”)","a":"","img":"images/pizza-3.jpg"},{"id":"pizza-vegetarian-hot","c":"Pizza","n":"Vegetarian Hot","p":"£9.89 – £13.19","d":"Jalapenos, Mushrooms, mixed peppers, red onions, sweetcorn and fresh tomatoes (Available in 10” and 12”)","a":"","img":"images/pizza-1.jpg"},{"id":"pizza-seafood","c":"Pizza","n":"Seafood","p":"£9.89 – £13.19","d":"Tuna, prawns, Anchovies and mozzarella cheese (Available in 10” and 12”)","a":"","img":"images/pizza-2.jpg"},{"id":"pizza-tuna-sweetcorn-pizza","c":"Pizza","n":"Tuna Sweetcorn Pizza","p":"£9.89 – £13.19","d":"Tuna, sweetcorn & mozzarella cheese (Available in 10” and 12”)","a":"","img":"images/pizza-3.jpg"},{"id":"pizza-make-your-own","c":"Pizza","n":"Make Your Own","p":"£9.89 – £13.19","d":"Any 4 toppings of your choice (Available in 10” and 12”)","a":"","img":"images/pizza-1.jpg"},{"id":"pizza-plain-garlic-bread","c":"Pizza","n":"Plain Garlic Bread","p":"£5.99 – £6.99","d":"(Available in 10” and 12”)","a":"","img":"images/pizza-2.jpg"},{"id":"pizza-cheesy-garlic-bread","c":"Pizza","n":"Cheesy Garlic Bread","p":"£7.99 – £9.99","d":"(Available in 10” and 12”)","a":"","img":"images/pizza-3.jpg"},{"id":"wraps-grill-chicken-wrap","c":"Wraps","n":"Grill CHICKEN WRAP","p":"£8.99","d":"Mouth watering tender grill chicken with choice of sauce & salads.","a":"","img":"images/wraps-1.jpg"},{"id":"wraps-sweet-chilli-wrap","c":"Wraps","n":"Sweet Chilli Wrap","p":"£8.99","d":"Crispy chicken strips smothered in sweet chili sauce with choice of salads","a":"","img":"images/wraps-2.jpg"},{"id":"wraps-chicken-tikka-wrap","c":"Wraps","n":"Chicken Tikka Wrap","p":"£8.99","d":"Tender chicken tikka smothered in a tikka sauce blend with choice of sauce & salads","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Skewers-Wrap-300x300.webp"},{"id":"wraps-texas-bbq-chicken-wrap","c":"Wraps","n":"Texas BBQ Chicken Wrap","p":"£9.99","d":"Tender grill chicken smothered in sticky BBQ sauce, Smoked Bacon, fried onion with choice of salads.","a":"","img":"images/wraps-3.jpg"},{"id":"wraps-chicken-doner-wrap","c":"Wraps","n":"Chicken Doner Wrap","p":"£8.99","d":"Fresh chicken doner meat with choice of sauce & salads.","a":"","img":"images/wraps-1.jpg"},{"id":"wraps-lamb-doner-wrap","c":"Wraps","n":"Lamb Doner Wrap","p":"£8.99","d":"Fresh lamb doner with choice of sauce & salads.","a":"","img":"images/wraps-2.jpg"},{"id":"wraps-mixed-doner-wrap","c":"Wraps","n":"Mixed Doner Wrap","p":"£9.50","d":"Lamb and chicken doner with choice of sauce and salad","a":"","img":"images/wraps-3.jpg"},{"id":"wraps-mediterranean-wrap","c":"Wraps","n":"Mediterranean Wrap","p":"£8.99","d":"Fried crispy halloumi with choice of sauce & salads.","a":"","img":"images/wraps-1.jpg"},{"id":"grill-wings-bbq-wings","c":"Grill Wings","n":"BBQ Wings","p":"£5.95","d":"6 Pieces of Chicken Wings","a":"","img":"images/grill-wings-1.jpg"},{"id":"grill-wings-buffalo-hot-wings","c":"Grill Wings","n":"Buffalo Hot Wings","p":"£5.95","d":"6 Pieces of Chicken Wings","a":"","img":"images/grill-wings-2.jpg"},{"id":"grill-wings-mango-habanero-hot-wings","c":"Grill Wings","n":"Mango Habanero Hot Wings","p":"£5.95","d":"6 Pieces of Chicken Wings","a":"","img":"images/grill-wings-3.jpg"},{"id":"grill-wings-tandoori-wings","c":"Grill Wings","n":"Tandoori Wings","p":"£5.95","d":"6 Pieces of Chicken Wings","a":"","img":"images/grill-wings-1.jpg"},{"id":"grill-wings-lemon-and-herb-wings","c":"Grill Wings","n":"Lemon and Herb Wings","p":"£5.95","d":"6 Pieces of Chicken Wings","a":"","img":"images/grill-wings-2.jpg"},{"id":"grill-wings-plain-wings","c":"Grill Wings","n":"Plain Wings","p":"£5.95","d":"6 Pieces of Chicken Wings","a":"","img":"images/grill-wings-3.jpg"},{"id":"fried-chicken-2pcs-fried-chicken-chips","c":"Fried Chicken","n":"2pcs fried chicken + Chips","p":"£6.99","d":"","a":"","img":"images/fried-chicken-1.jpg"},{"id":"fried-chicken-2pcs-fried-chicken-chips-drinks","c":"Fried Chicken","n":"2pcs fried chicken chips+Drinks","p":"£7.99","d":"","a":"","img":"images/fried-chicken-2.jpg"},{"id":"sides-chips","c":"Sides","n":"Chips","p":"£3.49 – £4.49","d":"","a":"","img":"images/sides-1.jpg"},{"id":"sides-cheesy-chips","c":"Sides","n":"Cheesy Chips","p":"£4.49 – £5.49","d":"","a":"","img":"images/sides-2.jpg"},{"id":"sides-curly-fries","c":"Sides","n":"Curly Fries","p":"£4.49","d":"","a":"","img":"images/sides-3.jpg"},{"id":"sides-cheesy-curly-fries","c":"Sides","n":"Cheesy Curly Fries","p":"£5.49","d":"","a":"","img":"images/sides-1.jpg"},{"id":"sides-sweet-potato-fries","c":"Sides","n":"Sweet Potato Fries","p":"£4.49","d":"","a":"","img":"images/sides-2.jpg"},{"id":"sides-halloumi-sticks-7-pcs","c":"Sides","n":"Halloumi Sticks (7 pcs)","p":"£5.99","d":"","a":"","img":"images/sides-3.jpg"},{"id":"sides-mozzarella-fingers-7-pcs","c":"Sides","n":"Mozzarella Fingers (7 pcs)","p":"£5.49","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848258819-01-300x300.webp"},{"id":"sides-potato-wedges","c":"Sides","n":"Potato Wedges","p":"£4.49","d":"","a":"","img":"images/sides-1.jpg"},{"id":"sides-onion-rings-12-pcs","c":"Sides","n":"ONION RINGS (12 pcs)","p":"£5.49","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Orion-Rings-1776848128353-01-300x300.webp"},{"id":"sides-creamy-cheesy-jalape-os","c":"Sides","n":"Creamy Cheesy Jalapeños","p":"£5.49","d":"","a":"","img":"images/sides-2.jpg"},{"id":"sides-garlic-mushrooms","c":"Sides","n":"Garlic Mushrooms","p":"£5.49","d":"","a":"","img":"images/sides-3.jpg"},{"id":"sides-chicken-popcorn","c":"Sides","n":"Chicken Popcorn","p":"£5.49","d":"","a":"","img":"images/sides-1.jpg"},{"id":"sides-chicken-nuggets","c":"Sides","n":"Chicken Nuggets","p":"£5.99","d":"","a":"","img":"images/sides-2.jpg"},{"id":"sides-chicken-nuggets-chips-8pcs","c":"Sides","n":"Chicken Nuggets & Chips (8Pcs)","p":"£7.99","d":"","a":"","img":"images/sides-3.jpg"},{"id":"sides-chicken-strips-5pcs","c":"Sides","n":"Chicken Strips (5pcs)","p":"£5.99","d":"","a":"","img":"images/sides-1.jpg"},{"id":"sides-chicken-strips-chips-5pcs","c":"Sides","n":"Chicken Strips & Chips (5Pcs)","p":"£7.99","d":"","a":"","img":"images/sides-2.jpg"},{"id":"sides-scampi-12-pcs","c":"Sides","n":"Scampi (12 pcs)","p":"£5.99","d":"","a":"","img":"images/sides-3.jpg"},{"id":"sides-scampi-chips-12-pcs","c":"Sides","n":"Scampi & Chips (12 pcs)","p":"£7.99","d":"","a":"","img":"images/sides-1.jpg"},{"id":"sides-fish-fingers-7-pcs","c":"Sides","n":"Fish Fingers (7 pcs)","p":"£5.99","d":"","a":"","img":"images/sides-2.jpg"},{"id":"sides-fish-fingers-chips-7pcs","c":"Sides","n":"Fish Fingers & Chips (7pcs)","p":"£7.99","d":"","a":"","img":"images/sides-3.jpg"},{"id":"kids-meals-kids-nuggets-chips","c":"Kids Meals","n":"Kids Nuggets & chips","p":"£5.95","d":"All served with chips & Small drink","a":"","img":"images/kids-meal-1.jpg"},{"id":"kids-meals-kids-mozzarella-fingers-chips","c":"Kids Meals","n":"Kids Mozzarella Fingers & chips","p":"£5.95","d":"All served with chips & Small drink","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848214881-01-300x300.webp"},{"id":"kids-meals-kids-pizza-chips","c":"Kids Meals","n":"Kids Pizza & chips","p":"£6.95","d":"All served with chips & Small drink","a":"","img":"images/kids-meal-2.jpg"},{"id":"kids-meals-kids-lamb-doner-chips","c":"Kids Meals","n":"Kids Lamb Doner & chips","p":"£5.95","d":"All served with chips & Small drink","a":"","img":"images/kids-meal-3.jpg"},{"id":"kids-meals-kids-lamb-doner-chips-2","c":"Kids Meals","n":"Kids Lamb Doner & chips","p":"£5.95","d":"All served with chips & Small drink","a":"","img":"images/kids-meal-1.jpg"},{"id":"ice-cream-double-strawberry","c":"Ice Cream","n":"Double Strawberry","p":"£3.40","d":"","a":"","img":"images/ice-cream-1.jpg"},{"id":"ice-cream-classic-bubblegum","c":"Ice Cream","n":"Classic Bubblegum","p":"£3.40","d":"","a":"","img":"images/ice-cream-2.jpg"},{"id":"ice-cream-mint-choco-chip","c":"Ice Cream","n":"Mint choco chip","p":"£3.40","d":"","a":"","img":"images/ice-cream-3.jpg"},{"id":"ice-cream-belgian-chocolate","c":"Ice Cream","n":"Belgian chocolate","p":"£3.40","d":"","a":"","img":"images/ice-cream-1.jpg"},{"id":"ice-cream-crema-pistachio","c":"Ice Cream","n":"Crema Pistachio","p":"£3.40","d":"","a":"","img":"images/ice-cream-2.jpg"},{"id":"ice-cream-coconut-cream","c":"Ice Cream","n":"Coconut & cream","p":"£3.40","d":"","a":"","img":"images/ice-cream-3.jpg"},{"id":"ice-cream-cookies-cream","c":"Ice Cream","n":"Cookies & Cream","p":"£3.40","d":"","a":"","img":"images/ice-cream-1.jpg"},{"id":"drinks-can","c":"Drinks","n":"CAN","p":"£1.50","d":"Coke, Diet Coke, Pepsi, Pepsi max, Tango apple, Tango orange, Dr peppers, Rio, 7up, Fanta, Lemonade.","a":"","img":"images/drinks-1.jpg"},{"id":"drinks-milkshake","c":"Drinks","n":"Milkshake","p":"£2.75","d":"Banana, Strawberry, Chocolate","a":"","img":"images/drinks-milkshake.jpg"},{"id":"drinks-big-bottle-of-drinks","c":"Drinks","n":"Big Bottle Of Drinks","p":"£3.40","d":"Coke, Pepsi, Pepsi max, 7up 0, Lemonade","a":"","img":"images/drinks-3.jpg"}];
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
+  tab = b.dataset.tab;
+  document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("on", x === b));
+  render();
+});
 
-/* Images available in the images/ folder (admin image picker) */
-export const IMAGE_OPTIONS = ["images/all-time-favourites-1.jpg", "images/all-time-favourites-2.jpg", "images/all-time-favourites-3.jpg", "images/biriyani-1.jpg", "images/biriyani-2.jpg", "images/biriyani-3.jpg", "images/chefs-recommendations-1.jpg", "images/chefs-recommendations-2.jpg", "images/chefs-recommendations-3.jpg", "images/classic-burgers-1.jpg", "images/classic-burgers-2.jpg", "images/classic-burgers-3.jpg", "images/classic-indian-1.jpg", "images/classic-indian-2.jpg", "images/classic-indian-3.jpg", "images/drinks-1.jpg", "images/drinks-2.jpg", "images/drinks-3.jpg", "images/drinks-milkshake.jpg", "images/fried-chicken-1.jpg", "images/fried-chicken-2.jpg", "images/fried-chicken-3.jpg", "images/grill-wings-1.jpg", "images/grill-wings-2.jpg", "images/grill-wings-3.jpg", "images/ice-cream-1.jpg", "images/ice-cream-2.jpg", "images/ice-cream-3.jpg", "images/indian-set-meal-1.jpg", "images/indian-set-meal-2.jpg", "images/indian-set-meal-3.jpg", "images/kebabs-1.jpg", "images/kebabs-2.jpg", "images/kebabs-3.jpg", "images/kids-meal-1.jpg", "images/kids-meal-2.jpg", "images/kids-meal-3.jpg", "images/meal-deal-1.jpg", "images/meal-deal-2.jpg", "images/meal-deal-3.jpg", "images/naan-1.jpg", "images/naan-2.jpg", "images/naan-3.jpg", "images/pizza-1.jpg", "images/pizza-2.jpg", "images/pizza-3.jpg", "images/premium-burgers-1.jpg", "images/premium-burgers-2.jpg", "images/premium-burgers-3.jpg", "images/rice-1.jpg", "images/rice-2.jpg", "images/rice-3.jpg", "images/sides-1.jpg", "images/sides-2.jpg", "images/sides-3.jpg", "images/smokey-boxes-1.jpg", "images/smokey-boxes-2.jpg", "images/smokey-boxes-3.jpg", "images/starters-1.jpg", "images/starters-2.jpg", "images/starters-3.jpg", "images/tandoori-1.jpg", "images/tandoori-2.jpg", "images/tandoori-3.jpg", "images/vegetable-sides-1.jpg", "images/vegetable-sides-2.jpg", "images/vegetable-sides-3.jpg", "images/wraps-1.jpg", "images/wraps-2.jpg", "images/wraps-3.jpg"];
+function isToday(o){
+  const d = o.createdAt?.toDate ? o.createdAt.toDate() : (o.createdAtISO ? new Date(o.createdAtISO) : null);
+  if (!d) return false;
+  const now = new Date();
+  return d.getFullYear()===now.getFullYear() && d.getMonth()===now.getMonth() && d.getDate()===now.getDate();
+}
+function whenText(o){
+  const d = o.createdAt?.toDate ? o.createdAt.toDate() : (o.createdAtISO ? new Date(o.createdAtISO) : null);
+  return d ? d.toLocaleString("en-GB", {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}) : "";
+}
+async function setStatus(id, status, coll="orders"){
+  try { await updateDoc(doc(db, coll, id), { status }); }
+  catch(e){ alert("Could not update: " + e.message); }
+}
+window.__setStatus = setStatus;
+
+function orderCard(o){
+  const items = (o.items||[]).map(i =>
+    `<li><strong>${i.qty} × ${esc(i.name)}</strong>${i.variant?` <span class="variant">(${esc(i.variant)})</span>`:""} — ${money(i.price*i.qty)}${i.note?`<div class="note">Note: ${esc(i.note)}</div>`:""}</li>`).join("");
+  const c = o.customer || {};
+  return `<article class="order ${o.status==="new"?"new flash":""}">
+    <div class="order-head">
+      <span class="ref">${esc(o.reference || o.id.slice(0,6))}</span>
+      <span class="badge ${esc(o.status||"new")}">${esc(o.status||"new")}</span>
+      ${o.type==="dine-in" || o.orderType==="Dine-in"
+        ? `<span class="badge dinein">DINE-IN · ${esc(o.guests||"?")} guest${o.guests===1?"":"s"} · ${esc(o.dineDate||"")} ${esc(o.dineTime||"")}</span>`
+        : `<span class="badge" style="background:#33261a;color:var(--gold)">${esc(o.orderType||"")}</span>`}
+      <span class="when">${whenText(o)} · ${esc(o.time||"")}</span>
+    </div>
+    <p class="meta"><strong style="color:var(--cream)">${esc(c.name||"")}</strong> ·
+      <a href="tel:${esc((c.phone||"").replace(/\s/g,""))}">${esc(c.phone||"")}</a>${c.email?` · ${esc(c.email)}`:""}</p>
+    ${o.orderType==="Delivery" ? `<p class="meta">Deliver to: <strong style="color:var(--cream)">${esc(o.address||"")}, ${esc(o.postcode||"")}</strong></p>`
+      : (o.type==="dine-in" || o.orderType==="Dine-in")
+      ? `<p class="meta">Dine-in table for <strong style="color:var(--cream)">${esc(o.guests||"?")} guest${o.guests===1?"":"s"} on ${esc(o.dineDate||"")} at ${esc(o.dineTime||"")}</strong>${o.tablePreference?` · ${esc(o.tablePreference)}`:""} · pay at restaurant</p>`
+      : `<p class="meta">Collection from shop</p>`}
+    <ul class="items">${items}</ul>
+    ${o.allergyNotes ? `<div class="allergy">ALLERGY / NOTES: ${esc(o.allergyNotes)}</div>` : ""}
+    <p class="meta">Subtotal ${money(o.subtotal)}${o.discount?` · Discount −${money(o.discount)} (${esc(o.discountCode||"")})`:""}${o.deliveryFee?` · Delivery ${money(o.deliveryFee)}`:""} · ${esc(o.payment||"")}</p>
+    <p class="total">Total: ${money(o.total)}</p>
+    <div class="actions">
+      ${o.status==="new" ? `<button class="accept" onclick="__setStatus('${o.id}','accepted')">Accept order</button>
+                             <button class="reject" onclick="__setStatus('${o.id}','rejected')">Reject</button>` : ""}
+      ${o.status==="accepted" ? `<button class="complete" onclick="__setStatus('${o.id}','completed')">Mark completed</button>
+                                  <button class="reject" onclick="__setStatus('${o.id}','rejected')">Reject</button>` : ""}
+    </div>
+  </article>`;
+}
+function bookingCard(b){
+  return `<article class="order ${b.status==="new"?"new":""}">
+    <div class="order-head"><span class="ref">Table booking</span>
+      <span class="badge ${esc(b.status||"new")}">${esc(b.status||"new")}</span>
+      <span class="when">${whenText(b)}</span></div>
+    <p class="meta"><strong style="color:var(--cream)">${esc(b.name||"")}</strong> ·
+      <a href="tel:${esc((b.phone||"").replace(/\s/g,""))}">${esc(b.phone||"")}</a></p>
+    <p class="total">${esc(b.partySize)} guests · ${esc(b.date)} at ${esc(b.time)}</p>
+    <div class="actions">
+      ${b.status==="new" ? `<button class="accept" onclick="__setStatus('${b.id}','accepted','bookings')">Accept</button>
+                             <button class="reject" onclick="__setStatus('${b.id}','rejected','bookings')">Reject</button>` : ""}
+      ${b.status==="accepted" ? `<button class="complete" onclick="__setStatus('${b.id}','completed','bookings')">Mark completed</button>` : ""}
+    </div>
+  </article>`;
+}
+function render(){
+  $("#menuBox").hidden = tab !== "menu";
+  $("#settingsBox").hidden = tab !== "settings";
+  $("#ordersList").hidden = tab === "menu" || tab === "settings";
+  if (tab === "menu") renderMenuAdmin();
+  $("#statNew").textContent = orders.filter(o=>o.status==="new").length;
+  const today = orders.filter(isToday);
+  $("#statToday").textContent = today.length;
+  $("#statRevenue").textContent = money(today.filter(o=>["accepted","completed"].includes(o.status)).reduce((s,o)=>s+Number(o.total||0),0));
+  const box = $("#ordersList");
+  if (tab === "bookings"){
+    box.innerHTML = bookings.length ? bookings.map(bookingCard).join("") : `<p class="empty">No table bookings yet.</p>`;
+    return;
+  }
+  let list = orders;
+  if (tab === "active") list = orders.filter(o=>["new","accepted"].includes(o.status));
+  if (tab === "new") list = orders.filter(o=>o.status==="new");
+  if (tab === "dinein") list = orders.filter(o=>o.type==="dine-in" || o.orderType==="Dine-in");
+  box.innerHTML = list.length ? list.map(orderCard).join("") : `<p class="empty">No orders here yet. New website orders will appear automatically with a sound alert.</p>`;
+}
+
+/* ================= MENU MANAGEMENT =================
+   Built-in items come from menu-data.js. Edits are saved to Firestore:
+   menuOverrides/{itemId} for built-in items, customItems for added items.
+   The website merges these on load. Hidden/unavailable items disappear
+   from the website but stay here so they can be brought back. */
+let overrides = {}, customItems = [], menuLoaded = false;
+let unsubOverrides = null, unsubCustom = null;
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),3200); }
+function permMsg(e){
+  return /permission/i.test(e.message||"")
+    ? "Permission denied — please update the Firestore rules (menuOverrides + customItems) as shown in the README, then try again."
+    : "Could not save: " + e.message;
+}
+function startMenuListening(){
+  unsubOverrides = onSnapshot(collection(db,"menuOverrides"), snap => {
+    overrides = {}; snap.forEach(d => overrides[d.id] = d.data());
+    menuLoaded = true; if (tab==="menu") renderMenuAdmin();
+  }, err => { $("#menuMsg").textContent = "Could not load menu edits: " + err.message + " — check Firestore rules (see README)."; });
+  unsubCustom = onSnapshot(collection(db,"customItems"), snap => {
+    customItems = snap.docs.map(d => ({ docId:d.id, ...d.data() }));
+    menuLoaded = true; if (tab==="menu") renderMenuAdmin();
+  }, err => { $("#menuMsg").textContent = "Could not load added items: " + err.message + " — check Firestore rules (see README)."; });
+}
+function adminMenuItems(){
+  const built = BASE_MENU.map(i => {
+    const o = overrides[i.id];
+    return { ...i, ...(o||{}), id:i.id, custom:false, edited:!!o,
+             hidden:!!(o&&o.hidden), available: !(o&&o.available===false) };
+  });
+  const cust = customItems.map(c => ({
+    id:"custom-"+c.docId, docId:c.docId, custom:true, edited:false,
+    c:c.c||"Specials", n:c.n||"", p:c.p||"", d:c.d||"", a:c.a||"", img:c.img||"logo.png",
+    hidden:!!c.hidden, available:c.available!==false
+  }));
+  return [...built, ...cust];
+}
+function menuCategories(){
+  return [...new Set(adminMenuItems().map(i=>i.c))];
+}
+function fillCatSelects(){
+  const cats = menuCategories();
+  const cur = $("#menuCatFilter").value;
+  $("#menuCatFilter").innerHTML = `<option value="">All categories</option>` +
+    cats.map(c=>`<option${c===cur?" selected":""}>${esc(c)}</option>`).join("");
+  $("#fCat").innerHTML = cats.map(c=>`<option>${esc(c)}</option>`).join("");
+}
+function renderMenuAdmin(){
+  fillCatSelects();
+  const q = $("#menuSearch").value.trim().toLowerCase();
+  const cat = $("#menuCatFilter").value;
+  const all = adminMenuItems();
+  const list = all.filter(i => (!cat || i.c===cat) &&
+    (!q || (i.n+" "+i.c+" "+i.d).toLowerCase().includes(q)));
+  $("#menuMsg").textContent = (menuLoaded ? "" : "Loading menu edits… ") +
+    list.length + " of " + all.length + " dishes shown. Changes appear on the website straight away.";
+  $("#menuList").innerHTML = list.length ? list.map(i => `
+    <div class="mi${(i.hidden||!i.available)?" off":""}">
+      <img src="${esc(i.img)}" alt="" loading="lazy" onerror="this.src='logo.png'">
+      <div class="info"><b>${esc(i.n)}</b>
+        <span class="cat">${esc(i.c)}</span>
+        ${i.custom?'<span class="badge customb">Added</span>':""}
+        ${i.edited&&!i.hidden?'<span class="badge editedb">Edited</span>':""}
+        ${i.hidden?'<span class="badge hiddenb">Hidden</span>':(!i.available?'<span class="badge hiddenb">Unavailable</span>':"")}
+      </div>
+      <span class="price">${esc(i.p)}</span>
+      <div class="acts">
+        <button type="button" data-medit="${esc(i.id)}">Edit</button>
+        <button type="button" data-mavail="${esc(i.id)}">${i.available?"Make unavailable":"Make available"}</button>
+        ${i.custom
+          ? `<button type="button" class="reject" data-mdel="${esc(i.id)}">Delete</button>`
+          : `<button type="button" class="${i.hidden?"accept":"reject"}" data-mhide="${esc(i.id)}">${i.hidden?"Unhide":"Hide"}</button>`}
+      </div>
+    </div>`).join("")
+    : `<p class="empty">No dishes match.</p>`;
+  const byId = id => adminMenuItems().find(x=>x.id===id);
+  $("#menuList").querySelectorAll("[data-medit]").forEach(b=>b.onclick=()=>openItemForm(byId(b.dataset.medit)));
+  $("#menuList").querySelectorAll("[data-mavail]").forEach(b=>b.onclick=()=>toggleAvailable(byId(b.dataset.mavail)));
+  $("#menuList").querySelectorAll("[data-mhide]").forEach(b=>b.onclick=()=>toggleHidden(byId(b.dataset.mhide)));
+  $("#menuList").querySelectorAll("[data-mdel]").forEach(b=>b.onclick=()=>deleteCustom(byId(b.dataset.mdel)));
+}
+async function writeItem(item, fields){
+  if (item.custom) await setDoc(doc(db,"customItems",item.docId), {...fields, updatedAt:serverTimestamp()}, {merge:true});
+  else await setDoc(doc(db,"menuOverrides",item.id), {...fields, updatedAt:serverTimestamp()}, {merge:true});
+}
+async function toggleAvailable(item){
+  try { await writeItem(item, {available: !item.available, hidden:false});
+        toast(item.n + (item.available ? " is now unavailable on the website." : " is available again.")); }
+  catch(e){ toast(permMsg(e)); }
+}
+async function toggleHidden(item){
+  try { await writeItem(item, {hidden: !item.hidden});
+        toast(item.n + (item.hidden ? " is back on the website." : " is hidden from the website.")); }
+  catch(e){ toast(permMsg(e)); }
+}
+async function deleteCustom(item){
+  if (!confirm("Delete '" + item.n + "' permanently?")) return;
+  try { await deleteDoc(doc(db,"customItems",item.docId)); toast("Deleted " + item.n + "."); }
+  catch(e){ toast(permMsg(e)); }
+}
+/* add / edit form */
+let editing = null; // null = adding new
+function fillImgSelect(current){
+  const opts = [...new Set([current, ...IMAGE_OPTIONS].filter(Boolean))];
+  $("#fImg").innerHTML = opts.map(o=>`<option${o===current?" selected":""}>${esc(o)}</option>`).join("");
+  $("#menuImgPreview").src = current || "logo.png";
+}
+function openItemForm(item){
+  editing = item || null;
+  fillCatSelects();
+  $("#itemModalTitle").textContent = item ? "Edit: " + item.n : "Add new item";
+  $("#fName").value = item ? item.n : "";
+  $("#fCat").value = item ? item.c : ($("#fCat").options[0]?.value || "");
+  $("#fNewCat").value = "";
+  $("#fPrice").value = item ? item.p : "";
+  $("#fDesc").value = item ? item.d : "";
+  $("#fAllergens").value = item ? item.a : "";
+  $("#fImgUrl").value = "";
+  fillImgSelect(item ? item.img : IMAGE_OPTIONS[0]);
+  $("#fAvailable").checked = item ? item.available : true;
+  $("#fRestore").hidden = !(item && !item.custom && item.edited);
+  $("#fMsg").textContent = "";
+  $("#itemModal").classList.add("open");
+  $("#fName").focus();
+}
+$("#addItemBtn").onclick = () => openItemForm(null);
+$("#fCancel").onclick = () => $("#itemModal").classList.remove("open");
+$("#itemModal").addEventListener("click", e => { if (e.target.id==="itemModal") e.target.classList.remove("open"); });
+$("#fImg").onchange = e => { $("#menuImgPreview").src = e.target.value; };
+$("#fImgUrl").oninput = e => { if (e.target.value.trim()) $("#menuImgPreview").src = e.target.value.trim(); };
+$("#fRestore").onclick = async () => {
+  if (!editing || editing.custom) return;
+  try { await deleteDoc(doc(db,"menuOverrides",editing.id));
+        toast("Restored original: " + editing.n);
+        $("#itemModal").classList.remove("open"); }
+  catch(e){ $("#fMsg").textContent = permMsg(e); }
+};
+$("#itemForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const fields = {
+    n: $("#fName").value.trim(),
+    c: $("#fNewCat").value.trim() || $("#fCat").value,
+    p: $("#fPrice").value.trim(),
+    d: $("#fDesc").value.trim(),
+    a: $("#fAllergens").value.trim(),
+    img: $("#fImgUrl").value.trim() || $("#fImg").value,
+    available: $("#fAvailable").checked,
+    hidden: false
+  };
+  if (!fields.n || !fields.p){ $("#fMsg").textContent = "Name and price are required."; return; }
+  if (!/£?\s*\d/.test(fields.p)){ $("#fMsg").textContent = "Price should look like £9.95 (or a range £9.95 – £15.95)."; return; }
+  if (!fields.p.includes("£")) fields.p = "£" + fields.p;
+  $("#fSave").disabled = true;
+  try {
+    if (editing) await writeItem(editing, fields);
+    else await addDoc(collection(db,"customItems"), {...fields, createdAt:serverTimestamp()});
+    toast("Saved: " + fields.n + " — live on the website now.");
+    $("#itemModal").classList.remove("open");
+  } catch(err){ $("#fMsg").textContent = permMsg(err); }
+  $("#fSave").disabled = false;
+});
+$("#menuSearch").addEventListener("input", renderMenuAdmin);
+$("#menuCatFilter").addEventListener("change", renderMenuAdmin);
+
+
+/* ================= OFFERS & SETTINGS =================
+   One Firestore doc: settings/site. The website merges it over the
+   SITE_CONFIG defaults in menu-data.js on every load. */
+let settingsState = mergeSettings(SITE_CONFIG, null);
+let settingsLoaded = false;
+const DAY_ORDER = [1,2,3,4,5,6,0]; // Mon..Sun for display; stored Sun=0
+const DAY_LABELS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+async function loadSettingsAdmin(){
+  try {
+    const snap = await getDoc(doc(db, "settings", "site"));
+    settingsState = mergeSettings(SITE_CONFIG, snap.exists() ? snap.data() : null);
+    settingsLoaded = true;
+    $("#settingsMsg").textContent = snap.exists()
+      ? "These are the live website settings. Edit anything and press Save."
+      : "Showing the original defaults — nothing saved yet. Edit and press Save to make them live.";
+  } catch(e){
+    $("#settingsMsg").textContent = "Could not load saved settings (" + e.message + ") — showing defaults. If this says permission denied, update the Firestore rules (settings collection) as shown in the README.";
+  }
+  fillSettingsForm();
+}
+function fillSettingsForm(){
+  const c = settingsState;
+  renderOffersAdmin();
+  $("#setDiscEnabled").checked = !!c.discount.enabled;
+  $("#setDiscCode").value = c.discount.code || "";
+  $("#setDiscPercent").value = c.discount.percent ?? "";
+  $("#setDiscLabel").value = c.discount.label || "";
+  $("#setTypeDelivery").checked = c.orderTypes.delivery !== false;
+  $("#setTypeCollection").checked = c.orderTypes.collection !== false;
+  $("#setTypeDineIn").checked = c.orderTypes.dineIn !== false;
+  $("#setPhone").value = c.phoneDisplay || "";
+  $("#setEmail").value = c.email || "";
+  $("#setMinOrder").value = c.minDeliveryOrder ?? "";
+  $("#setFeeNR12").value = c.deliveryFees["NR12"] ?? "";
+  $("#setAnnouncement").value = c.announcement || "";
+  $("#hoursList").innerHTML = DAY_ORDER.map(d => `
+    <div class="hours-row"><b>${DAY_LABELS[d]}</b>
+      <input type="time" data-hours-open="${d}" value="${esc(c.hours[d][0])}" aria-label="${DAY_LABELS[d]} opening time">
+      <input type="time" data-hours-close="${d}" value="${esc(c.hours[d][1])}" aria-label="${DAY_LABELS[d]} closing time">
+    </div>`).join("");
+}
+function renderOffersAdmin(){
+  const list = settingsState.offers;
+  $("#offersList").innerHTML = list.length ? list.map((o,i) => `
+    <div class="offer-row${o.enabled===false?" off":""}">
+      <div class="offer-head">
+        <label class="check" style="margin:0"><input type="checkbox" data-ofield="enabled" data-oi="${i}" ${o.enabled===false?"":"checked"}> Show on website</label>
+        <span class="acts">
+          <button type="button" data-oact="up" data-oi="${i}" ${i===0?"disabled":""} aria-label="Move offer up">↑</button>
+          <button type="button" data-oact="down" data-oi="${i}" ${i===list.length-1?"disabled":""} aria-label="Move offer down">↓</button>
+          <button type="button" class="reject" data-oact="del" data-oi="${i}">Delete</button>
+        </span>
+      </div>
+      <div class="grid2">
+        <div class="field"><label>Badge (small label)</label><input data-ofield="tag" data-oi="${i}" value="${esc(o.tag||"")}" placeholder="e.g. Every Wednesday"></div>
+        <div class="field"><label>Title *</label><input data-ofield="title" data-oi="${i}" value="${esc(o.title||"")}" placeholder="e.g. Buy 1 Get 1 Free Pizza"></div>
+      </div>
+      <div class="field"><label>Text</label><textarea rows="2" data-ofield="text" data-oi="${i}" placeholder="Short description of the offer">${esc(o.text||"")}</textarea></div>
+      <div class="field" style="margin-bottom:0"><label>Code to show on the card (optional)</label><input data-ofield="code" data-oi="${i}" value="${esc(o.code||"")}" style="text-transform:uppercase" placeholder="Leave blank for none"></div>
+    </div>`).join("")
+    : `<p class="sub" style="margin-bottom:12px">No offers — the offers section is hidden on the website. Add one below.</p>`;
+}
+$("#offersList").addEventListener("input", e => {
+  const f = e.target.dataset.ofield; if (!f) return;
+  const o = settingsState.offers[+e.target.dataset.oi]; if (!o) return;
+  o[f] = f === "enabled" ? e.target.checked : e.target.value;
+  if (f === "enabled") e.target.closest(".offer-row").classList.toggle("off", !e.target.checked);
+});
+$("#offersList").addEventListener("click", e => {
+  const b = e.target.closest("[data-oact]"); if (!b) return;
+  const i = +b.dataset.oi, list = settingsState.offers;
+  if (b.dataset.oact === "del"){
+    if (!confirm("Delete this offer? (It disappears from the website when you Save.)")) return;
+    list.splice(i,1);
+  } else {
+    const j = b.dataset.oact === "up" ? i-1 : i+1;
+    if (j < 0 || j >= list.length) return;
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  renderOffersAdmin();
+});
+$("#addOfferBtn").onclick = () => {
+  settingsState.offers.push({ tag:"", title:"", text:"", code:"", enabled:true });
+  renderOffersAdmin();
+  const titles = document.querySelectorAll('[data-ofield="title"]');
+  if (titles.length) titles[titles.length-1].focus();
+};
+$("#resetSettingsBtn").onclick = () => {
+  if (!confirm("Fill the form with the original default offers and settings? Nothing changes on the website until you press Save.")) return;
+  settingsState = mergeSettings(SITE_CONFIG, null);
+  fillSettingsForm();
+  toast("Defaults loaded — press Save to apply them.");
+};
+$("#saveSettingsBtn").onclick = async () => {
+  const num = (id, label) => {
+    const v = parseFloat($(id).value);
+    if (!isFinite(v) || v < 0) throw new Error(label + " must be a number (0 or more).");
+    return v;
+  };
+  try {
+    const phone = $("#setPhone").value.trim();
+    const email = $("#setEmail").value.trim();
+    if (!phone) throw new Error("Phone number cannot be blank.");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error("Please enter a valid email address.");
+    const discEnabled = $("#setDiscEnabled").checked;
+    const discCode = $("#setDiscCode").value.trim().toUpperCase();
+    const discPercent = num("#setDiscPercent", "Discount percent");
+    if (discPercent > 100) throw new Error("Discount percent cannot be more than 100.");
+    if (discEnabled && !discCode) throw new Error("Enter a discount code, or switch the discount off.");
+    const offers = settingsState.offers
+      .map(o => ({ tag:(o.tag||"").trim(), title:(o.title||"").trim(), text:(o.text||"").trim(),
+                   ...((o.code||"").trim() ? { code:(o.code||"").trim().toUpperCase() } : {}),
+                   enabled: o.enabled !== false }))
+      .filter(o => o.title);
+    const hours = DAY_LABELS.map((_, d) => {
+      const open = document.querySelector(`[data-hours-open="${d}"]`).value;
+      const close = document.querySelector(`[data-hours-close="${d}"]`).value;
+      if (!open || !close) throw new Error("Opening hours for " + DAY_LABELS[d] + " are incomplete.");
+      if (close <= open) throw new Error(DAY_LABELS[d] + ": closing time must be after opening time.");
+      return [open, close];
+    });
+    const orderTypes = {
+      delivery: $("#setTypeDelivery").checked,
+      collection: $("#setTypeCollection").checked,
+      dineIn: $("#setTypeDineIn").checked
+    };
+    if (!orderTypes.delivery && !orderTypes.collection && !orderTypes.dineIn)
+      throw new Error("At least one order type (delivery, collection or dine-in) must stay on.");
+    const payload = {
+      offers,
+      orderTypes,
+      discount: { enabled: discEnabled, code: discCode, percent: discPercent,
+                  label: $("#setDiscLabel").value.trim() || (discPercent + "% off your first online order") },
+      phoneDisplay: phone,
+      email,
+      minDeliveryOrder: num("#setMinOrder", "Minimum delivery order"),
+      deliveryFees: { ...settingsState.deliveryFees, NR12: num("#setFeeNR12", "NR12 delivery fee") },
+      announcement: $("#setAnnouncement").value.trim(),
+      hours,
+      updatedAt: serverTimestamp()
+    };
+    const btn = $("#saveSettingsBtn");
+    btn.disabled = true; btn.textContent = "Saving…";
+    try {
+      await setDoc(doc(db, "settings", "site"), payload);
+      settingsState = mergeSettings(SITE_CONFIG, payload);
+      settingsLoaded = true;
+      fillSettingsForm();
+      $("#settingsMsg").textContent = "Saved — the live website now uses these settings.";
+      toast("Offers & settings saved — live on the website now.");
+    } finally {
+      btn.disabled = false; btn.textContent = "Save offers & settings";
+    }
+  } catch(e){
+    toast(/permission/i.test(e.message||"")
+      ? "Permission denied — please update the Firestore rules (settings collection) as shown in the README, then try again."
+      : e.message);
+  }
+};
+</script>
+</body>
+</html>
