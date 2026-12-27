@@ -103,8 +103,27 @@ section{padding:52px 0}
 .search-row input{flex:1;min-width:200px}
 .chip{background:var(--card);border:1px solid var(--line);color:var(--cream);border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer;white-space:nowrap}
 .chip.on{background:var(--orange);border-color:var(--orange);color:#fff}
-.cat-pills{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
-.cat-pills::-webkit-scrollbar{display:none}
+.cat-pills{display:flex;gap:8px;overflow-x:auto;padding:12px 46px 10px;scroll-padding-inline:46px;scrollbar-width:thin;scrollbar-color:var(--copper) transparent;cursor:grab}
+.cat-pills::-webkit-scrollbar{height:6px}
+.cat-pills::-webkit-scrollbar-thumb{background:var(--copper);border-radius:99px}
+.cat-pills::-webkit-scrollbar-track{background:transparent}
+@media(max-width:760px){.cat-pills{padding-inline:2px;scroll-padding-inline:2px}}
+/* horizontal scrollers: arrows + drag (desktop) */
+.hscroll-wrap{position:relative}
+.hscroll-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:36px;height:36px;border-radius:50%;border:1px solid var(--copper);background:rgba(29,23,18,.95);color:var(--cream);font-size:1.25rem;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.hscroll-btn:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+.hscroll-btn.prev{left:2px}.hscroll-btn.next{right:2px}
+.hscroll-btn[disabled]{opacity:0;pointer-events:none}
+@media(hover:hover) and (min-width:761px){.hscroll-btn{display:flex}}
+.hscroll-dragging{cursor:grabbing!important;scroll-snap-type:none!important}
+.hscroll-dragging *{pointer-events:none!important}
+.save-details{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-top:14px;cursor:pointer}
+.save-details input{width:auto;margin-top:3px;accent-color:var(--orange);transform:scale(1.25)}
+.save-details small{display:block;color:var(--muted);margin-top:2px}
+.recent-order{display:flex;gap:12px;align-items:center;flex-wrap:wrap;width:100%;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.recent-order .txt{flex:1;min-width:220px}
+.clear-details{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:.88rem;padding:4px}
+.clear-details:hover{color:var(--gold)}
 .cat-title{font-size:1.5rem;margin:34px 0 16px;color:var(--gold)}
 .items{grid-template-columns:repeat(auto-fill,minmax(255px,1fr))}
 .item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
@@ -181,7 +200,8 @@ footer img{width:74px;height:74px;border-radius:50%;margin-bottom:12px}
 /* smarter homepage */
 section[id]{scroll-margin-top:82px}
 .offers-strip{padding:34px 0 8px}
-.cat-acc{border:1px solid var(--line);border-radius:var(--radius);background:var(--bg2);margin-bottom:14px;overflow:hidden;scroll-margin-top:168px}
+.cat-acc{border:1px solid var(--line);border-radius:var(--radius);background:var(--bg2);margin-bottom:14px;overflow:hidden;scroll-margin-top:262px}
+@media(max-width:760px){.cat-acc{scroll-margin-top:330px}}
 .cat-acc-head{width:100%;display:flex;align-items:center;gap:12px;background:none;border:0;color:var(--cream);padding:17px 20px;cursor:pointer;text-align:left;font:inherit}
 .cat-acc-head h3{font-size:1.28rem;color:var(--gold);flex:1}
 .cat-acc-head .count{color:var(--muted);font-size:.9rem;font-weight:600;white-space:nowrap}
@@ -189,8 +209,11 @@ section[id]{scroll-margin-top:82px}
 .cat-acc.open .chev{transform:rotate(180deg)}
 .cat-acc-body{padding:4px 16px 20px}
 .cat-acc-body[hidden]{display:none}
-.best-row{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 16px;scroll-snap-type:x mandatory;scrollbar-width:none}
-.best-row::-webkit-scrollbar{display:none}
+.best-row{display:flex;gap:16px;overflow-x:auto;padding:4px 46px 16px;scroll-padding-inline:46px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--copper) transparent;cursor:grab}
+.best-row::-webkit-scrollbar{height:6px}
+.best-row::-webkit-scrollbar-thumb{background:var(--copper);border-radius:99px}
+.best-row::-webkit-scrollbar-track{background:transparent}
+@media(max-width:760px){.best-row{padding-inline:2px;scroll-padding-inline:2px}}
 .best-row .item{min-width:250px;max-width:250px;scroll-snap-align:start}
 @media(min-width:900px){.best-row{display:grid;grid-template-columns:repeat(5,1fr);overflow:visible}.best-row .item{min-width:0;max-width:none}}
 .reorder{max-width:1180px;margin:18px auto 0;padding:0 16px}
@@ -403,6 +426,7 @@ body:has(.drawer.open) .mobile-bar,body:has(.modal.open) .mobile-bar{display:non
     <p><a href="tel:+441692780789">01692 780 789</a> · <a href="mailto:info@smokeygrill.uk">info@smokeygrill.uk</a></p>
     <p style="margin-top:16px;font-size:.9rem">© <span id="year"></span> Smokey Grill Stalham. All prices include VAT where applicable.</p>
     <p style="font-size:.9rem">Developed by <strong style="color:var(--gold)">SourceAnCode</strong></p>
+    <p><button type="button" class="clear-details" id="clearDetailsFooter">Clear my saved details &amp; order history on this device</button></p>
   </div>
 </footer>
 
@@ -467,6 +491,9 @@ body:has(.drawer.open) .mobile-bar,body:has(.modal.open) .mobile-bar{display:non
       </div>
       <div class="field"><label for="coAllergy">Allergy / special instructions</label>
         <textarea id="coAllergy" rows="2" placeholder="Tell us about any allergies or requests"></textarea></div>
+      <label class="save-details" for="coSaveDetails"><input type="checkbox" id="coSaveDetails" checked>
+        <span><strong>Save my details on this device for faster reordering</strong>
+        <small>Your name, phone, email and address stay only in this browser — never shared. Untick to remove anything saved.</small></span></label>
       <div class="totals" id="checkoutTotals"></div>
       <p class="err" id="errMin" style="margin:12px 0"></p>
       <button class="btn btn-primary" id="placeOrderBtn" type="submit" style="width:100%;justify-content:center;margin-top:14px">Place order</button>
@@ -713,6 +740,24 @@ function renderMenu(){
     if (!filtering()){ willOpen ? openCats.add(cat) : openCats.delete(cat); }
   });
 }
+function stickyOffset(){
+  const h = document.querySelector("header");
+  const t = document.querySelector(".menu-tools");
+  return (h ? h.offsetHeight : 73) + (t ? t.offsetHeight : 175) + 10;
+}
+function scrollBelowSticky(el){
+  if (!el) return;
+  const y = el.getBoundingClientRect().top + window.scrollY - stickyOffset();
+  window.scrollTo({top: Math.max(0, y), behavior:"smooth"});
+}
+let searchScrollTimer = null;
+function scrollToResults(){
+  clearTimeout(searchScrollTimer);
+  searchScrollTimer = setTimeout(()=>{
+    const first = document.querySelector("#menuList .cat-acc:not([hidden])") || document.getElementById("menuList");
+    if (first) scrollBelowSticky(first);
+  }, 450);
+}
 function goToCategory(cat){
   searchQ = ""; $("#searchInput").value = "";
   activeFilters.clear();
@@ -722,7 +767,7 @@ function goToCategory(cat){
   renderMenu();
   const slug = cat.toLowerCase().replace(/[^a-z0-9]+/g,"-");
   const el = document.getElementById("cat-"+slug);
-  if (el) el.scrollIntoView({behavior:"smooth", block:"start"});
+  if (el) scrollBelowSticky(el);
 }
 $("#expandAll").onclick = ()=>{ categories.forEach(c=>openCats.add(c)); renderMenu(); };
 $("#collapseAll").onclick = ()=>{ openCats.clear(); renderMenu(); };
@@ -748,7 +793,7 @@ $("#catPills").querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{
     document.querySelectorAll("[data-filter]").forEach(x=>x.classList.remove("on"));
     $("#catPills").querySelectorAll(".chip").forEach(x=>x.classList.toggle("on", x===b));
     renderMenu();
-    document.getElementById("menu").scrollIntoView({behavior:"smooth"});
+    scrollBelowSticky(document.getElementById("menuList"));
   } else goToCategory(b.dataset.cat);
 });
 $("#catTiles").innerHTML = categories.map(c=>{
@@ -757,12 +802,13 @@ $("#catTiles").innerHTML = categories.map(c=>{
   return `<button type="button" class="tile" data-tile="${esc(c)}"><img src="${esc(first.img)}" alt="${esc(c)}" loading="lazy" onerror="this.src='logo.png'"><span>${esc(c)} <small style="color:var(--muted);font-weight:600">· ${count}</small></span></button>`;
 }).join("");
 $("#catTiles").querySelectorAll("[data-tile]").forEach(b=>b.onclick=()=>goToCategory(b.dataset.tile));
-$("#searchInput").addEventListener("input", e=>{ searchQ = e.target.value.trim().toLowerCase(); renderMenu(); });
+$("#searchInput").addEventListener("input", e=>{ searchQ = e.target.value.trim().toLowerCase(); renderMenu(); if (searchQ) scrollToResults(); });
 document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{
   const f = b.dataset.filter;
   activeFilters.has(f) ? activeFilters.delete(f) : activeFilters.add(f);
   b.classList.toggle("on");
   renderMenu();
+  if (activeFilters.size) scrollToResults();
 });
 $("#menuCount").textContent = MENU.length + " dishes across " + categories.length + " categories — search, filter, tap Add.";
 
@@ -865,7 +911,7 @@ function buildTimeSlots(){
 }
 $("#checkoutBtn").onclick = () => {
   if (!basket.length){ toast("Your basket is empty"); return; }
-  closeBasket(); buildTimeSlots(); renderBasket();
+  closeBasket(); buildTimeSlots(); prefillCheckout(); renderBasket();
   $("#checkoutModal").classList.add("open");
 };
 
@@ -938,7 +984,7 @@ $("#checkoutForm").addEventListener("submit", async e => {
     $("#confirmText").textContent = `Thank you, ${name.split(" ")[0]}! Your order reference is ${ref}. We'll confirm shortly — if you don't hear from us, call ${SITE_CONFIG.phoneDisplay}.`;
     $("#confirmSummary").textContent = orderSummaryText(order);
     $("#confirmModal").classList.add("open");
-    try { localStorage.setItem("sg_last_order", JSON.stringify({items: order.items, total: order.total, savedAt: Date.now()})); localStorage.removeItem("sg_reorder_dismissed"); } catch(e){}
+    saveCustomerAndHistory(order, {name, phone, email, address, pc});
     basket = []; saveBasket(); renderReorder();
   } catch(err) {
     console.warn("Order save failed", err);
@@ -973,35 +1019,155 @@ $("#bookingForm").addEventListener("submit", async e => {
   }
 });
 
-/* ---------- order again ---------- */
+/* ---------- saved customer details + order history (this device only) ---------- */
+function lsGet(k, fb){ try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v ?? fb; } catch(e){ return fb; } }
+function savedCustomer(){ return lsGet("sg_customer", null); }
+function orderHistory(){
+  let h = lsGet("sg_order_history", []);
+  if (!Array.isArray(h)) h = [];
+  if (!h.length){ const last = lsGet("sg_last_order", null);
+    if (last && last.items && last.items.length) h = [{ref:"", dateISO:new Date(last.savedAt||Date.now()).toISOString(), items:last.items, total:last.total||0, orderType:""}]; }
+  return h;
+}
+function clearSavedDetails(){
+  ["sg_customer","sg_order_history","sg_last_order","sg_reorder_dismissed"].forEach(k=>localStorage.removeItem(k));
+  renderReorder();
+}
+function saveCustomerAndHistory(order, c){
+  try {
+    if ($("#coSaveDetails").checked){
+      localStorage.setItem("sg_customer", JSON.stringify({
+        name:c.name, phone:c.phone, email:c.email,
+        address: order.orderType==="Delivery" ? c.address : (savedCustomer()?.address || ""),
+        postcode: order.orderType==="Delivery" ? c.pc : (savedCustomer()?.postcode || ""),
+        orderType: order.orderType,
+        paymentMethod: /card/i.test(order.payment) ? "Card" : "Cash"
+      }));
+      const h = orderHistory().filter(o=>o.ref !== order.reference);
+      h.unshift({ref:order.reference, dateISO:order.createdAtISO, items:order.items, total:order.total, orderType:order.orderType});
+      localStorage.setItem("sg_order_history", JSON.stringify(h.slice(0,5)));
+      localStorage.setItem("sg_last_order", JSON.stringify({items:order.items, total:order.total, savedAt:Date.now()}));
+      localStorage.removeItem("sg_reorder_dismissed");
+    } else {
+      clearSavedDetails();
+    }
+  } catch(e){}
+}
+function prefillCheckout(){
+  const c = savedCustomer(); if (!c) return;
+  if (!$("#coName").value) $("#coName").value = c.name || "";
+  if (!$("#coPhone").value) $("#coPhone").value = c.phone || "";
+  if (!$("#coEmail").value) $("#coEmail").value = c.email || "";
+  if (!$("#coAddress").value) $("#coAddress").value = c.address || "";
+  if (!$("#coPostcode").value && c.postcode){ $("#coPostcode").value = c.postcode; $("#basketPostcode").value = c.postcode; }
+  if (c.orderType) setOrderType(c.orderType);
+  if (c.paymentMethod) $("#coPayment").value = c.paymentMethod + (orderType==="Delivery" ? " on delivery" : " on collection");
+}
+function refillBasket(items){
+  for (const i of items){
+    const key = i.name + "|" + (i.variant||"");
+    const found = basket.find(b=>b.key===key);
+    if (found) found.qty += i.qty;
+    else basket.push({key, name:i.name, variant:i.variant||"", price:i.price, qty:i.qty, note:i.note||""});
+  }
+  saveBasket(); toast("Basket refilled — check it and checkout"); openBasket();
+}
 function renderReorder(){
   const box = $("#reorderBox");
-  let last = null;
-  try { last = JSON.parse(localStorage.getItem("sg_last_order") || "null"); } catch(e){}
+  const cust = savedCustomer();
+  const hist = orderHistory();
   const dismissed = +(localStorage.getItem("sg_reorder_dismissed") || 0);
-  if (!last || !last.items || !last.items.length || dismissed >= (last.savedAt||0)){ box.hidden = true; box.innerHTML=""; return; }
-  const count = last.items.reduce((s,i)=>s+i.qty,0);
-  const names = last.items.slice(0,3).map(i=>i.qty+" × "+i.name+(i.variant?" ("+i.variant+")":"")).join(", ");
+  const newest = hist.length ? Date.parse(hist[0].dateISO || 0) : 0;
+  if (!hist.length || dismissed >= newest){ box.hidden = true; box.innerHTML=""; return; }
+  const first = cust && cust.name ? cust.name.trim().split(" ")[0] : "";
+  const rows = hist.map((o,idx)=>{
+    const count = o.items.reduce((s,i)=>s+i.qty,0);
+    const names = o.items.slice(0,3).map(i=>i.qty+" × "+i.name+(i.variant?" ("+i.variant+")":"")).join(", ");
+    const when = o.dateISO ? new Date(o.dateISO).toLocaleDateString("en-GB",{day:"numeric",month:"short"}) : "";
+    return `<div class="recent-order"><div class="txt">
+      <strong>${when ? esc(when)+" · " : ""}${o.ref ? esc(o.ref)+" · " : ""}${money(o.total||0)}</strong>
+      <p>${esc(names)}${o.items.length>3?" and more":""} — ${count} item${count===1?"":"s"}${o.orderType?" · "+esc(o.orderType):""}</p></div>
+      <button class="btn btn-primary" type="button" data-reorder="${idx}">Reorder</button></div>`;
+  }).join("");
   box.hidden = false;
   box.innerHTML = `<div class="reorder-card">
-    <div class="txt"><strong>Order again?</strong>
-    <p>Your last order: ${esc(names)}${last.items.length>3?" and more":""} — ${count} item${count===1?"":"s"}, ${money(last.total||0)}.</p></div>
-    <button class="btn btn-primary" id="reorderBtn" type="button">Refill my basket</button>
-    <button class="x-btn" id="reorderDismiss" type="button" aria-label="Dismiss order again">✕</button>
+    <div class="txt"><strong>${first ? "Welcome back, "+esc(first)+"!" : "Order again?"}</strong>
+    <p>Your recent orders on this device — one tap refills your basket.</p></div>
+    <button class="x-btn" id="reorderDismiss" type="button" aria-label="Dismiss recent orders">✕</button>
+    ${rows}
+    <button type="button" class="clear-details" id="clearDetailsCard">Clear my details &amp; history</button>
   </div>`;
-  $("#reorderBtn").onclick = () => {
-    for (const i of last.items){
-      const key = i.name + "|" + (i.variant||"");
-      const found = basket.find(b=>b.key===key);
-      if (found) found.qty += i.qty;
-      else basket.push({key, name:i.name, variant:i.variant||"", price:i.price, qty:i.qty, note:i.note||""});
-    }
-    saveBasket(); toast("Basket refilled from your last order"); openBasket();
-  };
+  box.querySelectorAll("[data-reorder]").forEach(b=>b.onclick=()=>refillBasket(hist[+b.dataset.reorder].items));
   $("#reorderDismiss").onclick = () => {
     localStorage.setItem("sg_reorder_dismissed", String(Date.now()));
     box.hidden = true; box.innerHTML = "";
   };
+  $("#clearDetailsCard").onclick = () => { clearSavedDetails(); toast("Saved details cleared from this device"); };
+}
+$("#clearDetailsFooter").onclick = () => { clearSavedDetails(); toast("Saved details cleared from this device"); };
+
+/* ---------- horizontal scrollers: arrows, drag, wheel (desktop) ---------- */
+function initHScroll(el){
+  if (!el || el.dataset.hscroll) return;
+  el.dataset.hscroll = "1";
+  const wrap = document.createElement("div"); wrap.className = "hscroll-wrap";
+  el.parentNode.insertBefore(wrap, el); wrap.appendChild(el);
+  const mk = (cls, label, glyph) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "hscroll-btn " + cls;
+    b.setAttribute("aria-label", label); b.textContent = glyph;
+    wrap.appendChild(b); return b;
+  };
+  const prev = mk("prev", "Scroll left", "‹"), next = mk("next", "Scroll right", "›");
+  const update = () => {
+    const max = el.scrollWidth - el.clientWidth;
+    prev.disabled = el.scrollLeft <= 2;
+    next.disabled = el.scrollLeft >= max - 2 || max <= 2;
+    prev.style.display = next.style.display = max <= 2 ? "none" : "";
+  };
+  prev.onclick = () => el.scrollBy({left: -el.clientWidth * 0.7, behavior:"smooth"});
+  next.onclick = () => el.scrollBy({left:  el.clientWidth * 0.7, behavior:"smooth"});
+  el.addEventListener("scroll", update, {passive:true});
+  window.addEventListener("resize", update);
+  /* mouse drag-to-scroll with click suppression */
+  let down=false, startX=0, startL=0, dragged=false;
+  el.addEventListener("pointerdown", e=>{
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    down=true; dragged=false; startX=e.clientX; startL=el.scrollLeft;
+  });
+  window.addEventListener("pointermove", e=>{
+    if (!down) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 6){ dragged = true; el.classList.add("hscroll-dragging"); }
+    if (dragged) el.scrollLeft = startL - dx;
+  });
+  window.addEventListener("pointerup", ()=>{
+    if (!down) return; down=false;
+    el.classList.remove("hscroll-dragging");
+    if (dragged) setTimeout(()=>{ dragged=false; }, 50);
+  });
+  el.addEventListener("click", e=>{
+    if (dragged){ e.preventDefault(); e.stopPropagation(); dragged=false; }
+  }, true);
+  el.addEventListener("dragstart", e=>e.preventDefault());
+  /* wheel: horizontal when the bar can still move that way */
+  el.addEventListener("wheel", e=>{
+    const max = el.scrollWidth - el.clientWidth;
+    if (max <= 2) return;
+    const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+    if (!d) return;
+    if ((d > 0 && el.scrollLeft < max - 1) || (d < 0 && el.scrollLeft > 1)){
+      e.preventDefault(); el.scrollLeft += d;
+    }
+  }, {passive:false});
+  /* keyboard: focused item scrolls into view clear of the arrows */
+  el.addEventListener("focusin", e=>{
+    const t = e.target; if (!t || t === el) return;
+    const pad = 52, l = t.offsetLeft, r = l + t.offsetWidth;
+    if (l < el.scrollLeft + pad) el.scrollTo({left: Math.max(0, l - pad), behavior:"smooth"});
+    else if (r > el.scrollLeft + el.clientWidth - pad) el.scrollTo({left: r - el.clientWidth + pad, behavior:"smooth"});
+  });
+  requestAnimationFrame(update); setTimeout(update, 600);
 }
 
 /* ---------- intro ---------- */
@@ -1017,6 +1183,9 @@ function renderReorder(){
 renderMenu();
 renderBasket();
 renderReorder();
+prefillCheckout();
+initHScroll($("#catPills"));
+initHScroll($("#bestsellers"));
 </script>
 </body>
 </html>
