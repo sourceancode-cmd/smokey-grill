@@ -153,9 +153,9 @@ section{padding:52px 0}
 .overlay.open{display:block}
 .drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,94vw);background:var(--bg2);z-index:160;transform:translateX(105%);transition:transform .3s;display:flex;flex-direction:column;border-left:1px solid var(--line)}
 .drawer.open{transform:none}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px;border-bottom:1px solid var(--line)}
-.drawer-body{overflow-y:auto;padding:16px 18px;flex:1}
-.drawer-foot{padding:16px 18px;border-top:1px solid var(--line)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px;border-bottom:1px solid var(--line);flex:none}
+.drawer-body{overflow-y:auto;padding:16px 18px 28px;flex:1 1 auto;min-height:0;scroll-padding-bottom:28px}
+.drawer-foot{padding:16px 18px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);flex:none;background:var(--bg2)}
 .x-btn{background:none;border:1px solid var(--line);color:var(--cream);border-radius:50%;width:38px;height:38px;font-size:1.1rem;cursor:pointer;flex:none}
 .b-line{display:flex;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
 .b-line .info{flex:1}
@@ -902,6 +902,23 @@ function renderOffers(){
 }
 renderOffers();
 
+/* ---------- order types (defined before first use: renderTicker below
+   calls orderTypesText() during initial script run) ---------- */
+const ORDER_TYPE_KEY = { "Delivery":"delivery", "Collection":"collection", "Dine-in":"dineIn" };
+function orderTypeEnabled(type){ return SITE_CONFIG.orderTypes[ORDER_TYPE_KEY[type]] !== false; }
+function enabledOrderTypes(){ return Object.keys(ORDER_TYPE_KEY).filter(orderTypeEnabled); }
+function orderTypesText(){
+  const list = enabledOrderTypes().map(t => t.toLowerCase());
+  return list.length > 1 ? list.slice(0,-1).join(", ") + " & " + list[list.length-1] : (list[0] || "delivery");
+}
+function applyOrderTypeSettings(){
+  document.querySelectorAll("[data-order-type]").forEach(b => {
+    b.style.display = orderTypeEnabled(b.dataset.orderType) ? "" : "none";
+  });
+  if (!orderTypeEnabled(orderType)) setOrderType(enabledOrderTypes()[0] || "Delivery");
+  else setOrderType(orderType);
+}
+
 /* ---------- ticker ---------- */
 function renderTicker(){
   const tickerItems = [
@@ -969,20 +986,6 @@ $("#postcodeBtn").onclick = () => {
 };
 
 /* ---------- checkout ---------- */
-const ORDER_TYPE_KEY = { "Delivery":"delivery", "Collection":"collection", "Dine-in":"dineIn" };
-function orderTypeEnabled(type){ return SITE_CONFIG.orderTypes[ORDER_TYPE_KEY[type]] !== false; }
-function enabledOrderTypes(){ return Object.keys(ORDER_TYPE_KEY).filter(orderTypeEnabled); }
-function orderTypesText(){
-  const list = enabledOrderTypes().map(t => t.toLowerCase());
-  return list.length > 1 ? list.slice(0,-1).join(", ") + " & " + list[list.length-1] : (list[0] || "delivery");
-}
-function applyOrderTypeSettings(){
-  document.querySelectorAll("[data-order-type]").forEach(b => {
-    b.style.display = orderTypeEnabled(b.dataset.orderType) ? "" : "none";
-  });
-  if (!orderTypeEnabled(orderType)) setOrderType(enabledOrderTypes()[0] || "Delivery");
-  else setOrderType(orderType);
-}
 function setOrderType(type){
   if (!ORDER_TYPE_KEY[type]) type = "Delivery";
   if (!orderTypeEnabled(type)) type = enabledOrderTypes()[0] || "Delivery";
