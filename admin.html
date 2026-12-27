@@ -37,6 +37,7 @@ button.complete{background:#2e1d10;color:var(--gold);border-color:var(--copper)}
 .badge.accepted{background:#17301d;color:#7ed491}
 .badge.rejected{background:#3a1714;color:#ff9d99}
 .badge.completed{background:#2e1d10;color:var(--gold)}
+.badge.dinein{background:#123a3a;color:#5eead4;border:1px solid #2dd4bf}
 .when{color:var(--muted);margin-left:auto;font-size:.92rem}
 .items{margin:10px 0;padding-left:20px}
 .items li{margin:3px 0}
@@ -136,6 +137,7 @@ select,textarea{width:100%;background:#171310;border:1px solid var(--line);color
       <button class="tab on" data-tab="active" type="button">Active</button>
       <button class="tab" data-tab="new" type="button">New</button>
       <button class="tab" data-tab="all" type="button">All</button>
+      <button class="tab" data-tab="dinein" type="button">Dine-in</button>
       <button class="tab" data-tab="bookings" type="button">Table bookings</button>
       <button class="tab" data-tab="menu" type="button">Menu</button>
       <button class="tab" data-tab="settings" type="button">Offers &amp; Settings</button>
@@ -169,6 +171,14 @@ select,textarea{width:100%;background:#171310;border:1px solid var(--line);color
           <div class="field"><label for="setDiscPercent">Percent off (%)</label><input id="setDiscPercent" type="number" min="0" max="100" step="1"></div>
         </div>
         <div class="field"><label for="setDiscLabel">Message shown when applied</label><input id="setDiscLabel" placeholder="e.g. 25% off your first online order"></div>
+      </div>
+
+      <div class="set-card">
+        <h2>Order types</h2>
+        <p class="hint">Choose how customers can order on the website. Switch one off to hide it at checkout (at least one must stay on).</p>
+        <label class="check"><input type="checkbox" id="setTypeDelivery"> Delivery</label>
+        <label class="check"><input type="checkbox" id="setTypeCollection"> Collection</label>
+        <label class="check"><input type="checkbox" id="setTypeDineIn"> Dine-in (order food to eat in — no delivery fee, no minimum)</label>
       </div>
 
       <div class="set-card">
@@ -333,12 +343,17 @@ function orderCard(o){
     <div class="order-head">
       <span class="ref">${esc(o.reference || o.id.slice(0,6))}</span>
       <span class="badge ${esc(o.status||"new")}">${esc(o.status||"new")}</span>
-      <span class="badge" style="background:#33261a;color:var(--gold)">${esc(o.orderType||"")}</span>
+      ${o.type==="dine-in" || o.orderType==="Dine-in"
+        ? `<span class="badge dinein">DINE-IN · ${esc(o.guests||"?")} guest${o.guests===1?"":"s"} · ${esc(o.dineDate||"")} ${esc(o.dineTime||"")}</span>`
+        : `<span class="badge" style="background:#33261a;color:var(--gold)">${esc(o.orderType||"")}</span>`}
       <span class="when">${whenText(o)} · ${esc(o.time||"")}</span>
     </div>
     <p class="meta"><strong style="color:var(--cream)">${esc(c.name||"")}</strong> ·
       <a href="tel:${esc((c.phone||"").replace(/\s/g,""))}">${esc(c.phone||"")}</a>${c.email?` · ${esc(c.email)}`:""}</p>
-    ${o.orderType==="Delivery" ? `<p class="meta">Deliver to: <strong style="color:var(--cream)">${esc(o.address||"")}, ${esc(o.postcode||"")}</strong></p>` : `<p class="meta">Collection from shop</p>`}
+    ${o.orderType==="Delivery" ? `<p class="meta">Deliver to: <strong style="color:var(--cream)">${esc(o.address||"")}, ${esc(o.postcode||"")}</strong></p>`
+      : (o.type==="dine-in" || o.orderType==="Dine-in")
+      ? `<p class="meta">Dine-in table for <strong style="color:var(--cream)">${esc(o.guests||"?")} guest${o.guests===1?"":"s"} on ${esc(o.dineDate||"")} at ${esc(o.dineTime||"")}</strong>${o.tablePreference?` · ${esc(o.tablePreference)}`:""} · pay at restaurant</p>`
+      : `<p class="meta">Collection from shop</p>`}
     <ul class="items">${items}</ul>
     ${o.allergyNotes ? `<div class="allergy">ALLERGY / NOTES: ${esc(o.allergyNotes)}</div>` : ""}
     <p class="meta">Subtotal ${money(o.subtotal)}${o.discount?` · Discount −${money(o.discount)} (${esc(o.discountCode||"")})`:""}${o.deliveryFee?` · Delivery ${money(o.deliveryFee)}`:""} · ${esc(o.payment||"")}</p>
@@ -383,6 +398,7 @@ function render(){
   let list = orders;
   if (tab === "active") list = orders.filter(o=>["new","accepted"].includes(o.status));
   if (tab === "new") list = orders.filter(o=>o.status==="new");
+  if (tab === "dinein") list = orders.filter(o=>o.type==="dine-in" || o.orderType==="Dine-in");
   box.innerHTML = list.length ? list.map(orderCard).join("") : `<p class="empty">No orders here yet. New website orders will appear automatically with a sound alert.</p>`;
 }
 
@@ -578,6 +594,9 @@ function fillSettingsForm(){
   $("#setDiscCode").value = c.discount.code || "";
   $("#setDiscPercent").value = c.discount.percent ?? "";
   $("#setDiscLabel").value = c.discount.label || "";
+  $("#setTypeDelivery").checked = c.orderTypes.delivery !== false;
+  $("#setTypeCollection").checked = c.orderTypes.collection !== false;
+  $("#setTypeDineIn").checked = c.orderTypes.dineIn !== false;
   $("#setPhone").value = c.phoneDisplay || "";
   $("#setEmail").value = c.email || "";
   $("#setMinOrder").value = c.minDeliveryOrder ?? "";
@@ -669,8 +688,16 @@ $("#saveSettingsBtn").onclick = async () => {
       if (close <= open) throw new Error(DAY_LABELS[d] + ": closing time must be after opening time.");
       return [open, close];
     });
+    const orderTypes = {
+      delivery: $("#setTypeDelivery").checked,
+      collection: $("#setTypeCollection").checked,
+      dineIn: $("#setTypeDineIn").checked
+    };
+    if (!orderTypes.delivery && !orderTypes.collection && !orderTypes.dineIn)
+      throw new Error("At least one order type (delivery, collection or dine-in) must stay on.");
     const payload = {
       offers,
+      orderTypes,
       discount: { enabled: discEnabled, code: discCode, percent: discPercent,
                   label: $("#setDiscLabel").value.trim() || (discPercent + "% off your first online order") },
       phoneDisplay: phone,
