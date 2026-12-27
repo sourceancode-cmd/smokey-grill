@@ -14,11 +14,12 @@ scrolling ticker, postcode delivery check. Footer credit: Developed by SourceAnC
 | `firebase-config.js` | Firebase project config (unchanged) |
 | `logo.png` | New circular badge logo |
 | `favicon.png` | Browser tab icon |
+| `images/` | Category food photos (3 per category, rotated across items) |
 
 ## Deploy (GitHub + Cloudflare)
 
 1. In the GitHub repo, replace `index.html`, `admin.html`, `firebase-config.js`
-   with these files and add `logo.png` + `favicon.png`.
+   with these files and add `logo.png`, `favicon.png` and the whole `images/` folder.
    **Files must be at the repo root — not inside a folder.**
 2. Commit/push. Cloudflare Pages/Workers will redeploy automatically.
 3. Open the site and test: add a curry (choose Chicken/Lamb…), checkout a
@@ -98,8 +99,10 @@ Regular/Large (everything else).
   if the client doesn't want it.
 - Curry variant prices interpolated between the menu's low–high range
   (Vegetable/Chicken = low, King Prawn = high).
-- Only 27 dishes have real photos; the rest use a category photo. Ask the
-  client for real dish photos to replace them.
+- Only 27 dishes have the restaurant's real photos; the other 179 rotate
+  through 3 correct category photos each from `images/` (e.g. ice cream
+  shows sundaes, naan shows naan). Ask the client for real dish photos to
+  replace them over time — just swap the file or the `img` value in `MENU`.
 - No halal / food-hygiene claims are shown (not confirmed). Add once known.
 
 ## Handover later
@@ -108,3 +111,6 @@ Domains (smokeygrill.online / smokeygrill.uk) belong to the client.
 Development is on SourceAnCode GitHub + Firebase. To hand over: transfer the
 GitHub repo (or send this ZIP), add the client as Firebase project owner,
 point the domain DNS at Cloudflare, and change the admin password.
+
+## Homepage layout
+Hero → offers → category tiles → bestsellers (10) → full menu as category accordions (first open; search/filters auto-expand matches with a match count; Expand/Collapse all) → why order direct → reviews → about/hours/booking → contact/map/FAQ. Mobile has a sticky Call | Basket (count + total) bar that hides while the basket/checkout is open. After a successful order the basket is saved in the customer's browser and an "Order again" card refills it in one tap on their next visit (dismissible).
