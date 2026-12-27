@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smokey Grill — Stalham | Indian Curries, Tandoori, Pizza & More</title>
+<meta name="description" content="Smokey Grill Stalham — authentic Indian curries, tandoori grills, burgers, kebabs & pizzas. Open 7 days. Call 01692 780 789.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--p:#e85d04;--pd:#c44d00;--dk:#121212;--gd:#ffb703;--cr:#fdf6ec;--tx:#2b2b2b;--mt:#6b6b6b}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--cr);color:var(--tx);line-height:1.6}
+a{text-decoration:none;color:inherit}
+.topbar{background:var(--dk);color:#eee;font-size:.8rem;padding:8px 16px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+.topbar a{color:var(--gd);font-weight:600}
+nav{background:#fff;padding:14px 40px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.07);flex-wrap:wrap;gap:10px}
+.logo{font-size:1.6rem;font-weight:900}
+.logo span{color:var(--p)}
+.nav-links{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.nav-links a{font-weight:600;font-size:.95rem}
+.nav-links a:hover{color:var(--p)}
+.btn-order{background:var(--p);color:#fff!important;padding:9px 22px;border-radius:30px;font-weight:700;box-shadow:0 4px 14px rgba(232,93,4,.3)}
+.hero{background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.75)),url('https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=1600&q=80') center/cover;min-height:68vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;padding:40px 20px}
+.hero-badge{background:rgba(255,183,3,.18);border:1px solid var(--gd);color:var(--gd);padding:5px 16px;border-radius:30px;font-size:.78rem;font-weight:700;letter-spacing:1px;margin-bottom:18px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:900;line-height:1.1;margin-bottom:14px}
+.hero h1 span{color:var(--gd)}
+.hero p{font-size:clamp(1rem,2vw,1.15rem);max-width:600px;margin:0 auto 26px;opacity:.95}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn-p{background:var(--p);color:#fff;padding:13px 30px;border-radius:40px;font-weight:700;box-shadow:0 8px 22px rgba(232,93,4,.4);display:inline-block}
+.btn-o{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7);padding:11px 28px;border-radius:40px;font-weight:700;display:inline-block}
+section{padding:60px 20px}
+.container{max-width:1140px;margin:0 auto}
+.eyebrow{text-align:center;color:var(--p);font-weight:700;letter-spacing:2px;font-size:.78rem;text-transform:uppercase;margin-bottom:8px}
+.stitle{text-align:center;font-size:clamp(1.6rem,4vw,2.2rem);font-weight:900;margin-bottom:10px}
+.ssub{text-align:center;color:var(--mt);max-width:640px;margin:0 auto 36px}
+.cats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.cat{padding:8px 20px;border-radius:30px;border:2px solid #ddd;background:#fff;font-weight:700;cursor:pointer;font-size:.88rem;transition:.2s}
+.cat:hover{border-color:var(--p);color:var(--p)}
+.cat.active{background:var(--p);color:#fff;border-color:var(--p)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.mcard{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.06);transition:.25s;display:flex;flex-direction:column}
+.mcard:hover{transform:translateY(-5px);box-shadow:0 12px 30px rgba(0,0,0,.12)}
+.mcard-img{aspect-ratio:16/10;overflow:hidden;background:#eee}
+.mcard-img img{width:100%;height:100%;object-fit:cover;transition:.4s}
+.mcard:hover .mcard-img img{transform:scale(1.06)}
+.mcard-body{padding:18px;flex:1;display:flex;flex-direction:column}
+.mcard-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px}
+.mcard h3{font-size:1.05rem;font-weight:800}
+.mcard .price{color:var(--p);font-weight:900;font-size:1.1rem;white-space:nowrap}
+.mcard p{color:var(--mt);font-size:.88rem;margin-bottom:12px;flex:1}
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.3px}
+.t-vegan{background:#e6f7ee;color:#1e7e34}
+.t-veg{background:#eef7e6;color:#4a7c1f}
+.t-spicy{background:#fde8e8;color:#b71c1c}
+.t-dairy{background:#fff3e0;color:#b26a00}
+.t-gluten{background:#fde8e8;color:#b71c1c}
+.t-nut{background:#f3e5f5;color:#6a1b9a}
+.t-egg{background:#fffde7;color:#8a6d00}
+.t-mustard{background:#e8f0fe;color:#1a56db}
+.t-coconut{background:#e0f7fa;color:#00838f}
+.oos{opacity:.5;pointer-events:none}
+.oos .mcard-body::after{content:'Out of stock';color:#b71c1c;font-weight:700;font-size:.85rem;margin-top:8px}
+.offer-card{background:linear-gradient(135deg,var(--p),var(--pd));color:#fff;border-radius:16px;padding:28px;text-align:center;margin-bottom:14px}
+.offer-card h3{font-size:1.4rem;color:var(--gd);margin-bottom:6px}
+.loading{text-align:center;padding:40px;color:var(--mt)}
+.empty{text-align:center;padding:40px;color:var(--mt)}
+.contact{background:var(--dk);color:#fff}
+.contact .stitle{color:#fff}
+.contact .ssub{color:#aaa}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.ccard{background:#1e1e1e;border-radius:14px;padding:26px;text-align:center;border-top:3px solid var(--p)}
+.ccard .ic{font-size:1.8rem;margin-bottom:10px}
+.ccard h3{color:var(--gd);font-size:1.05rem;margin-bottom:10px}
+.ccard p{color:#ccc;font-size:.92rem}
+.ccard a{color:var(--gd);font-weight:700}
+footer{background:#0c0c0c;color:#999;text-align:center;padding:26px 20px;font-size:.85rem}
+footer .flogo{font-size:1.4rem;font-weight:900;color:#fff;margin-bottom:8px}
+footer .flogo span{color:var(--p)}
+footer a{color:var(--gd)}
+footer .credit{margin-top:12px;padding-top:12px;border-top:1px solid #222;font-size:.8rem}
+@media(max-width:768px){nav{padding:12px 16px}.logo{font-size:1.35rem}.nav-links{gap:12px;font-size:.85rem}section{padding:48px 16px}.topbar{font-size:.72rem;gap:12px}}
+@media(max-width:520px){.nav-links a:not(.btn-order){display:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>🕒 Open 7 Days · 12pm–11pm</span>
+  <span>📍 109 High St, Stalham NR12 9BB</span>
+  <span>📞 <a href="tel:01692780789">01692 780 789</a></span>
+</div>
+
+<nav>
+  <div class="logo">Smokey<span>Grill</span></div>
+  <div class="nav-links">
+    <a href="#menu">Menu</a>
+    <a href="#offers">Offers</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:01692780789" class="btn-order">Order Now</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-badge">✦ TAKEAWAY · DELIVERY · STALHAM ✦</div>
+  <h1>Smokey <span>Grill</span></h1>
+  <p>Indian curries, tandoori grills, burgers, kebabs and pizzas — every craving satisfied, every bite unforgettable.</p>
+  <div class="hero-btns">
+    <a href="tel:01692780789" class="btn-p">📞 Order Now</a>
+    <a href="#menu" class="btn-o">View Menu</a>
+  </div>
+</header>
+
+<section id="menu">
+  <div class="container">
+    <div class="eyebrow">✦ What We Serve ✦</div>
+    <h2 class="stitle">Our Menu</h2>
+    <p class="ssub">Indian curries, tandoori grills, burgers, kebabs and pizzas — every craving satisfied.</p>
+    <div class="cats" id="cats"></div>
+    <div id="menuArea"><div class="loading">Loading menu…</div></div>
+  </div>
+</section>
+
+<section id="offers" style="background:#fff">
+  <div class="container">
+    <div class="eyebrow">✦ Latest Updates ✦</div>
+    <h2 class="stitle">Notice & Offers</h2>
+    <p class="ssub">Stay updated with our latest notices, seasonal specials and limited-time deals.</p>
+    <div id="offersArea"><div class="loading">Loading…</div></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="eyebrow">✦ Visit Us or Order Today ✦</div>
+    <h2 class="stitle">We're Open Every Day</h2>
+    <p class="ssub">Pop in for a takeaway or get your favourite delivered to your door — 7 days a week.</p>
+    <div class="cgrid">
+      <div class="ccard"><div class="ic">📞</div><h3>Call Us</h3><p><a href="tel:01692780789">01692 780 789</a></p></div>
+      <div class="ccard"><div class="ic">📍</div><h3>Find Us</h3><p>109 High St, Stalham,<br>Norwich NR12 9BB</p></div>
+      <div class="ccard"><div class="ic">🛵</div><h3>Delivery</h3><p>Available · Min £20<br>Outside Stalham</p></div>
+      <div class="ccard"><div class="ic">🕒</div><h3>Hours</h3><p>Mon–Sun: 1pm–11pm<br>Fri: 3pm–11pm</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="flogo">Smokey<span>Grill</span></div>
+  <p>109 High St, Stalham, Norwich NR12 9BB · 📞 <a href="tel:01692780789">01692 780 789</a></p>
+  <p style="margin-top:8px">© 2025 Smokey Grill Stalham. All rights reserved.</p>
+  <div class="credit">Developed by <a href="https://sourceancode.com" target="_blank" rel="noopener"><strong>Sourcean Code</strong></a></div>
+</footer>
+
+<script type="module">
+import { db } from './firebase-config.js';
+import { collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const CATEGORIES = [
+  { id:'all', name:'All' },
+  { id:'starters', name:'🥗 Starters' },
+  { id:'curries', name:'🍛 Curries' },
+  { id:'tandoori', name:'🍢 Tandoori' },
+  { id:'kebabs', name:'🥙 Kebabs' },
+  { id:'burgers', name:'🍔 Burgers' },
+  { id:'pizza', name:'🍕 Pizza' },
+  { id:'sides', name:'🍟 Sides' },
+  { id:'drinks', name:'🥤 Drinks' },
+  { id:'desserts', name:'🍰 Desserts' }
+];
+
+const FALLBACK_IMG = {
+  starters:'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80',
+  curries:'https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=600&q=80',
+  tandoori:'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=600&q=80',
+  kebabs:'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=600&q=80',
+  burgers:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80',
+  pizza:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80',
+  sides:'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80',
+  drinks:'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=80',
+  desserts:'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80'
+};
+
+let allItems = [];
+let currentCat = 'all';
+
+const catsEl = document.getElementById('cats');
+catsEl.innerHTML = CATEGORIES.map(c =>
+  `<button class="cat${c.id==='all'?' active':''}" data-cat="${c.id}">${c.name}</button>`
+).join('');
+
+catsEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('.cat');
+  if (!btn) return;
+  currentCat = btn.dataset.cat;
+  document.querySelectorAll('.cat').forEach(b => b.classList.toggle('active', b === btn));
+  renderMenu();
+});
+
+function esc(s){ return String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+function renderMenu(){
+  const area = document.getElementById('menuArea');
+  let items = allItems;
+  if (currentCat !== 'all') items = items.filter(i => i.category === currentCat);
+  if (!items.length) {
+    area.innerHTML = `<div class="empty">No items in this category yet.</div>`;
+    return;
+  }
+  area.innerHTML = `<div class="menu-grid">${items.map(i => {
+    const img = i.image || FALLBACK_IMG[i.category] || FALLBACK_IMG.curries;
+    const allergens = (i.allergens || []).map(a =>
+      `<span class="tag t-${a.toLowerCase()}">${esc(a)}</span>`).join('');
+    const tags = (i.tags || []).map(t =>
+      `<span class="tag t-${t.toLowerCase()}">${esc(t)}</span>`).join('');
+    return `<div class="mcard${i.available===false?' oos':''}">
+      <div class="mcard-img"><img src="${esc(img)}" alt="${esc(i.name)}" loading="lazy" onerror="this.src='${FALLBACK_IMG.curries}'"></div>
+      <div class="mcard-body">
+        <div class="mcard-head"><h3>${esc(i.name)}</h3><span class="price">£${Number(i.price||0).toFixed(2)}</span></div>
+        <p>${esc(i.description||'')}</p>
+        <div class="tags">${tags}${allergens}</div>
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+// Load menu items
+onSnapshot(collection(db, 'menuItems'),
+  (snap) => {
+    allItems = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+    allItems.sort((a,b) => (a.category||'').localeCompare(b.category||'') || (a.name||'').localeCompare(b.name||''));
+    renderMenu();
+  },
+  (err) => {
+    console.error(err);
+    document.getElementById('menuArea').innerHTML = `<div class="empty">Could not load menu. Please check Firestore rules.</div>`;
+  }
+);
+
+// Load offers
+onSnapshot(collection(db, 'offers'),
+  (snap) => {
+    const offers = snap.docs.map(d => ({id:d.id, ...d.data()})).filter(o => o.active !== false);
+    const area = document.getElementById('offersArea');
+    if (!offers.length) {
+      area.innerHTML = `<div class="empty">No active offers right now.</div>`;
+      return;
+    }
+    area.innerHTML = offers.map(o => `
+      <div class="offer-card">
+        <h3>🎉 ${esc(o.title)}</h3>
+        <p>${esc(o.description||'')}</p>
+      </div>
+    `).join('');
+  },
+  (err) => {
+    console.error(err);
+    document.getElementById('offersArea').innerHTML = `<div class="empty">Could not load offers.</div>`;
+  }
+);
+</script>
+</body>
+</html>
