@@ -268,9 +268,9 @@ body:has(.drawer.open) .mobile-bar,body:has(.modal.open) .mobile-bar{display:non
       <a href="#menu">Menu</a><a href="#offers">Offers</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
     <div class="head-actions">
-      <a class="icon-btn" href="tel:+441692780789" aria-label="Call Smokey Grill on 01692 780 789">
+      <a class="icon-btn" data-phone-link href="tel:+441692780789" aria-label="Call Smokey Grill on 01692 780 789">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.1-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.9z"/></svg>
-        <span class="call-label">01692 780 789</span>
+        <span class="call-label" data-phone-text>01692 780 789</span>
       </a>
       <button class="icon-btn" id="openBasket" type="button" aria-label="Open basket">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
@@ -289,12 +289,12 @@ body:has(.drawer.open) .mobile-bar,body:has(.modal.open) .mobile-bar{display:non
     <p class="lead">Rich Indian curries, clay-oven tandoori, sizzling kebabs, loaded burgers and stone-baked pizzas — over 200 dishes, cooked fresh to order.</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="#menu">Order Online</a>
-      <a class="btn btn-ghost" href="tel:+441692780789">Call 01692 780 789</a>
+      <a class="btn btn-ghost" data-phone-link href="tel:+441692780789">Call <span data-phone-text>01692 780 789</span></a>
     </div>
     <div class="pills">
       <span class="pill" id="openBadge"><span class="dot"></span><span id="openText">Checking opening hours…</span></span>
       <span class="pill">★ 4.4/5 on Google (97 reviews)</span>
-      <span class="pill">Min. delivery order £20</span>
+      <span class="pill">Min. delivery order £<span data-min-order>20</span></span>
       <span class="pill">Open on bank holidays</span>
     </div>
     <div class="postcode-box">
@@ -344,7 +344,7 @@ body:has(.drawer.open) .mobile-bar,body:has(.modal.open) .mobile-bar{display:non
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-top:8px"><span id="matchCount" role="status"></span><span style="flex:1"></span><button class="chip" id="expandAll" type="button">Expand all</button><button class="chip" id="collapseAll" type="button">Collapse all</button></div>
   </div>
   <div id="menuList"></div>
-  <p style="color:var(--muted);margin-top:26px;font-size:.92rem"><strong style="color:var(--gold)">Allergy advice:</strong> dishes may contain or come into contact with allergens. Allergen tags are shown where listed — if you have an allergy or intolerance, please call us on <a href="tel:+441692780789">01692 780 789</a> before ordering and tell us in the allergy notes at checkout.</p>
+  <p style="color:var(--muted);margin-top:26px;font-size:.92rem"><strong style="color:var(--gold)">Allergy advice:</strong> dishes may contain or come into contact with allergens. Allergen tags are shown where listed — if you have an allergy or intolerance, please call us on <a data-phone-link href="tel:+441692780789"><span data-phone-text>01692 780 789</span></a> before ordering and tell us in the allergy notes at checkout.</p>
 </div></section>
 
 
@@ -353,7 +353,7 @@ body:has(.drawer.open) .mobile-bar,body:has(.modal.open) .mobile-bar{display:non
   <div class="sec-head"><p class="eyebrow">Why order direct</p><h2>Same kitchen. Better price.</h2></div>
   <div class="grid why-grid">
     <div class="why-card"><p class="big">Cheaper</p><h3>Than Just Eat</h3><p>Our direct menu prices are lower than the delivery apps — for example Onion Bhaji is £4.50 here. No app mark-ups, no middleman.</p></div>
-    <div class="why-card"><p class="big">25% off</p><h3>First online order</h3><p>Use code <strong style="color:var(--gold)">DIRECT25</strong> at checkout and save 25% on your first order with us.</p></div>
+    <div class="why-card" id="whyDiscount"><p class="big" id="whyDiscountBig">25% off</p><h3>First online order</h3><p id="whyDiscountText">Use code <strong style="color:var(--gold)">DIRECT25</strong> at checkout and save 25% on your first order with us.</p></div>
     <div class="why-card"><p class="big">7 days</p><h3>Open bank holidays</h3><p>We are open every day of the week, including bank holidays, for delivery and collection across Stalham.</p></div>
     <div class="why-card"><p class="big">200+</p><h3>Dishes, one kitchen</h3><p>Curries, tandoori, kebabs, burgers, pizzas, wraps and more — something for everyone, including vegetarian and vegan choices.</p></div>
   </div>
@@ -377,7 +377,7 @@ body:has(.drawer.open) .mobile-bar,body:has(.modal.open) .mobile-bar{display:non
     <div class="card"><h3>Opening hours</h3><table class="hours-table" id="hoursTable"></table>
       <p style="color:var(--muted);margin-top:10px">Open 7 days a week, including bank holidays.</p></div>
     <div class="card"><h3>Delivery &amp; collection</h3>
-      <p style="color:var(--muted)">Delivery available in Stalham and surrounding areas (minimum order £20). Collection from the shop is always welcome — order online and we'll have it hot and ready.</p>
+      <p style="color:var(--muted)">Delivery available in Stalham and surrounding areas (minimum order £<span data-min-order>20</span>). Collection from the shop is always welcome — order online and we'll have it hot and ready.</p>
       <p style="margin-top:12px"><a class="btn btn-primary" href="#menu">Start an order</a></p></div>
     <div class="card"><h3>Book a table</h3>
       <form id="bookingForm">
@@ -402,19 +402,19 @@ body:has(.drawer.open) .mobile-bar,body:has(.modal.open) .mobile-bar{display:non
   <div class="grid info-grid">
     <div class="card"><h3>Smokey Grill Stalham</h3>
       <p>109 High St, Stalham,<br>Norwich NR12 9BB</p>
-      <p style="margin-top:14px">Phone: <a href="tel:+441692780789">01692 780 789</a><br>
-      Email: <a href="mailto:info@smokeygrill.uk">info@smokeygrill.uk</a></p>
+      <p style="margin-top:14px">Phone: <a data-phone-link href="tel:+441692780789"><span data-phone-text>01692 780 789</span></a><br>
+      Email: <a data-email-link href="mailto:info@smokeygrill.uk"><span data-email-text>info@smokeygrill.uk</span></a></p>
       <p style="margin-top:14px"><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Smokey+Grill+109+High+St+Stalham+NR12+9BB">Get directions</a></p>
     </div>
     <div><iframe class="map" title="Map showing Smokey Grill, 109 High St, Stalham" loading="lazy" src="https://www.google.com/maps?q=Smokey+Grill+Stalham+109+High+St,+Stalham,+Norwich+NR12+9BB&amp;output=embed"></iframe></div>
   </div>
   <div style="max-width:760px;margin:44px auto 0">
     <h2 style="text-align:center;margin-bottom:20px">Frequently asked questions</h2>
-    <details><summary>What is the minimum order for delivery?</summary><p>£20 for delivery. There is no minimum for collection.</p></details>
+    <details><summary>What is the minimum order for delivery?</summary><p>£<span data-min-order>20</span> for delivery. There is no minimum for collection.</p></details>
     <details><summary>Are you open on bank holidays?</summary><p>Yes — we are open 7 days a week, including bank holidays.</p></details>
     <details><summary>How do I pay?</summary><p>Cash or card on delivery or collection. Online card payment is coming soon.</p></details>
-    <details><summary>I have a food allergy. What should I do?</summary><p>Please call us on 01692 780 789 before ordering so we can advise, and add your allergy in the notes at checkout.</p></details>
-    <details><summary>Is it cheaper to order here than on Just Eat?</summary><p>Yes — our direct prices are lower, and there is 25% off your first online order with code DIRECT25.</p></details>
+    <details><summary>I have a food allergy. What should I do?</summary><p>Please call us on <span data-phone-text>01692 780 789</span> before ordering so we can advise, and add your allergy in the notes at checkout.</p></details>
+    <details><summary>Is it cheaper to order here than on Just Eat?</summary><p id="faqDiscount">Yes — our direct prices are lower, and there is 25% off your first online order with code DIRECT25.</p></details>
   </div>
 </div></section>
 </main>
@@ -423,7 +423,7 @@ body:has(.drawer.open) .mobile-bar,body:has(.modal.open) .mobile-bar{display:non
   <div class="wrap">
     <img src="logo.png" alt="Smokey Grill Stalham logo">
     <p><strong style="color:var(--cream)">Smokey Grill Stalham</strong> · 109 High St, Stalham, Norwich NR12 9BB</p>
-    <p><a href="tel:+441692780789">01692 780 789</a> · <a href="mailto:info@smokeygrill.uk">info@smokeygrill.uk</a></p>
+    <p><a data-phone-link href="tel:+441692780789"><span data-phone-text>01692 780 789</span></a> · <a data-email-link href="mailto:info@smokeygrill.uk"><span data-email-text>info@smokeygrill.uk</span></a></p>
     <p style="margin-top:16px;font-size:.9rem">© <span id="year"></span> Smokey Grill Stalham. All prices include VAT where applicable.</p>
     <p style="font-size:.9rem">Developed by <strong style="color:var(--gold)">SourceAnCode</strong></p>
     <p><button type="button" class="clear-details" id="clearDetailsFooter">Clear my saved details &amp; order history on this device</button></p>
@@ -431,7 +431,7 @@ body:has(.drawer.open) .mobile-bar,body:has(.modal.open) .mobile-bar{display:non
 </footer>
 
 <div class="mobile-bar">
-  <a class="btn btn-ghost" href="tel:+441692780789">Call to order</a>
+  <a class="btn btn-ghost" data-phone-link href="tel:+441692780789">Call to order</a>
   <button class="btn btn-primary" id="openBasketMobile" type="button">Basket (<span id="basketCountMobile">0</span>) · <span id="basketTotalMobile">£0.00</span></button>
 </div>
 
@@ -452,7 +452,7 @@ body:has(.drawer.open) .mobile-bar,body:has(.modal.open) .mobile-bar{display:non
   </div>
   <div class="drawer-foot">
     <button class="btn btn-primary" id="checkoutBtn" type="button" style="width:100%;justify-content:center">Checkout</button>
-    <p style="text-align:center;color:var(--muted);margin-top:10px;font-size:.9rem">or call <a href="tel:+441692780789">01692 780 789</a></p>
+    <p style="text-align:center;color:var(--muted);margin-top:10px;font-size:.9rem">or call <a data-phone-link href="tel:+441692780789"><span data-phone-text>01692 780 789</span></a></p>
   </div>
 </aside>
 
@@ -517,43 +517,19 @@ body:has(.drawer.open) .mobile-bar,body:has(.modal.open) .mobile-bar{display:non
 <script type="module">
 import firebaseConfig from './firebase-config.js';
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, collection, addDoc, getDocs, getDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { SITE_CONFIG as DEFAULT_CONFIG, MENU as BASE_MENU, mergeSettings } from './menu-data.js';
 
-/* ============================================================
-   SITE CONFIG — edit everything here. One place, easy changes.
-   ============================================================ */
-const SITE_CONFIG = {
-  phoneDisplay: "01692 780 789",
-  phoneLink: "+441692780789",
-  email: "info@smokeygrill.uk",          // shown on site
-  orderEmail: "info@smokeygrill.uk",     // where order email copies go
-  address: "109 High St, Stalham, Norwich NR12 9BB",
-  minDeliveryOrder: 20,                  // £ minimum for delivery
-  // Opening hours 24h "HH:MM" — index 0 = Sunday
-  hours: [
-    ["13:00","23:00"], // Sun
-    ["13:00","23:00"], // Mon
-    ["13:00","23:00"], // Tue
-    ["13:00","23:00"], // Wed
-    ["13:00","23:00"], // Thu
-    ["15:00","23:00"], // Fri
-    ["13:00","23:00"]  // Sat
-  ],
-  // Delivery fees by postcode area (outward code). Add more areas here.
-  // Anything not listed: customer is asked to call.
-  deliveryFees: { "NR12": 2.50 },
-  freeDeliveryOver: 0,                   // set e.g. 40 for free delivery over £40 (0 = off)
-  discount: { enabled: true, code: "DIRECT25", percent: 25, label: "25% off your first online order" },
-  offers: [
-    { tag:"Every Wednesday", title:"Buy 1 Get 1 Free Pizza", text:"Buy any pizza and get a second pizza free, every Wednesday. Collection and delivery." },
-    { tag:"Pizza deal", title:"2 × 10\" Pizzas — £17.95", text:"Any two 10-inch pizzas from the set menu with three toppings." },
-    { tag:"Pizza deal", title:"2 × 12\" Pizzas — £22.95", text:"Any two 12-inch pizzas from the set menu with three toppings." },
-    { tag:"Online only", title:"25% off first online order", text:"Order direct on this website and use the code at checkout.", code:"DIRECT25" }
-  ]
-};
 
-/* Full menu — 206 items, restaurant's own-site prices. c=category n=name p=price d=description a=allergens img=image */
-const MENU = [{"c":"Meal Deals","n":"10” Pizza Meal","p":"£17.95","d":"2× 10\" Pizzas from Set-Menu","a":"","img":"images/meal-deal-1.jpg"},{"c":"Meal Deals","n":"12” Pizza Meal","p":"£22.95","d":"2× 12\" Pizzas from Set-Menu","a":"","img":"images/meal-deal-2.jpg"},{"c":"Meal Deals","n":"Family Deal 01","p":"£26.95","d":"10\" pizza from set menu + 6 pcs nuggets + 1 chicken fillet burger + 2 pcs fried chicken + 2 chips + 1 bottle drink","a":"","img":"images/meal-deal-3.jpg"},{"c":"Meal Deals","n":"Family Deal 02","p":"£28.95","d":"12\" pizza from set menu + 6 pcs nuggets + 1 chicken fillet burger + 2 pcs fried chicken + 2 Chips + 1 bottle drink","a":"","img":"images/meal-deal-1.jpg"},{"c":"Indian Set Meals","n":"Indian Set Meal for 01","p":"£17.95","d":"Papadum, Mint sauce, Onion bhaji, Chicken or Lamb or veg any curry, Bombay aloo, Plain nan or Pilau Rice, t&c apply.","a":"","img":"images/indian-set-meal-1.jpg"},{"c":"Indian Set Meals","n":"Indian Set Meal for 02","p":"£35.95","d":"2 Papadum, 1 Mint sauce, 1 chicken tikka(st), 1 Onion bhaji, 2 Chicken or Lamb or veg any curry, 1 Bombay aloo Plain nan & Pilau rice, t&c apply.","a":"","img":"images/indian-set-meal-2.jpg"},{"c":"Starters","n":"Plain Papadoms","p":"£0.99","d":"","a":"","img":"images/starters-1.jpg"},{"c":"Starters","n":"Spicy Papadoms","p":"£1.20","d":"","a":"","img":"images/starters-2.jpg"},{"c":"Starters","n":"Onion Bhaji","p":"£4.50","d":"Specially chopped onions coated with gram flour, eggs, fried untill golden.","a":"Vegetarian; Egg","img":"images/starters-3.jpg"},{"c":"Starters","n":"Vegetable Samosa","p":"£4.50","d":"Crispy triangle stuffed with vegetable.","a":"Vegetarian; Egg; Gluten","img":"images/starters-1.jpg"},{"c":"Starters","n":"Mushroom Pakora","p":"£4.50","d":"Mushrooms coated with lightly herbed butter mix and deep fried.","a":"Vegetarian; Gluten","img":"images/starters-2.jpg"},{"c":"Starters","n":"Garlic Mushroom","p":"£4.95","d":"Mushrooms stirred with fresh garlic and hint of spices","a":"Vegan","img":"images/starters-3.jpg"},{"c":"Starters","n":"Paneer Chilli","p":"£5.25","d":"Cubed cottage cheese, stir fried with onion, garlic, red pepper, spring onions and chillies in tomato ketchup and soya sauce.","a":"Dairy","img":"images/starters-1.jpg"},{"c":"Starters","n":"Chicken Tikka","p":"£4.95","d":"Succulent pieces of boneless chicken breast marinated in fresh yogurt & spices, seared in the tandoori oven.","a":"Dairy; Mustard","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-Main-1776847423277-01-300x300.webp"},{"c":"Starters","n":"Tandoori Chicken","p":"£5.50","d":"Tender chicken body bathed in tandoori masala, grilled in the clay oven.","a":"Dairy; Mustard","img":"images/starters-2.jpg"},{"c":"Starters","n":"Chicken Pakora","p":"£5.50","d":"Tender chicken tikka pieces coated with lightly herbed butter mix and deep fried.","a":"Dairy; Mustard","img":"images/starters-3.jpg"},{"c":"Starters","n":"Lamb Tikka","p":"£5.50","d":"Succulent pieces of boneless lamb marinated in fresh yogurt & spices, seared in the tandoori oven.","a":"Dairy; Mustard","img":"images/starters-1.jpg"},{"c":"Starters","n":"Sheek Kebab","p":"£5.50","d":"Finely minced lamb mixed with fresh coriander, garlic, ginger and garam masala, cooked on a skewer in the tandoori oven.","a":"Dairy","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Seek-kebab-1776848364020-01-300x300.webp"},{"c":"Starters","n":"Lamb Samosa","p":"£4.50","d":"Crispy triangle stuffed with minced lamb.","a":"Gluten","img":"images/starters-2.jpg"},{"c":"Starters","n":"Prawn Cocktail","p":"£5.50","d":"Prawns served with lettuce and covered with deliciously tangy cocktail sauce.","a":"Dairy; Mustard","img":"images/starters-3.jpg"},{"c":"Starters","n":"Indian Mix Starter","p":"£7.25","d":"Chicken tikka, lamb tikka, onion bhaji and vegetable samosa","a":"Gluten; Dairy","img":"images/starters-1.jpg"},{"c":"Starters","n":"Chutneys 1 piece","p":"£0.99","d":"Mango chutney, mint sauce (D), onion salad, mixed pickle.","a":"Mustard; Nut","img":"https://smokeygrill.online/wp-content/uploads/2026/03/chutney-Tray-300x300.jpeg"},{"c":"Starters","n":"Mango Chutney","p":"£0.99","d":"","a":"","img":"images/starters-2.jpg"},{"c":"Starters","n":"Mint Sauce","p":"£0.99","d":"","a":"Dairy","img":"images/starters-3.jpg"},{"c":"Starters","n":"Mixed Pickle","p":"£0.99","d":"","a":"","img":"images/starters-1.jpg"},{"c":"Starters","n":"Onion Salad","p":"£0.99","d":"","a":"","img":"images/starters-2.jpg"},{"c":"Tandoori Dishes (Dry)","n":"Chicken Tikka","p":"£9.95","d":"","a":"Dairy; Mustard","img":"images/tandoori-1.jpg"},{"c":"Tandoori Dishes (Dry)","n":"Garlic Chicken Tikka","p":"£9.95","d":"","a":"Dairy; Mustard","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Tikka-Garlic-300x300.jpeg"},{"c":"Tandoori Dishes (Dry)","n":"Lamb Tikka","p":"£10.95","d":"","a":"Dairy; Mustard","img":"images/tandoori-2.jpg"},{"c":"Tandoori Dishes (Dry)","n":"Paneer Tikka","p":"£10.95","d":"","a":"Dairy; Mustard","img":"images/tandoori-3.jpg"},{"c":"Tandoori Dishes (Dry)","n":"Chicken Shashlick","p":"£10.95","d":"","a":"Dairy; Mustard","img":"images/tandoori-1.jpg"},{"c":"Tandoori Dishes (Dry)","n":"Lamb Shashlick","p":"£12.95","d":"","a":"Dairy; Mustard","img":"images/tandoori-2.jpg"},{"c":"Tandoori Dishes (Dry)","n":"Paneer Shashlick","p":"£11.95","d":"","a":"Dairy; Mustard","img":"images/tandoori-3.jpg"},{"c":"Tandoori Dishes (Dry)","n":"King Prawn Shashlick","p":"£16.95","d":"","a":"Dairy; Mustard","img":"images/tandoori-1.jpg"},{"c":"Tandoori Dishes (Dry)","n":"Tandoori Chicken (Half on the bone)","p":"£9.95","d":"","a":"Dairy; Mustard","img":"images/tandoori-2.jpg"},{"c":"Tandoori Dishes (Dry)","n":"Tandoori King Prawn","p":"£15.95","d":"","a":"Dairy; Mustard","img":"images/tandoori-3.jpg"},{"c":"Tandoori Dishes (Dry)","n":"Tandoori Mixgrill","p":"£14.95","d":"Chicken tikka, lamb tikka, sheek kebab, tandoori chicken","a":"Dairy; Mustard","img":"images/tandoori-1.jpg"},{"c":"Classic Indian Dishes","n":"Korma","p":"£8.95 – £14.95","d":"Very mild & sweet curry cooked with coconut and cream","a":"Dairy; Coconut","img":"images/classic-indian-1.jpg"},{"c":"Classic Indian Dishes","n":"Bhuna","p":"£8.95 – £14.95","d":"Medium curry cooked with onion, tomatoes and mix herv","a":"Vegan","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Tand-Chin-Bhuna-300x300.jpeg"},{"c":"Classic Indian Dishes","n":"Malaya","p":"£8.95 – £14.95","d":"Mild and creamy cooked with pineapple","a":"Dairy; Coconut","img":"images/classic-indian-2.jpg"},{"c":"Classic Indian Dishes","n":"Dopiaza","p":"£8.95 – £14.95","d":"Medium curry cooked with mixed spices, coriander, onions and peppers","a":"Vegan","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Dupiaza-300x300.jpeg"},{"c":"Classic Indian Dishes","n":"Madras","p":"£8.95 – £14.95","d":"Fairly hot curry and sour spiced with fresh gravy","a":"Vegan","img":"images/classic-indian-3.jpg"},{"c":"Classic Indian Dishes","n":"Patia","p":"£8.95 – £14.95","d":"Sweet, sour and slightly hot saucy curry","a":"Vegan","img":"images/classic-indian-1.jpg"},{"c":"Classic Indian Dishes","n":"Dhansak","p":"£8.95 – £14.95","d":"(Sweet, sour and hot) Lentil based curry.","a":"Vegan","img":"images/classic-indian-2.jpg"},{"c":"Classic Indian Dishes","n":"Ceylon","p":"£8.95 – £14.95","d":"Fairly hot curry cooked with coconut","a":"Dairy; Coconut","img":"images/classic-indian-3.jpg"},{"c":"Classic Indian Dishes","n":"Vindaloo","p":"£8.95 – £14.95","d":"Very hot curry cooked with lemon juice and potatoes","a":"Vegan","img":"images/classic-indian-1.jpg"},{"c":"All Time Favourites","n":"Masala","p":"£9.95 – £15.95","d":"Mild and creamy sauce using almond and coconut.","a":"Dairy; Coconut","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-Tikka-masala-1776847613972-01-300x300.webp"},{"c":"All Time Favourites","n":"Balti","p":"£9.95 – £15.95","d":"Medium dish cooked with yogurt, mint, raisins, coconut","a":"","img":"images/all-time-favourites-1.jpg"},{"c":"All Time Favourites","n":"Passanda","p":"£9.95 – £15.95","d":"This dish is cooked with yougurd, mint, raisins and coconut in fresh creamy thick sauce","a":"Dairy; Coconut","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chiken-pasanda-1776848317083-01-300x300.webp"},{"c":"All Time Favourites","n":"Butter Curry","p":"£9.95 – £15.95","d":"Lightly spiced and grilled in tandoor and cooked with a mild buttery sauce","a":"Dairy; Coconut","img":"images/all-time-favourites-2.jpg"},{"c":"All Time Favourites","n":"Makhani","p":"£9.95 – £16.95","d":"Mild and creamy sauce cooked with mango pulp.","a":"Dairy; Coconut","img":"images/all-time-favourites-3.jpg"},{"c":"All Time Favourites","n":"Palok","p":"£9.95 – £15.95","d":"Medium spice thick sauce cooked with spinach","a":"Vegetarian; Vegan","img":"images/all-time-favourites-1.jpg"},{"c":"All Time Favourites","n":"Korai","p":"£9.95 – £15.95","d":"Slightly hot cooked with pappers, tomatoes corriander and butter","a":"Vegetarian; Vegan","img":"images/all-time-favourites-2.jpg"},{"c":"Chef's Recommendations","n":"King Naga","p":"£9.95 – £16.95","d":"Fairly hot cooked with indian naga chilli","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Tk-King-Naga-300x300.jpeg"},{"c":"Chef's Recommendations","n":"Balti","p":"£9.95 – £16.95","d":"Medium dish cooked with yogurt, mint, raisins, coconut.","a":"","img":"images/chefs-recommendations-1.jpg"},{"c":"Chef's Recommendations","n":"Garlic Curry","p":"£9.95 – £16.95","d":"Medium Curry cooked with fresh garlic in masalla sauce.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Tikka-Garlic-1777296609179-01-300x300.jpeg"},{"c":"Chef's Recommendations","n":"Garlic Chilli","p":"£9.95 – £16.95","d":"Slightly hot cooked with fresh garlic and green chillli","a":"","img":"images/chefs-recommendations-2.jpg"},{"c":"Chef's Recommendations","n":"Chilli Masala","p":"£9.95 – £16.95","d":"Fairly hot sauce cooked with fresh sliced green chillis, coriander, onion and ginger.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chi-Tk-Chilli-Masala-1777296230687-01-300x300.jpeg"},{"c":"Biriyani Dishes","n":"Chicken Biriyani","p":"£10.95","d":"Medium delicately spices mixed with basmati rice served with mixed vegetable curry","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Biriyani-1776847789118-01-300x300.webp"},{"c":"Biriyani Dishes","n":"Lamb Biriyani","p":"£11.95","d":"Medium delicately spices mixed with basmati rice served with mixed vegetable curry","a":"","img":"images/biriyani-1.jpg"},{"c":"Biriyani Dishes","n":"Chicken Tikka Biriyani","p":"£11.95","d":"Medium delicately spices mixed with basmati rice served with mixed vegetable curry","a":"Dairy; Mustard","img":"images/biriyani-2.jpg"},{"c":"Biriyani Dishes","n":"Lamb Tikka Biriyani","p":"£11.95","d":"Medium delicately spices mixed with basmati rice served with mixed vegetable curry","a":"Dairy; Mustard","img":"images/biriyani-3.jpg"},{"c":"Biriyani Dishes","n":"Prawn Biriyani","p":"£12.95","d":"Medium delicately spices mixed with basmati rice served with mixed vegetable curry","a":"","img":"images/biriyani-1.jpg"},{"c":"Biriyani Dishes","n":"King Prawn Biriyani","p":"£15.95","d":"Medium delicately spices mixed with basmati rice served with mixed vegetable curry","a":"","img":"images/biriyani-2.jpg"},{"c":"Biriyani Dishes","n":"Vegetable Biriyani","p":"£10.95","d":"Medium delicately spices mixed with basmati rice served with mixed vegetable curry","a":"Vegan","img":"images/biriyani-3.jpg"},{"c":"Vegetable Side Dishes","n":"Sag Aloo","p":"£4.95","d":"(Spinach and potatoes)","a":"Vegan","img":"images/vegetable-sides-1.jpg"},{"c":"Vegetable Side Dishes","n":"Bombay Aloo","p":"£4.95","d":"(Spiced potatoes)","a":"Vegan","img":"images/vegetable-sides-2.jpg"},{"c":"Vegetable Side Dishes","n":"Sag Bhaji","p":"£4.95","d":"(Spinach)","a":"Vegan","img":"images/vegetable-sides-3.jpg"},{"c":"Vegetable Side Dishes","n":"Tarka Daal","p":"£4.95","d":"(Lentils)","a":"Vegan","img":"images/vegetable-sides-1.jpg"},{"c":"Vegetable Side Dishes","n":"Onion Bhaji","p":"£4.95","d":"","a":"Vegetarian; Egg","img":"images/vegetable-sides-2.jpg"},{"c":"Vegetable Side Dishes","n":"Sag Paneer","p":"£5.75","d":"(Spinach and cheese)","a":"Vegetarian; Dairy","img":"images/vegetable-sides-3.jpg"},{"c":"Vegetable Side Dishes","n":"Motor Paneer","p":"£5.75","d":"(Green Peas and cheese)","a":"Vegetarian; Dairy","img":"images/vegetable-sides-1.jpg"},{"c":"Vegetable Side Dishes","n":"Vegetable Bhaji","p":"£4.95","d":"(Dry vegetables)","a":"Vegan","img":"images/vegetable-sides-2.jpg"},{"c":"Vegetable Side Dishes","n":"Mushroom Bhaji","p":"£4.95","d":"","a":"Vegan","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mushroom-Bhaji-1776848065382-01-300x300.webp"},{"c":"Rice","n":"Boiled Rice","p":"£3.25","d":"(Boiled basmati rice)","a":"","img":"images/rice-1.jpg"},{"c":"Rice","n":"Pilau Rice","p":"£3.50","d":"(Coloured basmati)","a":"Vegetarian","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Pilau-Rice-1776847485039-01-300x300.webp"},{"c":"Rice","n":"Mushroom Rice","p":"£3.95","d":"","a":"Vegetarian","img":"images/rice-2.jpg"},{"c":"Rice","n":"Special Fried Rice","p":"£3.95","d":"(Egg, pease and onions)","a":"Vegetarian; Egg","img":"images/rice-3.jpg"},{"c":"Rice","n":"Keema Rice","p":"£4.95","d":"(Minced lamb)","a":"","img":"images/rice-1.jpg"},{"c":"Rice","n":"Egg Rice","p":"£3.95","d":"","a":"Vegan","img":"images/rice-2.jpg"},{"c":"Rice","n":"Coconut Rice","p":"£3.95","d":"","a":"Dairy","img":"images/rice-3.jpg"},{"c":"Rice","n":"Chips","p":"£3.49 – £4.49","d":"Listed under RICE on the site","a":"","img":"images/rice-1.jpg"},{"c":"Naan Breads","n":"Plain Naan","p":"£3.50","d":"","a":"Dairy; Gluten; Vegetarian; Egg","img":"images/naan-1.jpg"},{"c":"Naan Breads","n":"Peshwary Naan","p":"£3.95","d":"(Coconut and mango)","a":"Dairy; Gluten; Vegetarian; Egg","img":"images/naan-2.jpg"},{"c":"Naan Breads","n":"Garlic Naan","p":"£3.75","d":"","a":"Dairy; Gluten; Vegetarian; Egg","img":"images/naan-3.jpg"},{"c":"Naan Breads","n":"Keema Naan","p":"£4.50","d":"(Minced meat)","a":"Dairy; Gluten; Vegetarian; Egg","img":"images/naan-1.jpg"},{"c":"Naan Breads","n":"Cheese Naan","p":"£3.95","d":"","a":"Dairy; Gluten; Vegetarian; Egg","img":"images/naan-2.jpg"},{"c":"Naan Breads","n":"Chilli Naan","p":"£3.95","d":"","a":"Dairy; Gluten; Vegetarian; Egg","img":"images/naan-3.jpg"},{"c":"Naan Breads","n":"Garlic Chilli Naan","p":"£3.50","d":"","a":"Dairy; Gluten; Vegetarian; Egg","img":"images/naan-1.jpg"},{"c":"Naan Breads","n":"Cheese & Garlic Naan","p":"£3.95","d":"","a":"Dairy; Gluten; Vegetarian; Egg","img":"images/naan-2.jpg"},{"c":"Kebabs","n":"Lamb Doner with Pitta","p":"£8.95 – £10.95","d":"Served with sauce and salad.","a":"","img":"images/kebabs-1.jpg"},{"c":"Kebabs","n":"Lamb Doner with Chips","p":"£8.95 – £10.95","d":"Served with sauce and salad.","a":"","img":"images/kebabs-2.jpg"},{"c":"Kebabs","n":"Lamb Doner Rice Bowl","p":"£9.95 – £10.95","d":"Served with sauce and salad.","a":"","img":"images/kebabs-3.jpg"},{"c":"Kebabs","n":"Chicken Doner with Pitta","p":"£9.50 – £12.95","d":"Served with sauce and salad.","a":"","img":"images/kebabs-1.jpg"},{"c":"Kebabs","n":"Chicken Doner with Chips","p":"£9.50 – £12.95","d":"Served with sauce and salad.","a":"","img":"images/kebabs-2.jpg"},{"c":"Kebabs","n":"Chicken Doner Rice Bowl","p":"£10.50 – £12.95","d":"Served with sauce and salad.","a":"","img":"images/kebabs-3.jpg"},{"c":"Kebabs","n":"Mixed Doner with Pitta","p":"£9.99 – £13.95","d":"Served with sauce and salad.","a":"","img":"images/kebabs-1.jpg"},{"c":"Kebabs","n":"Mixed Doner with Chips","p":"£9.99 – £13.95","d":"Served with sauce and salad.","a":"","img":"images/kebabs-2.jpg"},{"c":"Kebabs","n":"Mixed Doner Rice Bowl","p":"£10.99 – £13.95","d":"Served with sauce and salad.","a":"","img":"images/kebabs-3.jpg"},{"c":"Kebabs","n":"Chicken Shish with Pitta","p":"£9.99 – £12.50","d":"Served with sauce and salad.","a":"","img":"images/kebabs-1.jpg"},{"c":"Kebabs","n":"Chicken Shish with Chips","p":"£9.99 – £12.50","d":"Served with sauce and salad.","a":"","img":"images/kebabs-2.jpg"},{"c":"Kebabs","n":"Chicken Shish Rice Bowl","p":"£10.99 – £12.95","d":"Served with sauce and salad.","a":"","img":"images/kebabs-3.jpg"},{"c":"Kebabs","n":"Lamb Shish with Pitta","p":"£9.99","d":"Served with sauce and salad.","a":"","img":"images/kebabs-1.jpg"},{"c":"Kebabs","n":"Lamb Shish with Chips","p":"£9.99","d":"Served with sauce and salad.","a":"","img":"images/kebabs-2.jpg"},{"c":"Kebabs","n":"Lamb Shish Rice Bowl","p":"£10.99","d":"Served with sauce and salad.","a":"","img":"images/kebabs-3.jpg"},{"c":"Kebabs","n":"Mixed Shish with Pitta","p":"£9.99","d":"Served with sauce and salad.","a":"","img":"images/kebabs-1.jpg"},{"c":"Kebabs","n":"Mixed Shish with Chips","p":"£9.99","d":"Served with sauce and salad.","a":"","img":"images/kebabs-2.jpg"},{"c":"Kebabs","n":"Mixed Shish Rice Bowl","p":"£10.99","d":"Served with sauce and salad.","a":"","img":"images/kebabs-3.jpg"},{"c":"Kebabs","n":"Kofte Kebab","p":"£9.95","d":"Served with sauce and salad.","a":"","img":"images/kebabs-1.jpg"},{"c":"Kebabs","n":"Plain Lamb Doner","p":"£7.40 – £9.40","d":"Served with sauce and salad.","a":"","img":"images/kebabs-2.jpg"},{"c":"Kebabs","n":"Chicken Deluxe Kebab","p":"£13.95","d":"Specially cut Chicken marinated & barbecued with green peppers, onion & mushroom","a":"","img":"images/kebabs-3.jpg"},{"c":"Kebabs","n":"Lamb Deluxe Kebab","p":"£14.95","d":"Specially cut Lamb marinated & barbecued with green peppers, onion & mushroom.","a":"","img":"images/kebabs-1.jpg"},{"c":"Smokey Boxes","n":"Lamb Doner Box","p":"£10.99 – £14.99","d":"Our signature crispy fries, delicious mozzarella cheese, lashings of our succulent lamb doner meat, choice of sauce and salad.","a":"","img":"images/smokey-boxes-1.jpg"},{"c":"Smokey Boxes","n":"Chicken Doner Box","p":"£11.99 – £16.99","d":"Our Signature fries, delicious mozzarella cheese, juicy chicken doner meat, choice of sauces and salad.","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Doner-Box-img-2-300x300.jpeg"},{"c":"Smokey Boxes","n":"Mixed Doner Box (10”)","p":"£16.99","d":"Our Signature fries, delicious mozzarella cheese, juicy chicken doner meat, succulent lamb doner meat, choice of two tub of sauces and salad.","a":"","img":"images/smokey-boxes-2.jpg"},{"c":"Smokey Boxes","n":"Veggie Box (10”)","p":"£15.99","d":"Our signature crispy fries, crispy onion rings, garlic mushrooms, delicious mozzarella cheese, tasty mozzarella fingers, vegetable petty, choice of two tub of sauces and salad.","a":"","img":"images/smokey-boxes-3.jpg"},{"c":"Smokey Boxes","n":"Mega Meat Box (12”)","p":"£24.99","d":"Our signature crispy fries, chicken wings, succulent lamb doner meat, juicy chicken skewers, chicken nuggets, delicious mozzarella cheese, choice of two tub of sauces and salad","a":"","img":"images/smokey-boxes-1.jpg"},{"c":"Premium Burgers","n":"The Mighty Cow Burger","p":"£8.99","d":"6 oz Beef Patty, Brioche Bun, Melted double Cheese with choice of sauce & salads.","a":"","img":"images/premium-burgers-1.jpg"},{"c":"Premium Burgers","n":"Texas BBQ Burger","p":"£8.99","d":"6 oz Gourmet burger, brioche bun, melted double cheese, fried onion, crispy smoked bacon BBQ sauce and Choice of salads.","a":"","img":"images/premium-burgers-2.jpg"},{"c":"Premium Burgers","n":"Mexican Burger","p":"£8.99","d":"6 oz Gourmet burger, brioche bun, melted double cheese, jalapenos, smokey grill hot sauce & choice of salads","a":"","img":"images/premium-burgers-3.jpg"},{"c":"Premium Burgers","n":"Grilled Chicken Burger","p":"£8.99","d":"Flame-grilled chicken breast, brioche bun with melted double cheese and choice of sauce & salads.","a":"","img":"images/premium-burgers-1.jpg"},{"c":"Premium Burgers","n":"Chicken Butterfly Burger","p":"£8.99","d":"Southern fried crispy chicken breast, Brioche Bun, Melted double Cheese with choice of sauce & salads.","a":"","img":"images/premium-burgers-2.jpg"},{"c":"Premium Burgers","n":"Halloumi Burger","p":"£8.99","d":"Fried crispy halloumi, melted cheese in a brioche bun with choice of salads and sauce.","a":"","img":"images/premium-burgers-3.jpg"},{"c":"Premium Burgers","n":"Veggie Thunderbun","p":"£7.99","d":"A crispy plant based patty, Brioche Bun, melted double Cheese with choice of sauce & salads.","a":"","img":"images/premium-burgers-1.jpg"},{"c":"Premium Burgers","n":"Chicken Supreme","p":"£9.99","d":"Southern fried crispy chicken, Brioche Bun, Melted double Cheese, lamb doner & choice of sauce & salads","a":"","img":"images/premium-burgers-2.jpg"},{"c":"Premium Burgers","n":"Double Chicken Supreme","p":"£12.99","d":"Southern fried crispy Double chicken, Brioche Bun, Melted double Cheese, lamb doner & choice of sauce & salads","a":"","img":"images/premium-burgers-3.jpg"},{"c":"Premium Burgers","n":"Beef Supreme","p":"£9.99","d":"4oz Beef patty, Brioche Bun, Melted double Cheese, lamb doner rasher & choice of sauce & salads","a":"","img":"images/premium-burgers-1.jpg"},{"c":"Premium Burgers","n":"Double Beef Supreme","p":"£12.99","d":"Double 4oz Beef patty, Brioche Bun, Melted double Cheese, lamb doner rasher & choice of sauce & salads","a":"","img":"images/premium-burgers-2.jpg"},{"c":"Classic Burgers","n":"1/4 Pounder Burger","p":"£5.40","d":"","a":"","img":"images/classic-burgers-1.jpg"},{"c":"Classic Burgers","n":"1/2 Pounder Burger","p":"£7.40","d":"","a":"","img":"images/classic-burgers-2.jpg"},{"c":"Classic Burgers","n":"Triple Burger","p":"£9.40","d":"","a":"","img":"images/classic-burgers-3.jpg"},{"c":"Classic Burgers","n":"Chicken Fillet Burger","p":"£5.99","d":"","a":"","img":"images/classic-burgers-1.jpg"},{"c":"Classic Burgers","n":"Double Chicken Fillet Burger","p":"£7.99","d":"","a":"","img":"images/classic-burgers-2.jpg"},{"c":"Classic Burgers","n":"Hawaiian 1/4 Pounder Burger","p":"£6.40","d":"","a":"","img":"images/classic-burgers-3.jpg"},{"c":"Classic Burgers","n":"Vegetarian Burger","p":"£4.99","d":"","a":"","img":"images/classic-burgers-1.jpg"},{"c":"Pizza","n":"Margherita","p":"£7.99 – £9.99","d":"Tomato sauce with Mozzarella cheese (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Margherita-pizza-img-300x300.jpeg"},{"c":"Pizza","n":"Hawaiian","p":"£9.19 – £12.39","d":"Ham and pineapple with Mozzarella cheese (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Hawain-Pizza-300x300.jpeg"},{"c":"Pizza","n":"Farmhouse","p":"£9.99 – £12.39","d":"Ham and mushrooms with Mozzarella cheese (Available in 10” and 12”)","a":"","img":"images/pizza-1.jpg"},{"c":"Pizza","n":"Mexican","p":"£9.39 – £13.19","d":"Peperoni, beef, onions, Jalapiños with Mozzarella cheese (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mexican-pizza-300x300.jpeg"},{"c":"Pizza","n":"Chicken Perfection","p":"£9.89 – £13.19","d":"Grill chicken, red onion, mixed peppers & mushroom (Available in 10” and 12”)","a":"","img":"images/pizza-2.jpg"},{"c":"Pizza","n":"Chicken Party","p":"£9.89 – £13.19","d":"Delicious full flavour pepperoni and an extra helping of cheese. (Available in 10” and 12”)","a":"","img":"images/pizza-3.jpg"},{"c":"Pizza","n":"Pepperoni","p":"£9.19 – £12.39","d":"With lashings of pepperoni and mozzarella cheese. (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Double-Pepperoni-Pizza-300x300.jpg"},{"c":"Pizza","n":"Doner Pizza","p":"£9.19 – £12.39","d":"Lamb doner meat, red onion with mozzarella cheese (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Lam-Doner-with-Nan-2-300x300.jpeg"},{"c":"Pizza","n":"Tandoori Sizzler","p":"£9.89 – £13.19","d":"Tandoori chicken, green Chilli, Mixed peppers, Red onion and Jalapeños (Available in 10” and 12”)","a":"","img":"images/pizza-1.jpg"},{"c":"Pizza","n":"Smokey BBQ","p":"£9.89 – £13.19","d":"BBQ chicken, smoked sausage, red onion & sweetcorn (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/BBQ-pizza-300x300.png"},{"c":"Pizza","n":"Texas BBQ","p":"£10.95 – £13.95","d":"Smoked bacon, red onions, BBQ chicken & sweetcorn (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/pizza-1776847133220-01-300x300.jpeg"},{"c":"Pizza","n":"BBQ Meat Special","p":"£9.89 – £13.19","d":"Beef, Ham, Pepperoni and smoked sausage with mozzarella cheese (Available in 10” and 12”)","a":"","img":"images/pizza-2.jpg"},{"c":"Pizza","n":"Meat Feast","p":"£9.89 – £13.19","d":"Beef, Ham, Pepperoni and smoked sausage with mozzarella cheese (Available in 10” and 12”)","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/BBQ-Pizza-300x300.jpeg"},{"c":"Pizza","n":"Vegetarian Perfection","p":"£9.89 – £13.19","d":"Mushrooms, peppers, onions, sweetcorn and sliced tomatoes (Available in 10” and 12”)","a":"","img":"images/pizza-3.jpg"},{"c":"Pizza","n":"Vegetarian Hot","p":"£9.89 – £13.19","d":"Jalapenos, Mushrooms, mixed peppers, red onions, sweetcorn and fresh tomatoes (Available in 10” and 12”)","a":"","img":"images/pizza-1.jpg"},{"c":"Pizza","n":"Seafood","p":"£9.89 – £13.19","d":"Tuna, prawns, Anchovies and mozzarella cheese (Available in 10” and 12”)","a":"","img":"images/pizza-2.jpg"},{"c":"Pizza","n":"Tuna Sweetcorn Pizza","p":"£9.89 – £13.19","d":"Tuna, sweetcorn & mozzarella cheese (Available in 10” and 12”)","a":"","img":"images/pizza-3.jpg"},{"c":"Pizza","n":"Make Your Own","p":"£9.89 – £13.19","d":"Any 4 toppings of your choice (Available in 10” and 12”)","a":"","img":"images/pizza-1.jpg"},{"c":"Pizza","n":"Plain Garlic Bread","p":"£5.99 – £6.99","d":"(Available in 10” and 12”)","a":"","img":"images/pizza-2.jpg"},{"c":"Pizza","n":"Cheesy Garlic Bread","p":"£7.99 – £9.99","d":"(Available in 10” and 12”)","a":"","img":"images/pizza-3.jpg"},{"c":"Wraps","n":"Grill CHICKEN WRAP","p":"£8.99","d":"Mouth watering tender grill chicken with choice of sauce & salads.","a":"","img":"images/wraps-1.jpg"},{"c":"Wraps","n":"Sweet Chilli Wrap","p":"£8.99","d":"Crispy chicken strips smothered in sweet chili sauce with choice of salads","a":"","img":"images/wraps-2.jpg"},{"c":"Wraps","n":"Chicken Tikka Wrap","p":"£8.99","d":"Tender chicken tikka smothered in a tikka sauce blend with choice of sauce & salads","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Chicken-Skewers-Wrap-300x300.webp"},{"c":"Wraps","n":"Texas BBQ Chicken Wrap","p":"£9.99","d":"Tender grill chicken smothered in sticky BBQ sauce, Smoked Bacon, fried onion with choice of salads.","a":"","img":"images/wraps-3.jpg"},{"c":"Wraps","n":"Chicken Doner Wrap","p":"£8.99","d":"Fresh chicken doner meat with choice of sauce & salads.","a":"","img":"images/wraps-1.jpg"},{"c":"Wraps","n":"Lamb Doner Wrap","p":"£8.99","d":"Fresh lamb doner with choice of sauce & salads.","a":"","img":"images/wraps-2.jpg"},{"c":"Wraps","n":"Mixed Doner Wrap","p":"£9.50","d":"Lamb and chicken doner with choice of sauce and salad","a":"","img":"images/wraps-3.jpg"},{"c":"Wraps","n":"Mediterranean Wrap","p":"£8.99","d":"Fried crispy halloumi with choice of sauce & salads.","a":"","img":"images/wraps-1.jpg"},{"c":"Grill Wings","n":"BBQ Wings","p":"£5.95","d":"6 Pieces of Chicken Wings","a":"","img":"images/grill-wings-1.jpg"},{"c":"Grill Wings","n":"Buffalo Hot Wings","p":"£5.95","d":"6 Pieces of Chicken Wings","a":"","img":"images/grill-wings-2.jpg"},{"c":"Grill Wings","n":"Mango Habanero Hot Wings","p":"£5.95","d":"6 Pieces of Chicken Wings","a":"","img":"images/grill-wings-3.jpg"},{"c":"Grill Wings","n":"Tandoori Wings","p":"£5.95","d":"6 Pieces of Chicken Wings","a":"","img":"images/grill-wings-1.jpg"},{"c":"Grill Wings","n":"Lemon and Herb Wings","p":"£5.95","d":"6 Pieces of Chicken Wings","a":"","img":"images/grill-wings-2.jpg"},{"c":"Grill Wings","n":"Plain Wings","p":"£5.95","d":"6 Pieces of Chicken Wings","a":"","img":"images/grill-wings-3.jpg"},{"c":"Fried Chicken","n":"2pcs fried chicken + Chips","p":"£6.99","d":"","a":"","img":"images/fried-chicken-1.jpg"},{"c":"Fried Chicken","n":"2pcs fried chicken chips+Drinks","p":"£7.99","d":"","a":"","img":"images/fried-chicken-2.jpg"},{"c":"Sides","n":"Chips","p":"£3.49 – £4.49","d":"","a":"","img":"images/sides-1.jpg"},{"c":"Sides","n":"Cheesy Chips","p":"£4.49 – £5.49","d":"","a":"","img":"images/sides-2.jpg"},{"c":"Sides","n":"Curly Fries","p":"£4.49","d":"","a":"","img":"images/sides-3.jpg"},{"c":"Sides","n":"Cheesy Curly Fries","p":"£5.49","d":"","a":"","img":"images/sides-1.jpg"},{"c":"Sides","n":"Sweet Potato Fries","p":"£4.49","d":"","a":"","img":"images/sides-2.jpg"},{"c":"Sides","n":"Halloumi Sticks (7 pcs)","p":"£5.99","d":"","a":"","img":"images/sides-3.jpg"},{"c":"Sides","n":"Mozzarella Fingers (7 pcs)","p":"£5.49","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848258819-01-300x300.webp"},{"c":"Sides","n":"Potato Wedges","p":"£4.49","d":"","a":"","img":"images/sides-1.jpg"},{"c":"Sides","n":"ONION RINGS (12 pcs)","p":"£5.49","d":"","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Orion-Rings-1776848128353-01-300x300.webp"},{"c":"Sides","n":"Creamy Cheesy Jalapeños","p":"£5.49","d":"","a":"","img":"images/sides-2.jpg"},{"c":"Sides","n":"Garlic Mushrooms","p":"£5.49","d":"","a":"","img":"images/sides-3.jpg"},{"c":"Sides","n":"Chicken Popcorn","p":"£5.49","d":"","a":"","img":"images/sides-1.jpg"},{"c":"Sides","n":"Chicken Nuggets","p":"£5.99","d":"","a":"","img":"images/sides-2.jpg"},{"c":"Sides","n":"Chicken Nuggets & Chips (8Pcs)","p":"£7.99","d":"","a":"","img":"images/sides-3.jpg"},{"c":"Sides","n":"Chicken Strips (5pcs)","p":"£5.99","d":"","a":"","img":"images/sides-1.jpg"},{"c":"Sides","n":"Chicken Strips & Chips (5Pcs)","p":"£7.99","d":"","a":"","img":"images/sides-2.jpg"},{"c":"Sides","n":"Scampi (12 pcs)","p":"£5.99","d":"","a":"","img":"images/sides-3.jpg"},{"c":"Sides","n":"Scampi & Chips (12 pcs)","p":"£7.99","d":"","a":"","img":"images/sides-1.jpg"},{"c":"Sides","n":"Fish Fingers (7 pcs)","p":"£5.99","d":"","a":"","img":"images/sides-2.jpg"},{"c":"Sides","n":"Fish Fingers & Chips (7pcs)","p":"£7.99","d":"","a":"","img":"images/sides-3.jpg"},{"c":"Kids Meals","n":"Kids Nuggets & chips","p":"£5.95","d":"All served with chips & Small drink","a":"","img":"images/kids-meal-1.jpg"},{"c":"Kids Meals","n":"Kids Mozzarella Fingers & chips","p":"£5.95","d":"All served with chips & Small drink","a":"","img":"https://smokeygrill.online/wp-content/uploads/2026/03/Mozzarella-Fingers-1776848214881-01-300x300.webp"},{"c":"Kids Meals","n":"Kids Pizza & chips","p":"£6.95","d":"All served with chips & Small drink","a":"","img":"images/kids-meal-2.jpg"},{"c":"Kids Meals","n":"Kids Lamb Doner & chips","p":"£5.95","d":"All served with chips & Small drink","a":"","img":"images/kids-meal-3.jpg"},{"c":"Kids Meals","n":"Kids Lamb Doner & chips","p":"£5.95","d":"All served with chips & Small drink","a":"","img":"images/kids-meal-1.jpg"},{"c":"Ice Cream","n":"Double Strawberry","p":"£3.40","d":"","a":"","img":"images/ice-cream-1.jpg"},{"c":"Ice Cream","n":"Classic Bubblegum","p":"£3.40","d":"","a":"","img":"images/ice-cream-2.jpg"},{"c":"Ice Cream","n":"Mint choco chip","p":"£3.40","d":"","a":"","img":"images/ice-cream-3.jpg"},{"c":"Ice Cream","n":"Belgian chocolate","p":"£3.40","d":"","a":"","img":"images/ice-cream-1.jpg"},{"c":"Ice Cream","n":"Crema Pistachio","p":"£3.40","d":"","a":"","img":"images/ice-cream-2.jpg"},{"c":"Ice Cream","n":"Coconut & cream","p":"£3.40","d":"","a":"","img":"images/ice-cream-3.jpg"},{"c":"Ice Cream","n":"Cookies & Cream","p":"£3.40","d":"","a":"","img":"images/ice-cream-1.jpg"},{"c":"Drinks","n":"CAN","p":"£1.50","d":"Coke, Diet Coke, Pepsi, Pepsi max, Tango apple, Tango orange, Dr peppers, Rio, 7up, Fanta, Lemonade.","a":"","img":"images/drinks-1.jpg"},{"c":"Drinks","n":"Milkshake","p":"£2.75","d":"Bananna, Strawberry, Choclate","a":"","img":"images/drinks-2.jpg"},{"c":"Drinks","n":"Big Bottle Of Drinks","p":"£3.40","d":"Coke, Peppsi, Peppsi max, 7up 0, Lemonade","a":"","img":"images/drinks-3.jpg"}];
+/* Menu starts as the built-in list; admin edits from Firestore
+   (menuOverrides + customItems) are merged in after first paint. */
+let MENU = BASE_MENU.map(i => ({...i}));
+
+/* Live config: defaults from menu-data.js, replaced by admin-saved
+   settings (Firestore settings/site) once they load. All code below
+   reads SITE_CONFIG at call time, so basket/hours/offers pick up
+   admin changes without a code edit. */
+let SITE_CONFIG = mergeSettings(DEFAULT_CONFIG, null);
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -671,7 +647,7 @@ $("#basketPostcode").addEventListener("input", e => { $("#coPostcode").value = e
 $("#coPostcode").addEventListener("input", e => { $("#basketPostcode").value = e.target.value; renderBasket(); });
 
 /* ---------- menu rendering ---------- */
-const categories = [...new Set(MENU.map(i=>i.c))];
+let categories = [...new Set(MENU.map(i=>i.c))];
 let searchQ = "", activeFilters = new Set();
 const MEAT = /chicken|lamb|beef|prawn|fish|tuna|pepperoni|doner|kebab|meat|seafood|egg/i;
 function isVeg(i){ return /vegetarian|vegan/i.test(i.a) || (/vegetable|veg\b|paneer|mushroom|spinach|aloo|dal|chana|bhaji|samosa/i.test(i.n+" "+i.d) && !MEAT.test(i.n)); }
@@ -785,23 +761,27 @@ document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$("#"+b.datas
 document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{ if(e.target===m) m.classList.remove("open"); }));
 
 /* category pills + tiles */
-$("#catPills").innerHTML = ["All",...categories].map(c=>
-  `<button type="button" class="chip${c==="All"?" on":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
-$("#catPills").querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{
-  if (b.dataset.cat === "All"){
-    searchQ=""; $("#searchInput").value=""; activeFilters.clear();
-    document.querySelectorAll("[data-filter]").forEach(x=>x.classList.remove("on"));
-    $("#catPills").querySelectorAll(".chip").forEach(x=>x.classList.toggle("on", x===b));
-    renderMenu();
-    scrollBelowSticky(document.getElementById("menuList"));
-  } else goToCategory(b.dataset.cat);
-});
-$("#catTiles").innerHTML = categories.map(c=>{
-  const first = MENU.find(i=>i.c===c);
-  const count = MENU.filter(i=>i.c===c).length;
-  return `<button type="button" class="tile" data-tile="${esc(c)}"><img src="${esc(first.img)}" alt="${esc(c)}" loading="lazy" onerror="this.src='logo.png'"><span>${esc(c)} <small style="color:var(--muted);font-weight:600">· ${count}</small></span></button>`;
-}).join("");
-$("#catTiles").querySelectorAll("[data-tile]").forEach(b=>b.onclick=()=>goToCategory(b.dataset.tile));
+function renderCategoryNav(){
+  $("#catPills").innerHTML = ["All",...categories].map(c=>
+    `<button type="button" class="chip${c==="All"?" on":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+  $("#catPills").querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{
+    if (b.dataset.cat === "All"){
+      searchQ=""; $("#searchInput").value=""; activeFilters.clear();
+      document.querySelectorAll("[data-filter]").forEach(x=>x.classList.remove("on"));
+      $("#catPills").querySelectorAll(".chip").forEach(x=>x.classList.toggle("on", x===b));
+      renderMenu();
+      scrollBelowSticky(document.getElementById("menuList"));
+    } else goToCategory(b.dataset.cat);
+  });
+  $("#catTiles").innerHTML = categories.map(c=>{
+    const first = MENU.find(i=>i.c===c);
+    const count = MENU.filter(i=>i.c===c).length;
+    return `<button type="button" class="tile" data-tile="${esc(c)}"><img src="${esc(first.img)}" alt="${esc(c)}" loading="lazy" onerror="this.src='logo.png'"><span>${esc(c)} <small style="color:var(--muted);font-weight:600">· ${count}</small></span></button>`;
+  }).join("");
+  $("#catTiles").querySelectorAll("[data-tile]").forEach(b=>b.onclick=()=>goToCategory(b.dataset.tile));
+  $("#menuCount").textContent = MENU.length + " dishes across " + categories.length + " categories — search, filter, tap Add.";
+}
+renderCategoryNav();
 $("#searchInput").addEventListener("input", e=>{ searchQ = e.target.value.trim().toLowerCase(); renderMenu(); if (searchQ) scrollToResults(); });
 document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{
   const f = b.dataset.filter;
@@ -810,30 +790,40 @@ document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{
   renderMenu();
   if (activeFilters.size) scrollToResults();
 });
-$("#menuCount").textContent = MENU.length + " dishes across " + categories.length + " categories — search, filter, tap Add.";
-
 /* bestsellers */
-const BEST = ["Masala","Butter Curry","Chicken Tikka","Lamb Doner with Pitta","Chicken Doner with Pitta","Pepperoni","Smokey BBQ","Chicken Biriyani","Onion Bhaji","Garlic Naan"];
-const bestItems = BEST.map(n=>MENU.find(i=>i.n.toLowerCase()===n.toLowerCase())).filter(Boolean);
-$("#bestsellers").innerHTML = (bestItems.length ? bestItems : MENU.slice(0,10)).map(itemCard).join("");
-bindAddButtons($("#bestsellers"));
+function renderBestsellers(){
+  const BEST = ["Masala","Butter Curry","Chicken Tikka","Lamb Doner with Pitta","Chicken Doner with Pitta","Pepperoni","Smokey BBQ","Chicken Biriyani","Onion Bhaji","Garlic Naan"];
+  const bestItems = BEST.map(n=>MENU.find(i=>i.n.toLowerCase()===n.toLowerCase())).filter(Boolean);
+  $("#bestsellers").innerHTML = (bestItems.length ? bestItems : MENU.slice(0,10)).map(itemCard).join("");
+  bindAddButtons($("#bestsellers"));
+}
+renderBestsellers();
 
-/* offers */
-$("#offersGrid").innerHTML = SITE_CONFIG.offers.map(o=>`
-  <div class="offer"><p class="tag">${esc(o.tag)}</p><h3>${esc(o.title)}</h3><p>${esc(o.text)}</p>
-  ${o.code ? `<span class="code">${esc(o.code)}</span>` : ""}</div>`).join("");
+/* offers (admin: Offers & Settings tab; disabled offers are hidden) */
+function renderOffers(){
+  const list = SITE_CONFIG.offers.filter(o => o.enabled !== false);
+  $("#offers").style.display = list.length ? "" : "none";
+  $("#offersGrid").innerHTML = list.map(o=>`
+  <div class="offer">${o.tag ? `<p class="tag">${esc(o.tag)}</p>` : ""}<h3>${esc(o.title)}</h3><p>${esc(o.text)}</p>
+  ${o.code && (SITE_CONFIG.discount.enabled || o.code !== SITE_CONFIG.discount.code) ? `<span class="code">${esc(o.code)}</span>` : ""}</div>`).join("");
+}
+renderOffers();
 
 /* ---------- ticker ---------- */
-const tickerItems = [
-  "Open 7 days — including bank holidays",
-  SITE_CONFIG.address,
-  "Order online for delivery & collection",
-  `<a href="tel:${SITE_CONFIG.phoneLink}">Call ${SITE_CONFIG.phoneDisplay}</a>`,
-  "Minimum delivery order £" + SITE_CONFIG.minDeliveryOrder,
-  "Order direct & save vs Just Eat"
-];
-const tickerHTML = tickerItems.map(t=>`<span>${t}</span>`).join("");
-$("#tickerTrack").innerHTML = tickerHTML + tickerHTML;
+function renderTicker(){
+  const tickerItems = [
+    ...(SITE_CONFIG.announcement ? [esc(SITE_CONFIG.announcement)] : []),
+    "Open 7 days — including bank holidays",
+    SITE_CONFIG.address,
+    "Order online for delivery & collection",
+    `<a href="tel:${SITE_CONFIG.phoneLink}">Call ${esc(SITE_CONFIG.phoneDisplay)}</a>`,
+    "Minimum delivery order £" + SITE_CONFIG.minDeliveryOrder,
+    "Order direct & save vs Just Eat"
+  ];
+  const tickerHTML = tickerItems.map(t=>`<span>${t}</span>`).join("");
+  $("#tickerTrack").innerHTML = tickerHTML + tickerHTML;
+}
+renderTicker();
 $("#ticker").addEventListener("touchstart", ()=>$("#ticker").classList.add("paused"), {passive:true});
 $("#ticker").addEventListener("touchend", ()=>setTimeout(()=>$("#ticker").classList.remove("paused"),2500), {passive:true});
 
@@ -859,11 +849,14 @@ function renderOpenBadge(){
   $("#openText").textContent = s.text;
   $("#openBadge").classList.toggle("closed", !s.open);
 }
-renderOpenBadge(); setInterval(renderOpenBadge, 60000);
 const DAY_NAMES = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-const todayIdx = londonNow().day;
-$("#hoursTable").innerHTML = [1,2,3,4,5,6,0].map(d=>
-  `<tr class="${d===todayIdx?"today":""}"><td>${DAY_NAMES[d]}</td><td>${fmtTime(SITE_CONFIG.hours[d][0])} – ${fmtTime(SITE_CONFIG.hours[d][1])}</td></tr>`).join("");
+function renderHours(){
+  renderOpenBadge();
+  const todayIdx = londonNow().day;
+  $("#hoursTable").innerHTML = [1,2,3,4,5,6,0].map(d=>
+    `<tr class="${d===todayIdx?"today":""}"><td>${DAY_NAMES[d]}</td><td>${fmtTime(SITE_CONFIG.hours[d][0])} – ${fmtTime(SITE_CONFIG.hours[d][1])}</td></tr>`).join("");
+}
+renderHours(); setInterval(renderOpenBadge, 60000);
 $("#year").textContent = new Date().getFullYear();
 
 /* ---------- postcode check ---------- */
@@ -1180,8 +1173,83 @@ function initHScroll(el){
   setTimeout(hide, 2100);
 })();
 
+/* ---------- admin menu edits from Firestore (merged after first paint) ----------
+   menuOverrides: per-item edits/hide for built-in items, keyed by item id.
+   customItems: items added in admin. Hidden or unavailable items are
+   removed from the website menu (they stay visible in admin). */
+async function loadMenuEdits(){
+  if (!db) return;
+  try {
+    const [ovSnap, cuSnap] = await Promise.all([
+      getDocs(collection(db, "menuOverrides")),
+      getDocs(collection(db, "customItems"))
+    ]);
+    if (ovSnap.empty && cuSnap.empty) return;
+    const overrides = {};
+    ovSnap.forEach(d => overrides[d.id] = d.data());
+    let merged = BASE_MENU.map(i => {
+      const o = overrides[i.id];
+      return o ? {...i, ...o, id:i.id} : {...i};
+    }).filter(i => !i.hidden && i.available !== false);
+    cuSnap.forEach(d => {
+      const c = d.data();
+      if (c.hidden || c.available === false) return;
+      merged.push({ id:"custom-"+d.id, c:c.c||"Specials", n:c.n||"", p:c.p||"£0.00",
+                    d:c.d||"", a:c.a||"", img:c.img||"logo.png" });
+    });
+    MENU = merged;
+    categories = [...new Set(MENU.map(i=>i.c))];
+    if (!openCats.size && categories[0]) openCats.add(categories[0]);
+    renderCategoryNav();
+    renderBestsellers();
+    renderMenu();
+  } catch(e){ console.warn("Menu edits not loaded (offline or rules):", e); }
+}
+
+/* ---------- admin settings from Firestore (settings/site) ----------
+   Offers, discount code, phone/email, minimum order, delivery fee,
+   opening hours and ticker announcement — edited in admin.html
+   "Offers & Settings" tab. Defaults show first; this merges over
+   them after load and re-renders. Offline/rules failure = defaults. */
+function applySettingsStatic(){
+  document.querySelectorAll("[data-phone-link]").forEach(a => {
+    a.href = "tel:" + SITE_CONFIG.phoneLink;
+    if (a.getAttribute("aria-label")) a.setAttribute("aria-label", "Call Smokey Grill on " + SITE_CONFIG.phoneDisplay);
+  });
+  document.querySelectorAll("[data-phone-text]").forEach(el => el.textContent = SITE_CONFIG.phoneDisplay);
+  document.querySelectorAll("[data-email-link]").forEach(a => a.href = "mailto:" + SITE_CONFIG.email);
+  document.querySelectorAll("[data-email-text]").forEach(el => el.textContent = SITE_CONFIG.email);
+  document.querySelectorAll("[data-min-order]").forEach(el => el.textContent = SITE_CONFIG.minDeliveryOrder);
+  $("#discountInput").placeholder = SITE_CONFIG.discount.enabled ? "e.g. " + SITE_CONFIG.discount.code : "Discount code";
+  const d = SITE_CONFIG.discount;
+  $("#whyDiscount").style.display = d.enabled ? "" : "none";
+  if (d.enabled){
+    $("#whyDiscountBig").textContent = d.percent + "% off";
+    $("#whyDiscountText").innerHTML = `Use code <strong style="color:var(--gold)">${esc(d.code)}</strong> at checkout and save ${d.percent}% on your first order with us.`;
+    $("#faqDiscount").textContent = `Yes — our direct prices are lower, and there is ${d.percent}% off your first online order with code ${d.code}.`;
+  } else {
+    $("#faqDiscount").textContent = "Yes — our direct prices are lower than the delivery apps, with no app mark-ups.";
+  }
+}
+async function loadSettings(){
+  if (!db) return;
+  try {
+    const snap = await getDoc(doc(db, "settings", "site"));
+    if (!snap.exists()) return;
+    SITE_CONFIG = mergeSettings(DEFAULT_CONFIG, snap.data());
+    discountApplied = localStorage.getItem("sg_discount") === SITE_CONFIG.discount.code && SITE_CONFIG.discount.enabled;
+    applySettingsStatic();
+    renderOffers();
+    renderTicker();
+    renderHours();
+    renderBasket();
+  } catch(e){ console.warn("Settings not loaded (offline or rules):", e); }
+}
+
 renderMenu();
 renderBasket();
+loadMenuEdits();
+loadSettings();
 renderReorder();
 prefillCheckout();
 initHScroll($("#catPills"));
